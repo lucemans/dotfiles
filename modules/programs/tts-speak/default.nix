@@ -196,7 +196,7 @@ _: {
           *-zonos)
             session=(44100 ${lib.getExe speech-stream}
               --api http://${services.llamaMediabus.upstream}/v1
-              --model "zonos3-''${choice%-zonos}"
+              --model zonos3
               --token ${config.sops.secrets.v3x_inference_token.path}
               --rate 44100
               --timeout 60

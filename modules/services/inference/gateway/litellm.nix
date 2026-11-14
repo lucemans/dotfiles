@@ -181,20 +181,6 @@ in {
           database_url = "os.environ/DATABASE_URL";
         };
         model_list = let
-          zonosModels =
-            map (voice: {
-              litellm_params = {
-                api_base = "http://${services.llamaMediabus.upstream}/v1";
-                api_key = "local";
-                model = "openai/zonos3-${voice}";
-              };
-              model_info = {
-                input_cost_per_character = 0.000005;
-                mode = "audio_speech";
-              };
-              model_name = "v3x-m/zonos3-${voice}";
-            })
-            (lib.attrNames (lib.filterAttrs (_: preset: preset ? zonos) (import ../speech/clones.nix pkgs inputs.inference-data).presets));
           models =
             localModels
             ++ [
@@ -248,9 +234,19 @@ in {
                 };
                 model_name = "v3x-m/qwen3-tts";
               }
-            ]
-            ++ zonosModels
-            ++ [
+              {
+                litellm_params = {
+                  api_base = "http://${services.llamaMediabus.upstream}/v1";
+                  api_key = "local";
+                  model = "openai/zonos3";
+                };
+                model_info = {
+                  health_check_voice = "cave";
+                  input_cost_per_character = 0.000005;
+                  mode = "audio_speech";
+                };
+                model_name = "v3x-m/zonos3";
+              }
               {
                 litellm_params = {
                   api_base = "https://zeroparams.itdata.nu/v1";

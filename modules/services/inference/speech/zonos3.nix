@@ -32,6 +32,11 @@
       cp -r ${textnorm}/. source/third_party/zyphra-textnorm
       chmod -R u+w source
     '';
+    postPatch = ''
+      substituteInPlace servers/ggml/src/server/speakers.cpp --replace-fail \
+        'sp.id = "default_" + sha1_hex(path.lexically_relative(root).generic_string()).substr(0, 16);' \
+        'sp.id = path.lexically_relative(root).replace_extension().generic_string();'
+    '';
     cmakeDir = "../servers/ggml";
     cargoRoot = "third_party/zyphra-textnorm";
     cargoDeps = pkgs.rustPlatform.importCargoLock {lockFile = textnorm + "/Cargo.lock";};
@@ -84,11 +89,9 @@
       '')
       clips)}
   '';
-
-  # The server names a default voice by the hash of its file name in the voices directory.
-  voiceId = name: "default_${builtins.substring 0 16 (builtins.hashString "sha1" "${name}.npy")}";
-
-  entry = name: {
+in {
+  inherit files;
+  swap.zonos3 = {
     cmd = "${package}/bin/zonos3-server ${modelDir}/backbone-ptq.gguf --cpu --batch 1 --zac-threads 1 --tts-default-voices-dir ${voices} --host 127.0.0.1 --port \${PORT}";
     proxy = "http://127.0.0.1:\${PORT}";
     checkEndpoint = "/v2/health";
@@ -97,11 +100,7 @@
     # The server answers only pcm and wav, but OpenAI clients ask for mp3.
     filters.setParams = {
       speaker_mode = "embedding";
-      voice = voiceId name;
       response_format = "wav";
     };
   };
-in {
-  inherit files;
-  swap = lib.mapAttrs' (name: _: lib.nameValuePair "zonos3-${name}" (entry name)) clips;
 }
