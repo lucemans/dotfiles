@@ -169,10 +169,6 @@ in {
             api = "openai-speech";
           }
           {
-            id = "v3x-t/qwen3-tts";
-            api = "openai-speech";
-          }
-          {
             id = "clef-flash";
             api = "typesafe";
             baseUrl = "https://${services.inference.name}";

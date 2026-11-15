@@ -11,16 +11,6 @@ _: {
           track = "latest";
         };
       }
-      {
-        key = "vllm-omni-image";
-        name = "vLLM-Omni image";
-        kind = "container-registry";
-        icon = "vllm";
-        container-registry = {
-          image = "vllm/vllm-omni";
-          tags = ''^v\d+\.\d+\.\d+$'';
-        };
-      }
     ];
   };
 }

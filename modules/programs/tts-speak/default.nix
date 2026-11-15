@@ -167,8 +167,9 @@ _: {
           *-clone)
             session=(24000 ${lib.getExe speech-stream}
               --api https://${services.inference.name}/v1
-              --model v3x-t/qwen3-tts
+              --model v3x-m/qwen3-tts
               --token ${config.sops.secrets.v3x_inference_token.path}
+              --timeout 120
               --voice "''${choice%-clone}")
             ;;
           *-fish)

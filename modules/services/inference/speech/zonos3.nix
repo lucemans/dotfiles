@@ -35,6 +35,9 @@
       substituteInPlace servers/ggml/src/server/speakers.cpp --replace-fail \
         'sp.id = "default_" + sha1_hex(path.lexically_relative(root).generic_string()).substr(0, 16);' \
         'sp.id = path.lexically_relative(root).replace_extension().generic_string();'
+      substituteInPlace servers/ggml/src/server/generate.cpp --replace-fail \
+        'if (set(body, "voice")) {' \
+        'if (!set(body, "voice") || body["voice"].get<std::string>().empty()) fail(400, "voice is required"); {'
     '';
     cmakeDir = "../servers/ggml";
     cargoRoot = "third_party/zyphra-textnorm";

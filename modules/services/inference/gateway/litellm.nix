@@ -195,19 +195,6 @@ in {
               }
               {
                 litellm_params = {
-                  api_base = "http://127.0.0.1:8084/v1";
-                  api_key = "local";
-                  model = "openai/qwen3-tts";
-                };
-                model_info = {
-                  health_check_voice = "glados";
-                  input_cost_per_character = 0.000015;
-                  mode = "audio_speech";
-                };
-                model_name = "v3x-t/qwen3-tts";
-              }
-              {
-                litellm_params = {
                   api_base = "http://${services.llamaMediabus.upstream}/v1";
                   api_key = "local";
                   model = "openai/fish-drama3";
