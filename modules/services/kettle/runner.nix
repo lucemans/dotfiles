@@ -39,7 +39,7 @@ in {
     planEnvCommand = lib.getExe' planEnv "plan-env-md-mcp";
 
     envFiles = [templates.kettle_runner_agent_env.path];
-    extraPath = [k5f planEnv];
+    extraPath = [planEnv];
 
     # idk man python... why
     extraPathWithPython = extraPath ++ [pkgs.python3];
@@ -83,6 +83,7 @@ in {
       codeUrl = "${codeUrl}/api/v1/runners/connect";
       keyFile = secrets.kettle_runner_key.path;
       forge = {
+        package = k5f;
         url = forgeUrl;
         launcherTokenFile = secrets.kettle_runner_launcher_token.path;
       };

@@ -358,16 +358,16 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1794684987,
-        "narHash": "sha256-8kPIzgYzM20IMFAq+HZi8yvrkQ6CvrrTvdXzwW1WccQ=",
-        "ref": "refs/tags/v0.0.2",
-        "rev": "eb7264a898f60bd5c14b34e57e1b31d6ed7dbad1",
-        "revCount": 95,
+        "lastModified": 1794711306,
+        "narHash": "sha256-xWz3ATw5aoxmMYhehjr3EBKyRa3cHH4zqiQrbSGYFYw=",
+        "ref": "refs/tags/v0.0.3",
+        "rev": "476754e7511490b6fda7d011939fc11c8c4821ee",
+        "revCount": 106,
         "type": "git",
         "url": "ssh://git@100.127.0.11:2222/v3xlabs/duplex.git"
       },
       "original": {
-        "ref": "refs/tags/v0.0.2",
+        "ref": "refs/tags/v0.0.3",
         "type": "git",
         "url": "ssh://git@100.127.0.11:2222/v3xlabs/duplex.git"
       }
@@ -909,11 +909,11 @@
         "rust-overlay": "rust-overlay_6"
       },
       "locked": {
-        "lastModified": 1794616302,
-        "narHash": "sha256-x8P5DaRf2QGFtklOj5bSyAqCf22E0jw2XCqHUYgDNz8=",
+        "lastModified": 1794713373,
+        "narHash": "sha256-6QJiXzdPJAtZZ7LwihF6puS7zLNntcIQi3BZntSzN1g=",
         "ref": "refs/heads/master",
-        "rev": "2c727a80cb148d9d42b897503dab54a5f172ca58",
-        "revCount": 881,
+        "rev": "5684d2177cc55ef043b51b261edb588cf8d64791",
+        "revCount": 884,
         "type": "git",
         "url": "ssh://git@100.127.0.11:2222/v3xlabs/kettle-code.git"
       },
