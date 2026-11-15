@@ -22,8 +22,6 @@ die() {
   exit 2
 }
 
-# The file holds one entry per line, so an entry cannot contain a newline or
-# the `=>` that separates a fix.
 check() {
   [ -n "$1" ] || die "empty entry"
   case $1 in
@@ -36,7 +34,6 @@ ensure() {
   touch "$file"
 }
 
-# Drop entries whose left-hand side equals $1, ignoring case.
 drop() {
   local tmp
   tmp=$(mktemp)

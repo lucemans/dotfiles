@@ -18,8 +18,6 @@ import urllib.request
 
 CANCEL = "\x18"
 
-# A digit in front of the mark can make it a decimal point or a thousands
-# separator, so there the mark only counts once whitespace follows it.
 CLAUSE_END = re.compile(r"(?<![0-9])[,.!?]+|[,.!?]+(?=\s)")
 
 PROMPT = ("\x1b[1mSay\x1b[0m   \x1b[2mreturn speaks · alt+1-3 picks · tab completes"
@@ -35,22 +33,13 @@ LABELS = {
 
 TRANSCRIPT_ROWS = 6
 CONTEXT_TURNS = 20
-# Typing has to rest this long before the model is asked to finish the sentence,
-# and completions start no closer together than the interval, so typing does
-# not turn into a stream of requests against the gateway's rate limit.
 COMPLETE_PAUSE = 1.0
 COMPLETE_INTERVAL = 3.0
 COMPLETE_WORDS = 2
 REQUEST_SECONDS = 20.0
-# How long to leave the gateway alone after it refuses for the rate limit,
-# when it does not say how long itself.
 RATE_LIMIT_REST = 15.0
-# The model reasons before it answers and that cannot be turned off on the
-# gateway, so the budget has to cover a few hundred tokens of reasoning first.
 ANSWER_TOKENS = 1024
 
-# The gateway constrains the answer to these shapes while the model writes it,
-# so a reply is either exactly this or an error, never a lookalike.
 ANSWERS = {
     "suggest": ("replies", {"type": "array", "items": {"type": "string"}, "minItems": 3, "maxItems": 3}),
     "complete": ("words", {"type": "string"}),
@@ -81,8 +70,6 @@ class Player:
     """What tts-play reports over the status pipe: its playback state, and each line the far end said."""
 
     def __init__(self, path):
-        # Non-blocking, so opening does not wait for tts-play. Until tts-play
-        # opens its end, select does not report the pipe at all.
         self.fd = os.open(path, os.O_RDONLY | os.O_NONBLOCK)
         self.state = "ready"
         self.partial = b""
@@ -128,7 +115,6 @@ class Assistant:
         self.asking = set()
         self.resting_until = 0.0
         self.error = ""
-        # Kinds the rate limit refused, for the caller to ask again once rested.
         self.limited = set()
 
     def can_ask(self, kind):
@@ -249,7 +235,6 @@ def read_events(fd, decoder):
         key = text[index]
         index += 1
         if key == "\x1b":
-            # Alt with a key and the arrow keys arrive as one burst, a lone escape does not.
             if index < len(text) and text[index] in "123":
                 events.append(("pick", text[index]))
                 index += 1
@@ -288,7 +273,6 @@ def draw(screen, player, assistant, transcript, spoken, pending, ghost, suggesti
             out.append("\x1b[2myou   " + text + "\x1b[0m\x1b[K\r\n")
     if transcript:
         out.append("\x1b[K\r\n")
-    # The cursor goes back to the end of the typed text, in front of the ghost.
     out.append("\x1b[2m" + spoken + "\x1b[0m" + pending + "\x1b7\x1b[2;3m" + ghost + "\x1b[0m\x1b[K\r\n\x1b[K\r\n")
     for number, text in enumerate(suggestions, 1):
         out.append("\x1b[1m" + str(number) + "\x1b[0m  " + text + "\x1b[K\r\n")
@@ -309,8 +293,6 @@ def converse(fd, screen, decoder, player, assistant, emit):
     ghost_for = None
     asked_for = None
     completed_at = float("-inf")
-    # Lines from the far end that arrive while suggestions are being written
-    # are answered together in one request once that one returns.
     want_suggestions = False
     typed_at = 0.0
 
@@ -448,8 +430,6 @@ def main():
 
     def emit(chunk):
         line = chunk.strip()
-        # A mark typed after a clause that already went out, like the second
-        # dot of an ellipsis, carries nothing to speak.
         if any(char.isalnum() for char in line):
             sys.stdout.write(line + "\n")
             sys.stdout.flush()
@@ -460,8 +440,6 @@ def main():
 
     screen.write("\x1b[?1049h")
     screen.flush()
-    # TCSANOW rather than the TCSAFLUSH that setraw defaults to, which would
-    # throw away whatever was typed while the window was still opening.
     tty.setraw(fd, termios.TCSANOW)
     try:
         cancelled = converse(fd, screen, decoder, player, assistant, emit)
@@ -475,7 +453,6 @@ def main():
         sys.stdout.flush()
         return
 
-    # The end of the text is what lets tts-play finish once it has spoken the rest.
     sys.stdout.close()
     linger(screen, player)
 

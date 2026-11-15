@@ -6,8 +6,6 @@ import wave
 
 import numpy as np
 
-# Plug-in control values from the recipe. The arithmetic that turns them into
-# seconds, hertz and gain is the arithmetic in MultiVoiceChorus.ny and delay.ny.
 CHORUS_SPEED = 1.90
 CHORUS_DEPTH = 2.90
 CHORUS_MIX = 3.40
@@ -36,8 +34,6 @@ def chorus(signal, rate):
 
     wet = tap(0) * (1.0 - fraction) + tap(1) * fraction
 
-    # The wet tap is a delayed copy, so this sum can never exceed the input
-    # peak and the plug-in's output limiter has nothing to do.
     return (CHORUS_MIX * wet + signal) / (1.0 + CHORUS_MIX)
 
 
@@ -76,8 +72,6 @@ with wave.open(io.BytesIO(sys.stdin.buffer.read()), "rb") as source:
 signal = np.frombuffer(frames, dtype="<i2").astype(np.float64) / 32768.0
 audio = delay(chorus(signal, rate))
 
-# The echoes add up to 1.13 of the dry peak, and the render arrives near full
-# scale, so the 16-bit conversion would clip without this.
 peak = np.max(np.abs(audio))
 if peak > 1.0:
     audio /= peak

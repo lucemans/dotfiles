@@ -64,7 +64,7 @@ in {
     [transport-udp]
     type=transport
     protocol=udp
-    bind=0.0.0.0:5060 ; ${config.v3x.address}:5060
+    bind=0.0.0.0:5060
 
     #include "${config.sops.templates.asterisk-pjsip.path}"
 
@@ -85,15 +85,11 @@ in {
     direct_media=no
     allow_transfer=no
 
-    ; overwrite networking shenanigans
     rtp_symmetric=yes
     force_rport=yes
     rewrite_contact=yes
     rtp_timeout=60
     rtp_timeout_hold=300
-
-    ; media_encryption=dtls
-    ; dtls_auto_generate_cert=yes
 
     [1002]
     type=aor

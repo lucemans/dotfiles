@@ -45,7 +45,6 @@ impl TryFrom<String> for Query {
     }
 }
 
-/// Append one item from the issue search endpoint, pull request or issue.
 pub fn push_issue(out: &mut String, item: &Value) {
     let repo = item
         .text("repository_url")

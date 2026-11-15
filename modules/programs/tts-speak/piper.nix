@@ -69,9 +69,6 @@ pkgs: let
     };
   };
 
-  # piper reads the voice configuration from <model>.onnx.json next to the
-  # model, so both files must share one directory. Upstream repositories name
-  # the pair inconsistently, hence the rename.
   mkVoice = name: voice:
     pkgs.runCommand "piper-voice-${name}" {nativeBuildInputs = [pkgs.jq];} ''
       mkdir -p $out

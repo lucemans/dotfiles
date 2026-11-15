@@ -6,9 +6,6 @@ const socketPath = process.env.HERDR_SOCKET_PATH;
 const paneId = process.env.HERDR_PANE_ID;
 const source = "user:pi-metadata";
 
-// Each report opens its own connection, so reports can arrive out of order, and
-// herdr drops any whose seq is not above the last one it accepted from this
-// source. Every report therefore carries the whole state.
 let seq = Date.now() * 1000;
 
 type Metadata = {
@@ -48,7 +45,6 @@ export default function (pi: ExtensionAPI): void {
   const state: Metadata = { title: undefined, model: undefined };
 
   pi.on("session_start", (_event, ctx) => {
-    // Print, JSON and RPC runs have no pane of their own to describe.
     active = ctx.mode === "tui";
     if (!active) {
       return;

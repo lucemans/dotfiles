@@ -70,9 +70,6 @@ impl TryFrom<String> for Label {
     }
 }
 
-/// Newest-updated pull requests or issues of one repository, through the
-/// search endpoint because it is the only list that filters on all of state,
-/// author, and label.
 pub fn list(github: &GitHub, kind: Kind, args: &ListArgs) -> Result<String, Error> {
     let mut query = format!("repo:{} {}", args.repo, kind.qualifier());
     match (args.state, kind) {

@@ -27,7 +27,6 @@
       inherit (f) sha256;
     };
 
-  # The path of the first file of a source.
   pathOf = src:
     src.path or (let
       files = filesOf src;

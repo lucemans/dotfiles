@@ -199,7 +199,6 @@ in {
             remote_endpoint = endpoint;
             remote_model = "nemotron-speech-streaming";
             remote_realtime = true;
-            # The system file first, so a user entry overrides it.
             vocabulary_files = ["/etc/voxtype/vocabulary.txt" "~/.config/voxtype/vocabulary.txt"];
             language = "en";
             streaming = true;
@@ -217,9 +216,6 @@ in {
           };
           hotkey.enabled = false;
           hotkey.mode = "toggle";
-          # The default chain tries wtype, then dotool, before ydotool. KDE has
-          # no virtual-keyboard protocol for wtype and nothing here runs dotoold,
-          # so every streamed word would pay for two failed spawns first.
           output.driver_order = ["ydotool"];
         };
       };
@@ -238,8 +234,6 @@ in {
       };
 
       systemd.user.services.voxtype = {
-        # Every output backend probes itself with `which`, which is absent from
-        # the minimal PATH NixOS gives user services.
         path = [
           (
             if nemotron
@@ -249,14 +243,11 @@ in {
           pkgs.which
         ];
         environment = {
-          # The flake wrapper only puts onnxruntime on LD_LIBRARY_PATH; the CUDA
-          # probe dlopens libcudart.so by bare name and falls back to CPU without it.
           LD_LIBRARY_PATH = lib.mkIf (!nemotron) (
             lib.makeLibraryPath [pkgs.cudaPackages.cuda_cudart pkgs.cudaPackages.cudnn]
           );
           VOXTYPE_CONFIG = "/etc/voxtype/config.toml";
           VOXTYPE_PREVIEW_FILE = lib.mkIf nemotron "%t/voxtype/preview.txt";
-          # programs.ydotool exports this only to login shells, not to user services.
           YDOTOOL_SOCKET = "/run/ydotoold/socket";
         };
         serviceConfig.UMask = "0077";

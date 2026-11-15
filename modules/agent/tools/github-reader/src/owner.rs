@@ -4,7 +4,6 @@ use serde::Deserialize;
 
 use crate::error::Error;
 
-/// A GitHub user or organization login.
 #[derive(Debug, Deserialize)]
 #[serde(try_from = "String")]
 pub struct Owner(String);

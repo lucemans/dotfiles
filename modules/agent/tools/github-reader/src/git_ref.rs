@@ -4,7 +4,6 @@ use serde::Deserialize;
 
 use crate::{error::Error, github::encode};
 
-/// A branch, tag, or commit SHA.
 #[derive(Debug, Deserialize)]
 #[serde(try_from = "String")]
 pub struct GitRef(String);

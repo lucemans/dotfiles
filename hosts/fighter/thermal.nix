@@ -4,8 +4,7 @@ _: {
     pkgs,
     ...
   }: {
-    # The in-tree nct6683 driver detects this MSI board as nct6687, but exposes PWM as read-only.
-    # The out-of-tree nct6687 driver provides writable fan controls for CoolerControl.
+    # The in-tree nct6683 driver detects this MSI board as nct6687 but exposes PWM read-only.
     boot.blacklistedKernelModules = ["nct6683"];
     boot.extraModulePackages = [config.boot.kernelPackages.nct6687d];
     boot.kernelModules = ["nct6687"];

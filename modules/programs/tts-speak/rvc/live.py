@@ -13,8 +13,6 @@ import types
 import numpy as np
 import torch
 
-# Applio's realtime core imports pedalboard for post-processing effects that
-# stay disabled here, and nixpkgs does not package it.
 effects = types.ModuleType("pedalboard")
 for name in ["Pedalboard", "Chorus", "Distortion", "Reverb", "PitchShift", "Limiter",
              "Gain", "Bitcrush", "Clipping", "Compressor", "Delay"]:
@@ -23,9 +21,6 @@ sys.modules["pedalboard"] = effects
 
 from rvc.realtime.core import AUDIO_SAMPLE_RATE, VoiceChanger  # noqa: E402
 
-# A block is the unit the model converts, so it sets most of the delay. On
-# the CPU a quarter second converts in under 0.1 s, which leaves room for a
-# TTS renderer running at the same time.
 BLOCK_SECONDS = 0.25
 CROSSFADE_SECONDS = 0.05
 CONTEXT_SECONDS = 0.5
@@ -33,8 +28,6 @@ SILENT_DB = -50
 INDEX_RATE = 0.75
 PROTECT = 0.5
 
-# Named like the rest of the TTS streams, so the call probe in tts-play does
-# not take this recorder and player for a voice call and duck the speech.
 MIC_NODE = "tts-rvc-mic"
 VOICE_NODE = "tts-rvc-voice"
 MONITOR_NODE = "tts-rvc-monitor"
@@ -68,9 +61,6 @@ def player(node, target=None):
 
 
 voice = player(VOICE_NODE, sink)
-# Plays the converted voice on the default output as well, so it can be heard
-# while speaking. Off at the start, because hearing yourself late makes it
-# hard to keep talking.
 monitor = None
 
 
@@ -96,8 +86,6 @@ tty.setcbreak(keys, termios.TCSANOW)
 dropped = 0
 try:
     while True:
-        # A block that takes longer to convert than to speak would push every
-        # later block further behind, so the oldest audio goes instead.
         behind = backlog() - block_bytes
         if behind > 0:
             take(behind - behind % 4)

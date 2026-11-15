@@ -20,7 +20,6 @@
       inherit pkgs;
       package = self'.packages.zsh;
       runtimeInputs = [
-        # nix
         pkgs.nil
         pkgs.nixd
         pkgs.statix
@@ -29,7 +28,6 @@
         pkgs.nix-inspect
         pkgs.nh
 
-        # other
         pkgs.file
         pkgs.unzip
         pkgs.zip

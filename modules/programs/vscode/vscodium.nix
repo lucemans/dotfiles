@@ -25,7 +25,6 @@
         unifiedjs.vscode-mdx
         rust-lang.rust-analyzer
         vscode-icons-team.vscode-icons
-        # juanblanco.solidity
         nefrob.vscode-just-syntax
         redhat.vscode-yaml
         mkhl.direnv

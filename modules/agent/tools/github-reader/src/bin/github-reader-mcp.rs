@@ -1,6 +1,3 @@
-//! The MCP server command a harness starts: it joins stdin and stdout to the
-//! github-reader socket, so the token stays with the daemon outside the sandbox.
-
 use std::{
     io::{self, Write},
     net::Shutdown,

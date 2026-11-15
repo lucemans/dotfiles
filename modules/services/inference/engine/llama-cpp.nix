@@ -1,22 +1,8 @@
-# Every llama.cpp build a model can pick, by name, and the code that builds them.
-#
-# A model that sets no `llama-cpp` gets `default`. To try another version, a fork or a patch,
-# add a chunk to `builds` and name it in the model.
-#
-#   version      what llama.cpp reports as its version; a b-tag checkout is a
-#                dev build that reports "0.7.0-dev", so name the tag instead
-#   src          arguments for fetchFromGitHub
-#   npmDepsHash  of the web UI that llama-server builds
-#   patches      files applied on top, none when left out
-#
-# The CPU flags and the flash-attention KV types depend on the machine, so its model file passes
-# them in.
 let
   default = "v0.8.0";
 
   builds = {
-    # Flint (FlintForCausalLM, #30928), DeepSeek-V4.1-Flash (deepseek41, #31086) and LFM3 (lfm3)
-    # need at least this release.
+    # Flint (#30928), DeepSeek-V4.1-Flash (#31086) and LFM3 need at least this release.
     "v0.8.0" = {
       version = "0.8.0";
       src = {
@@ -30,13 +16,6 @@ let
     };
   };
 in
-  # Builds every entry of `builds` for one machine, though only the ones a model names are
-  # evaluated. `cpuFlags` matter for the layers and experts that stay on the CPU, since the
-  # models run on the GPU. `flashAttnQuants` lists the KV cache type pairs the CUDA
-  # flash-attention kernels are built for, as "k-v;k-v". A model that asks for a pair outside
-  # the list fails to load.
-  #
-  # Returns `{ default, builds.<name> = { package, server }; }`.
   {
     lib,
     pkgs,

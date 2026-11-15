@@ -1,7 +1,3 @@
-# The in-game ADA voice is Google's en-US-Wavenet-C put through Audacity's
-# Multi-Voice Chorus and Delay effects, as described in
-# https://satisfactory.guru/articles/read/index/id/47/name/ADA+Voice
-# This reproduces that recipe: the same cloud voice, the same two effects.
 pkgs: keyFile: let
   effects = pkgs.writers.writePython3Bin "ada-effects" {
     libraries = [pkgs.python3Packages.numpy];
@@ -16,8 +12,6 @@ in
       scratch=$(mktemp -d)
       trap 'rm -rf "$scratch"' EXIT
 
-      # printf is a shell builtin, so the key never reaches a process table
-      # entry, and curl reads the header from the file instead of its argv.
       umask 077
       printf 'header = "X-Goog-Api-Key: %s"\n' "$(cat ${keyFile})" > "$scratch/curl.conf"
 

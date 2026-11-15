@@ -57,8 +57,6 @@ in {
           iptables -A FORWARD -i wg0 -s ${guests} -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
           iptables -A FORWARD -i wg0 -s ${guests} -j DROP
 
-          # v3x-guest-allow is populated by other modules, so it is created
-          # here but never flushed here.
           iptables -N v3x-guest-allow 2>/dev/null || true
 
           iptables -N v3x-guests 2>/dev/null || iptables -F v3x-guests
@@ -71,8 +69,6 @@ in {
           iptables -I nixos-fw 1 -i wg0 -s ${guests} -j v3x-guests
         ''
         + lib.optionalString (!isHub) ''
-          # applications that bind to the default route address (sofia-sip) would
-          # otherwise be dropped by the hub, which allows this peer's address only.
           iptables -t nat -A POSTROUTING -o wg0 ! -s ${me.address} -j SNAT --to-source ${me.address}
         '';
 

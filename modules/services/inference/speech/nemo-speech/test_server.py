@@ -104,7 +104,7 @@ def realtime(contexts):
         events.append(json.loads(ws.recv(timeout=60)))
         assert events[1]["type"] == "session.updated", events[1]
 
-        step = 3200  # 100 ms
+        step = 3200
         for offset in range(0, len(pcm), step):
             ws.send(pcm[offset : offset + step])
         ws.send(json.dumps({"type": "input_audio_buffer.commit"}))

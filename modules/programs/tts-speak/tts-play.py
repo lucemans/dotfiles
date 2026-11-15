@@ -24,39 +24,26 @@ PROBE_RATE = 16000
 PROBE_FRAME = 320
 SPEECH_LEVEL = 0.008 * 32768.0
 SPEECH_FRAMES = 2
-# Words inside one utterance of the far end are closer together than this.
 UTTERANCE_GAP = 0.5
-# Backchannels like "yeah" or "hmm" end before this and only lower the speech.
 INTERRUPT_SECONDS = 0.5
-# The far end has finished its turn once it has been quiet this long.
 SILENCE_RELEASE = 0.7
 PREROLL_BYTES = int(0.3 * PROBE_RATE) * 2
-# A turn this long goes to the transcriber in parts, so the text keeps up.
 LONGEST_BYTES = 20 * PROBE_RATE * 2
 
-# The whole output sits this far below the level the voices render at.
 LEVEL = 0.75
 DUCK_GAIN = 0.2
 DUCK_SECONDS = 0.08
 TRAIL_SECONDS = 0.2
 RESUME_SECONDS = 0.02
 
-# After an interruption the speech picks back up at the start of the sentence
-# that was talked over, like a speaker would, or at the start of its phrase
-# when the sentence began further back than this.
 REWIND_SECONDS = 6.0
 HISTORY_SECONDS = REWIND_SECONDS + INTERRUPT_SECONDS + 1.0
 PAUSE_WINDOW = 0.02
 PAUSE_RATIO = 0.1
-# The renderers leave 0.45 s after a sentence and 0.2 s after a comma, and a
-# gap between words is shorter than either.
 SENTENCE_PAUSE = 0.35
 PHRASE_PAUSE = 0.15
-# Silence kept in front of the restart, so it does not begin on the first syllable.
 BREATH_SECONDS = 0.15
 
-# How far ahead of the speakers we are allowed to run. It has to cover a stall in
-# this loop, and it is also how long a pause takes to become audible.
 LEAD_SECONDS = 0.05
 TICK = 0.01
 
@@ -199,8 +186,6 @@ class CallProbe:
         self.loud = 0
         self.last_speech = float("-inf")
         self.onset = float("-inf")
-        # Audio from just before the speech was loud enough to count, so the
-        # first syllable reaches the transcriber too.
         self.recent = bytearray()
         self.utterance = None
         self.heard = []
@@ -355,7 +340,6 @@ def main():
         transcriber = subprocess.Popen([args.transcriber], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                        stderr=subprocess.DEVNULL)
         os.set_blocking(transcriber.stdout.fileno(), False)
-        # Buffered like the playback, so a long turn never stalls the audio.
         ear = Fanout([transcriber])
 
     frame = 2 * channels
@@ -378,7 +362,6 @@ def main():
 
     held = False
     gain = LEVEL
-    # Everything played since the last interruption, so the next one can go back.
     history = bytearray()
     waiting = False
     reported = "ready"
@@ -428,7 +411,6 @@ def main():
             try:
                 ear.flush()
             except BrokenPipeError:
-                # The speech matters more than the transcript, so it carries on without one.
                 transcriber = None
         probe.heard.clear()
 

@@ -22,8 +22,6 @@
       autoNumlock = true;
     };
 
-    # xkeyboard-config has no caps: option that emits a symbol key, so the
-    # remap happens at evdev level instead of in the keyboard layout.
     services.keyd = {
       enable = true;
       keyboards.default = {

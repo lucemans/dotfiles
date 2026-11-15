@@ -45,9 +45,6 @@
     systemd.services.garage = {
       after = ["wireguard-wg0.service"];
       wants = ["wireguard-wg0.service"];
-      # Single-node mode lays out this node and imports the key and bucket
-      # named in the environment file on each start, so none of it is state
-      # set up by hand.
       serviceConfig = {
         ExecStart = lib.mkForce "${garage} server --single-node --default-bucket";
       };

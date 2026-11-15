@@ -29,25 +29,17 @@
           default-retention-period = "3 months";
         };
         chunking = {
-          # The minimum NAR size to trigger chunking
-          #
-          # If 0, chunking is disabled entirely for newly-uploaded NARs.
-          # If 1, all NARs are chunked.
-          nar-size-threshold = 64 * 1024; # 64 KiB
+          nar-size-threshold = 64 * 1024;
 
-          # The preferred minimum size of a chunk, in bytes
-          min-size = 16 * 1024; # 16 KiB
+          min-size = 16 * 1024;
 
-          # The preferred average size of a chunk, in bytes
-          avg-size = 64 * 1024; # 64 KiB
+          avg-size = 64 * 1024;
 
-          # The preferred maximum size of a chunk, in bytes
-          max-size = 256 * 1024; # 256 KiB
+          max-size = 256 * 1024;
         };
       };
     };
 
-    # listen binds a tunnel address that does not exist until wg0 is up.
     systemd.services.atticd = {
       after = ["wireguard-wg0.service"];
       wants = ["wireguard-wg0.service"];

@@ -1,5 +1,3 @@
-# extension inspiration:
-# - https://github.com/vimlinuz/nixos/blob/main/homes/santosh/modules/firefox/extension.nix
 {
   flake.homeModules.firefox = {pkgs, ...}: {
     programs.firefox = {
@@ -9,10 +7,6 @@
         "nl"
         "zh-CN"
       ];
-      # preferences = {
-      #   "browser.startup.homepage" = "https://home.v3x.sh";
-      #   "privacy.resistFingerprinting" = true;
-      # };
       policies = {
         AppAutoUpdate = false;
         BackgroundAppUpdate = false;
@@ -37,8 +31,6 @@
         DontCheckDefaultBrowser = true;
         OfferToSaveLogins = false;
         DefaultDownloadDirectory = "/home/luc/Downloads";
-
-        # ExtensionSettings = import ./extensions.nix;
       };
       profiles.default.search = {
         force = true;

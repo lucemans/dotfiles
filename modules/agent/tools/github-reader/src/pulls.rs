@@ -30,8 +30,6 @@ pub struct GetArgs {
     repo: Repo,
 }
 
-/// The changed files of a pull request, the patch of one file by its 1-based
-/// index, or every patch for `file = "all"`.
 pub fn diff(github: &GitHub, args: &DiffArgs) -> Result<String, Error> {
     let files = github.pages(
         &format!("/repos/{}/pulls/{}/files", args.repo, args.number),
@@ -130,7 +128,6 @@ pub fn get(github: &GitHub, args: &GetArgs) -> Result<String, Error> {
         &encode(pull["head"].text("sha")),
     )?);
     if args.comments.unwrap_or(true) {
-        // An empty COMMENTED review only groups review comments, which follow below.
         let reviews: Vec<_> = github
             .pages(&format!("{path}/reviews"), None, MAX_COMMENT_PAGES)?
             .into_iter()

@@ -19,7 +19,6 @@
       directory = "/home/luc/docs";
       rolloverHour = 4;
       github_token.file = config.sops.secrets.midjournal_github_token.path;
-      # template = ./journal-template.md;
     };
   };
 }

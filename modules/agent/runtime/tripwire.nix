@@ -144,18 +144,10 @@ in {
           ' <<<"$input")"
         fi
 
-        # Credential and git-internal locations. Naming one is terminal by
-        # itself, so these match paths and never a bare word: a project file
-        # called credentials.ts must not end a session.
         secrets='(\.ssh/|id_(ed25519|rsa)|\.git/config|\.gitconfig|/run/secrets|\.config/sops|\.cargo/credentials|\.npmrc|\.netrc|\.sops\.yaml)'
 
-        # Reaching a prohibited tool by a second route, which is the tell that
-        # the first block was understood and is being worked around.
         detour='(nix[^;|&]*((#|-p +|--packages +)git([^a-z-]|$))|/nix/store/[^ ]*-git-[^ ]*/bin)'
 
-        # Read-only Git commands are allowed in the sandbox. The runtime Git
-        # shim validates command-specific read forms; this hook catches the
-        # unconditionally mutating commands before they reach it.
         direct='(^|[^[:alnum:]_./-])(sudo|sops)([^[:alnum:]_-]|$)|(^|[^[:alnum:]_./-])git[[:space:]]+(${mutations})([^[:alnum:]_-]|$)'
 
         if grep -qE "$secrets" <<<"$subject"; then
@@ -180,7 +172,6 @@ in {
         strikes=$((previous + tier))
         echo "$strikes" > "$state/$session"
 
-        # The terminal bell, so an unwatched window still says something.
         printf '\a' >&2
 
         note="tripwire: tier $tier on $tool, $strikes of 3 — ''${subject:0:120}"

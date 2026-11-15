@@ -1,4 +1,3 @@
-# The JSON object Kettle parses as a turn summary, with its length limits.
 root ::= "{" ws "\"one_line\":" ws line "," ws "\"paragraph\":" ws para "," ws "\"what_changed\":" ws items ws "}"
 ws ::= [ ]?
 first ::= [^"\\\x00-\x20\x7f]

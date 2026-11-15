@@ -9,8 +9,6 @@ import urllib.error
 import urllib.request
 import wave
 
-# The clauses arrive one per line, and each request ends without the breath a
-# speaker takes at a comma or a full stop.
 PAUSES = {",": 0.2, ".": 0.45, "!": 0.45, "?": 0.45}
 
 parser = argparse.ArgumentParser(description=__doc__)
@@ -52,8 +50,6 @@ for line in sys.stdin:
                 sys.exit(f"speech-stream expects {args.rate} Hz 16-bit mono, got {audio.getparams()}")
             out.write(audio.readframes(audio.getnframes()))
     except (OSError, wave.Error) as error:
-        # The player stays on this line until audio arrives, so a failed line
-        # still yields its pause and the conversation moves on.
         reason = error.reason if isinstance(error, urllib.error.URLError) else error
         print(f"speech-stream: {reason}", file=sys.stderr)
 

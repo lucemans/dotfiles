@@ -8,7 +8,6 @@ const INSTRUCTIONS: &str = "Read-only GitHub: pull requests, issues, CI checks, 
 const MAX_LINE_BYTES: u64 = 1024 * 1024;
 const PROTOCOL_VERSION: &str = "2025-06-18";
 
-/// One MCP client over newline-delimited JSON-RPC.
 pub struct Session<'a, R, W> {
     github: &'a GitHub,
     reader: R,
@@ -46,7 +45,6 @@ impl<'a, R: BufRead, W: Write> Session<'a, R, W> {
                     self.writer.flush()?;
                 }
             }
-            // A line without a newline is the end of input or longer than the limit.
             if !line.ends_with('\n') {
                 return Ok(());
             }
@@ -67,7 +65,6 @@ impl<'a, R: BufRead, W: Write> Session<'a, R, W> {
         }
     }
 
-    /// The response to one request, or nothing for a notification.
     fn respond(&self, request: &Value) -> Option<Value> {
         let id = request.get("id")?;
         let params = &request["params"];

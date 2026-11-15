@@ -3,8 +3,6 @@ pkgs: let
 
   lines = import ./lines.nix;
 
-  # A clip is addressed by its position in lines.nix, which is also the line
-  # rofi reports with -format i, so the menu and the audio cannot drift apart.
   fetch = pkgs.writeText "glados-voicelines.curl" (
     lib.concatStringsSep "\n" (
       lib.imap0 (index: line: ''

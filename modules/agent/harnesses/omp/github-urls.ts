@@ -1,10 +1,6 @@
 import { InternalUrlRouter } from "@oh-my-pi/pi-coding-agent/internal-urls";
 import type { InternalResource, InternalUrl, ResolveContext } from "@oh-my-pi/pi-coding-agent/internal-urls";
 
-// OMP resolves pr:// and issue:// through the gh CLI, which needs a token in
-// the sandbox. These handlers send the same reads to the github_reader MCP
-// server, whose daemon holds a read-only token outside the sandbox.
-
 type Scheme = "issue" | "pr";
 
 type Target =
@@ -119,9 +115,6 @@ const resolve = async (scheme: Scheme, url: InternalUrl, context?: ResolveContex
 export default function (): void {
   const router = InternalUrlRouter.instance();
   for (const scheme of schemes) {
-    // The spread keeps OMP's own fields, such as `spec`. It drops prototype
-    // methods, and OMP's own `promptDoc` lists these schemes only when `gh`
-    // is on PATH, so both are supplied here.
     router.register({
       ...router.getHandler(scheme),
       scheme,

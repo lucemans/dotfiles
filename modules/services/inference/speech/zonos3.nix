@@ -7,7 +7,6 @@
 }: let
   inherit (pkgs) lib;
 
-  # Git submodules of the source, which a flake input does not fetch.
   ggml = pkgs.fetchFromGitHub {
     owner = "ggml-org";
     repo = "ggml";
@@ -97,7 +96,6 @@ in {
     checkEndpoint = "/v2/health";
     ttl = 300;
     concurrencyLimit = 1;
-    # The server answers only pcm and wav, but OpenAI clients ask for mp3.
     filters.setParams = {
       speaker_mode = "embedding";
       response_format = "wav";

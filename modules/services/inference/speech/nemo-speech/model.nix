@@ -1,13 +1,10 @@
 {pkgs}: let
-  # `main` at ebe59e5 holds the March 2026 checkpoint (the .nemo was replaced on
-  # 2026-03-13). The branch `nemotron-speech-streaming-jan2026` is the
-  # superseded January checkpoint.
+  # The .nemo was replaced on 2026-03-13; this revision is the replacement.
   revision = "ebe59e5a817142986528bbbee5dba8db7b38ed50";
 
   checkpoint = pkgs.fetchurl {
     name = "nemotron-speech-streaming-en-0.6b.nemo";
     url = "https://huggingface.co/nvidia/nemotron-speech-streaming-en-0.6b/resolve/${revision}/nemotron-speech-streaming-en-0.6b.nemo";
-    # The LFS object id Hugging Face reports for this file.
     hash = "sha256-KDY4BUxE9nlOdP6a+QSNeKbZ1sBYwSExhWx4WaYqyc0=";
   };
 

@@ -1,5 +1,4 @@
 {inputs, ...}: let
-  # Also compiled into the bridge as SOCKET_PATH in src/bin/github-reader-mcp.rs.
   socket = "/run/github-reader/socket";
 in {
   perSystem = {
@@ -18,8 +17,6 @@ in {
     };
   };
 
-  # The daemon holds the token and runs outside every agent sandbox. A sandbox
-  # gets only the socket, and `github-reader-mcp` joins a harness to it.
   flake.nixosModules.tools = {
     config,
     pkgs,
@@ -59,9 +56,6 @@ in {
       };
     };
 
-    # Not a device node, but bound the same way: only while it exists. The
-    # directory is bound rather than the socket, so a recreated socket stays
-    # reachable from sandboxes that are already running.
     agentRuntime.toolsets.base.devices = [(dirOf socket)];
   };
 }

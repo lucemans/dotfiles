@@ -72,7 +72,6 @@ pub fn checks(github: &GitHub, args: &ChecksArgs) -> Result<String, Error> {
     Ok(bounded(out))
 }
 
-/// Failing and pending check runs and commit statuses in full, passing ones by name.
 pub fn check_summary(github: &GitHub, repo: &Repo, reference: &str) -> Result<String, Error> {
     let runs = github.pages(
         &format!("/repos/{repo}/commits/{reference}/check-runs"),
@@ -272,14 +271,12 @@ pub fn runs(github: &GitHub, args: &RunsArgs) -> Result<String, Error> {
     Ok(bounded(out))
 }
 
-/// The conclusion of a finished run, job, or step, or its status while it runs.
 fn outcome(item: &Value) -> &str {
     item["conclusion"]
         .as_str()
         .unwrap_or_else(|| item.text("status"))
 }
 
-/// Actions prefixes every log line with an RFC 3339 timestamp.
 fn without_timestamp(line: &str) -> &str {
     match line.split_once(' ') {
         Some((stamp, rest))

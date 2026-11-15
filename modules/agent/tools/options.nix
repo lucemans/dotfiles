@@ -8,11 +8,6 @@
   local = lib.filterAttrs (_: s: s ? command) servers;
   bearers = lib.filterAttrs (_: s: s ? bearer) servers;
 in {
-  # One definition per server, in no harness's vocabulary. A local server names
-  # its `command`, and its package is the one of that name in the `from` flake,
-  # this flake unless set. A remote server has a `url` instead, and `bearer`
-  # names the sops secret that holds its token. `timeout` is in milliseconds,
-  # 30000 unless set, and `null` leaves each harness on its own default.
   options.agentRuntime.servers = lib.mkOption {
     type = lib.types.attrsOf lib.types.attrs;
   };
@@ -35,10 +30,6 @@ in {
       system = pkgs.stdenv.hostPlatform.system;
       inherit (config.agentRuntime) toolsets;
     in {
-      # A toolset is what a session opts into beyond `base`, which every session
-      # has: MCP servers, packages on PATH and device nodes in the sandbox.
-      # Harness modules turn `agentRuntime.servers` into their own config
-      # spelling.
       options.agentRuntime = {
         servers = lib.mkOption {
           type = lib.types.attrsOf lib.types.attrs;
@@ -69,8 +60,6 @@ in {
       };
 
       config = {
-        # A bearer becomes the path of its secret here, so a renamed secret is a
-        # build error rather than a server that fails to authenticate.
         agentRuntime.servers =
           lib.mapAttrs (
             _: s: s // lib.optionalAttrs (s ? bearer) {bearer = config.sops.secrets.${s.bearer}.path;}
@@ -79,8 +68,6 @@ in {
 
         sops.secrets = lib.mapAttrs' (_: s: lib.nameValuePair s.bearer {owner = "luc";}) bearers;
 
-        # Every server, package and device, from every other toolset, so it
-        # never falls behind when one is added.
         agentRuntime.toolsets.all = let
           others = lib.attrValues (removeAttrs toolsets ["all"]);
         in {
@@ -92,8 +79,6 @@ in {
           devices = lib.unique (lib.concatMap (t: t.devices) others);
         };
 
-        # A server is also a toolset of its own in the picker, so the two share
-        # one namespace.
         assertions =
           [
             {
@@ -113,7 +98,6 @@ in {
 
         environment.systemPackages = [
           inputs.self.packages.${system}.mcp-servers
-          # Support packages, not servers.
           inputs.self.packages.${system}.playwright-mcp-icon
           inputs.self.packages.${system}.playwright-mcp-desktop
           pkgs.playwright-driver

@@ -1,7 +1,5 @@
 import type { ExtensionAPI } from "@oh-my-pi/pi-coding-agent";
 
-// `agent` reads the last entry of this type to resume a session with the
-// toolsets it ran with.
 const customType = "agent.toolsets";
 
 export default function (pi: ExtensionAPI): void {

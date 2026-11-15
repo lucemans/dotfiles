@@ -4,10 +4,7 @@ import sys
 
 from piper import PiperVoice, SynthesisConfig
 
-# Stretch on top of the phoneme length the voice ships with.
 PACE = 1.2
-# The clauses arrive one per line, and piper ends each one without the breath
-# a speaker takes at a comma or a full stop.
 PAUSES = {",": 0.2, ".": 0.45, "!": 0.45, "?": 0.45}
 
 voice = PiperVoice.load(sys.argv[1])

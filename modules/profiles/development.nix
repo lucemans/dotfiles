@@ -7,7 +7,6 @@
     selfpkgs = self.packages.${pkgs.stdenv.hostPlatform.system};
   in {
     imports = [
-      # self.nixosModules.cursor
       self.nixosModules.vscodium
       self.nixosModules.tools
       self.nixosModules.opencode

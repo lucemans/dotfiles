@@ -65,8 +65,6 @@ in {
     system = pkgs.stdenv.hostPlatform.system;
     prisma-engines = inputs.prisma-nixpkgs.legacyPackages.${system}.prisma-engines;
     prisma = inputs.prisma-nixpkgs.legacyPackages.${system}.prisma;
-    # litellm comes from a pinned newer nixpkgs: the decision routes need
-    # >= 1.104.2 and nixos-unstable lags behind. Its closure is self-contained.
     litellmPkgs = inputs.nixpkgs-litellm.legacyPackages.${system}.extend (_final: prev: {
       pythonPackagesExtensions =
         prev.pythonPackagesExtensions
@@ -165,14 +163,11 @@ in {
         HOME = "/var/lib/litellm";
         PRISMA_QUERY_ENGINE_BINARY = lib.getExe' prisma-engines "query-engine";
         PRISMA_SCHEMA_ENGINE_BINARY = lib.getExe' prisma-engines "schema-engine";
-        # litellm derives the OAuth redirect uri from the address it is bound
-        # to, which behind the proxy is not the address the browser used.
         PROXY_BASE_URL = "https://${services.inference.name}";
         GENERIC_CLIENT_ID = "litellm";
         GENERIC_AUTHORIZATION_ENDPOINT = "https://${services.auth.name}/ui/oauth2";
         GENERIC_TOKEN_ENDPOINT = "https://${services.auth.name}/oauth2/token";
         GENERIC_USERINFO_ENDPOINT = "https://${services.auth.name}/oauth2/openid/litellm/userinfo";
-        # Kanidm rejects an authorization code flow without PKCE.
         GENERIC_CLIENT_USE_PKCE = "true";
       };
       settings = {
@@ -284,13 +279,9 @@ in {
 
     systemd.services.litellm = {
       requires = ["postgresql.service"];
-      # host binds a tunnel address that does not exist until wg0 is up.
       after = ["postgresql.service" "wireguard-wg0.service"];
       wants = ["wireguard-wg0.service"];
       path = [pkgs.openssl];
-      # serviceConfig = {
-      # TimeoutStartSec = "2min";
-      # };
     };
   };
 }

@@ -12,7 +12,6 @@ in {
       };
     };
 
-    # listenAddress binds a tunnel address that does not exist until wg0 is up.
     systemd.services.mealie = {
       after = ["wireguard-wg0.service"];
       wants = ["wireguard-wg0.service"];

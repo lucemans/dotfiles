@@ -22,7 +22,6 @@
     imports = [
       self.nixosModules.rollout
     ];
-    # programs.nix-index-database.comma.enable = true;
 
     nix.settings.experimental-features = ["nix-command" "flakes"];
     programs.nix-ld.enable = true;
@@ -30,8 +29,7 @@
 
     nix.gc.automatic = true;
 
-    # CVE-2026-111943: block both trust paths to compromised eMudhra intermediates.
-    # https://emudhra.we-have-a-problem.com/
+    # CVE-2026-111943: compromised eMudhra intermediate CAs.
     security.pki.caCertificateBlacklist = [
       "Comodo AAA Services root"
       "emSign ECC Root CA - G3"

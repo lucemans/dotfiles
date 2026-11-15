@@ -13,8 +13,6 @@ use crate::error::Error;
 const API: &str = "https://api.github.com";
 const CACHE_ENTRIES: usize = 512;
 const DEFAULT_PAGE_SIZE: u32 = 30;
-// Job logs answer with a redirect to short-lived blob storage. The token is
-// never sent there, and no other destination is followed.
 const LOG_HOST_SUFFIXES: [&str; 2] = [".actions.githubusercontent.com", ".blob.core.windows.net"];
 const MAX_LOG_BYTES: u64 = 64 * 1024 * 1024;
 const PAGE_SIZE: usize = 100;
@@ -24,7 +22,6 @@ struct Cached {
     body: Value,
 }
 
-/// Read-only GitHub REST client. Every request it can make is a GET.
 pub struct GitHub {
     agent: Agent,
     cache: Mutex<HashMap<String, Cached>>,
@@ -47,8 +44,6 @@ impl GitHub {
         }
     }
 
-    /// GET `path` from the REST API. A repeated path is a conditional request,
-    /// and GitHub does not count a 304 answer against the rate limit.
     pub fn get(&self, path: &str) -> Result<Value, Error> {
         let etag = self.cache().get(path).map(|cached| cached.etag.clone());
         let mut request = self.request(path);
@@ -88,7 +83,6 @@ impl GitHub {
         Ok(body)
     }
 
-    /// The plain-text log of one Actions job.
     pub fn job_log(&self, path: &str) -> Result<String, Error> {
         let mut response = self.request(path).call()?;
         let status = response.status().as_u16();
@@ -130,8 +124,6 @@ impl GitHub {
         }
     }
 
-    /// GET every page of a list endpoint, up to `max_pages`. `field` names the
-    /// array for endpoints that wrap it in an object.
     pub fn pages(
         &self,
         path: &str,
@@ -180,7 +172,6 @@ impl GitHub {
     }
 }
 
-/// Percent-encode one URL query value or path segment.
 pub fn encode(value: &str) -> String {
     let mut encoded = String::with_capacity(value.len());
     for byte in value.bytes() {

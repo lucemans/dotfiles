@@ -1,7 +1,3 @@
-# Downloads and verifies model files at runtime, outside the Nix store.
-#
-# `files` is the list `default.nix` returns: { repo, rev, file, sha256, gated, dest } for each
-# file. Returns the program a systemd unit runs.
 {
   lib,
   pkgs,
@@ -18,7 +14,6 @@ pkgs.writeShellApplication {
         return 0
       fi
       mkdir -p "$(dirname "$dest")"
-      # A file with no `.ok` marker, such as one copied in by hand, is accepted when its hash matches.
       if [ -f "$dest" ]; then
         echo "verifying $dest"
         got=$(sha256sum "$dest" | cut -d' ' -f1)
@@ -34,7 +29,6 @@ pkgs.writeShellApplication {
         return 0
       fi
       echo "downloading $dest"
-      # Exit 33 means the partial file already holds every byte, so it only needs the hash check.
       curl --fail --location --retry 5 --retry-delay 10 --continue-at - --output "$dest.part" "$url" || rc=$?
       if [ "$rc" -ne 0 ] && [ "$rc" -ne 33 ]; then
         echo "download failed for $dest (curl exit $rc)" >&2

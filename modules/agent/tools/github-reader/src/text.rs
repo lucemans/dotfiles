@@ -4,7 +4,6 @@ use serde_json::Value;
 
 const MAX_OUTPUT_BYTES: usize = 120_000;
 
-/// Lenient reads of GitHub JSON: a missing or null field renders as empty.
 pub trait Field {
     fn count(&self, key: &str) -> u64;
     fn login(&self, key: &str) -> &str;
@@ -45,7 +44,6 @@ impl Field for Value {
     }
 }
 
-/// Cut `output` to a size an agent context can hold.
 pub fn bounded(mut output: String) -> String {
     if output.len() > MAX_OUTPUT_BYTES {
         output.truncate(output.floor_char_boundary(MAX_OUTPUT_BYTES));
@@ -54,7 +52,6 @@ pub fn bounded(mut output: String) -> String {
     output
 }
 
-/// Append one comment, review, or review comment under its own heading.
 pub fn push_comment(out: &mut String, comment: &Value, detail: &str) {
     let body = comment.text("body").trim();
     let at = match comment.text("submitted_at") {

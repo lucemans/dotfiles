@@ -1,6 +1,3 @@
-# Turns what the far end of a call says into text, so the typing window can
-# follow the conversation. faster-whisper runs on the CPU in int8, which keeps
-# a few seconds of speech well under a second.
 pkgs: let
   revision = "d1d751a5f8271d482d14ca55d9e2deeebbae577f";
   file = name: hash:

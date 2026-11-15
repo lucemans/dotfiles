@@ -46,7 +46,6 @@
         };
         voxtype = {
           key = "Scroll Lock";
-          # command = "voxtype record toggle";
           command = ''sh -c 'voxtype record toggle $([ "$XDG_SESSION_DESKTOP" = temple ] && echo --no-osd)' '';
         };
       };
@@ -81,15 +80,11 @@
       gqrx
       sdrangel
 
-      # koi
       obsidian
 
       sops
       age
       jq
-      # Plasma keeps the clipboard in Klipper and ships no CLI for it, so
-      # anything reading a selection from a terminal needs this. Claude
-      # Code's image paste is one such reader.
       wl-clipboard
 
       signal-desktop

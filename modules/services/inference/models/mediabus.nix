@@ -16,7 +16,6 @@
           rev = "a483e9e6cbd595906af30beda3187c2663a1118c";
           files."Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf" = "707a55a8a4397ecde44de0c499d3e68c1ad1d240d1da65826b4949d1043f4450";
         };
-        # DFlash2 drafter (inco.ai blog), an auxiliary block-diffusion model.
         fileArgs."--model-draft" = {
           repo = "aminya/Qwen3.6-35B-A3B-DFlash2-GGUF";
           rev = "1e26e3499d865b9d2fc55e019d65b3f0e8ab6846";
@@ -498,7 +497,6 @@
         concurrencyLimit = 8;
       };
 
-      # The grammar applies to every request, so this model only writes chat titles.
       "titlegen" = {
         litellm.model_info = {
           input_cost_per_token = 0.00000005;
@@ -528,7 +526,6 @@
         concurrencyLimit = 4;
       };
 
-      # The grammar makes every answer the JSON object Kettle parses as a turn summary.
       "summarizer" = {
         litellm.model_info = {
           input_cost_per_token = 0.00000005;

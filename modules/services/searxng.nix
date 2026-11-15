@@ -53,7 +53,6 @@ _: {
           max_ban_time_on_fail = 120;
           formats = ["html" "json"];
         };
-        # Outgoing requests
         outgoing = {
           request_timeout = 5.0;
           max_request_timeout = 10.0;
@@ -61,7 +60,6 @@ _: {
           pool_maxsize = 15;
           enable_http2 = true;
         };
-        # Enabled plugins
         enabled_plugins = [
           "Basic Calculator"
           "Hash plugin"

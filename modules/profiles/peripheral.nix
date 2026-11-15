@@ -38,7 +38,7 @@
     networking.firewall.enable = true;
     networking.firewall.allowedTCPPorts = [
       22
-      2022 # SSH
+      2022
     ];
 
     nix.settings = {
@@ -46,7 +46,6 @@
         "nix-command"
         "flakes"
       ];
-      # deploy-rs copies closures as luc; paths built on fighter are unsigned.
       trusted-users = ["luc"];
     };
 

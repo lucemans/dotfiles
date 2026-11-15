@@ -41,9 +41,6 @@ _: {
       };
     };
 
-    # piper reads the voice configuration from <model>.onnx.json next to the
-    # model, so both files must share one directory. Upstream repositories name
-    # the pair inconsistently, hence the rename.
     voiceDir = pkgs.runCommand "piper-voices" {} (
       lib.concatStringsSep "\n" (
         ["mkdir -p $out"]
@@ -57,8 +54,6 @@ _: {
       )
     );
 
-    # The training and alignment extras pull torch and onnx, which triple the
-    # closure for code this server never reaches.
     piper = pkgs.piper-tts.override {
       withTrain = false;
       withAlignment = false;

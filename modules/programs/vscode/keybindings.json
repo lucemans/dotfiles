@@ -1,4 +1,3 @@
-// Place your key bindings in this file to override the defaults
 [
 	{
 		"key": "shift+f6",
@@ -98,7 +97,6 @@
 		"key": "ctrl+i",
 		"command": "composerMode.agent"
 	},
-	// 1) TS/TSX: remove unused imports → organize imports → format
 	{
 		"key": "ctrl+shift+o",
 		"command": "runCommands",
@@ -111,7 +109,6 @@
 		},
 		"when": "editorLangId == 'typescript' || editorLangId == 'typescriptreact'"
 	},
-	// 2) Rust: organize imports → format
 	{
 		"key": "ctrl+shift+o",
 		"command": "runCommands",
@@ -124,7 +121,6 @@
 		},
 		"when": "editorLangId == 'rust'"
 	},
-	// 3) ESLint‑fixable (TS/JS/JSON/etc): eslint.autofix → format
 	{
 		"key": "ctrl+shift+o",
 		"command": "runCommands",

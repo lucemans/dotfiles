@@ -266,7 +266,6 @@ def search_files(repository_id: str, query: str, path: str = ".", include: str |
     arguments = ["rg", "--json", "--fixed-strings", "--glob", "!.git/**"]
     if include is not None:
         arguments.extend(["--glob", include])
-    # Prevent a search term beginning with '-' from being parsed as an rg option.
     arguments.extend(["--", query, str(root)])
     process = subprocess.Popen(
         arguments,

@@ -14,10 +14,6 @@ import {
 } from "@oh-my-pi/pi-tui";
 import type { Token } from "@oh-my-pi/pi-utils/marked";
 
-// OMP wraps code rows itself, so a mouse selection copies its wrap points as
-// newlines. This copies the block source instead. The picker takes the place
-// of the editor, so the conversation above it stays visible and scrollable.
-
 type CodeBlock = { lang: string; code: string };
 
 const previewRows = 12;
@@ -37,7 +33,6 @@ const codeBlocks = (tokens: readonly Token[]): CodeBlock[] =>
     }
   });
 
-// Wrapped for display only; the copy takes the source.
 const preview = (block: CodeBlock, inner: number, theme: Theme): string[] => {
   const styled = block.lang ? highlightCode(block.code, block.lang) : block.code.split("\n");
   const rows = styled.flatMap((row) => wrapTextWithAnsi(replaceTabs(row), inner));

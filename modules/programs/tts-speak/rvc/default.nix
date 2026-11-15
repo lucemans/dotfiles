@@ -1,7 +1,3 @@
-# Piper reads each line in a neutral voice and an RVC model replaces the
-# timbre. One voice is the archive it ships in, the checkpoint and index names
-# inside that archive, and the transpose in semitones that puts the neutral
-# render into the pitch range the model was trained on.
 pkgs: let
   python = pkgs.python3Packages;
 
@@ -26,9 +22,6 @@ pkgs: let
     hash = "sha256-ITFZqe9Qm/O7O5ZXbHLwVdzhifd8l6fmf1Jc49VJdf4=";
   };
 
-  # Applio looks for its embedder and pitch predictor at fixed paths under the
-  # working directory and downloads them when they are missing, so the checkout
-  # and the weights have to be assembled into one tree up front.
   applio = pkgs.runCommand "applio-inference" {} ''
     mkdir -p $out
     cp -r ${applioSource}/rvc $out/rvc
@@ -48,9 +41,6 @@ pkgs: let
     }} $out/rvc/models/predictors/rmvpe.pt
   '';
 
-  # RVC keeps the wording, pacing and pitch contour of the source and rewrites
-  # only the timbre. Flatter sources were tried and lost on listening, so this
-  # one is chosen by ear.
   source = pkgs.runCommand "rvc-source-voice" {} ''
     mkdir -p $out
     ln -s ${pkgs.fetchurl {
@@ -105,13 +95,8 @@ pkgs: let
     flakeIgnore = ["E501"];
   } (builtins.readFile ./live.py);
 
-  # One rate for every voice, so the player does not have to learn it from
-  # the checkpoint.
   rate = 48000;
 
-  # Each voice both renders typed lines (stream) and converts the microphone
-  # as it is spoken into (live). The pitch is the transpose for the neutral
-  # female render the stream starts from, and the live window starts there.
   mkVoice = {
     name,
     archive,
@@ -127,8 +112,6 @@ pkgs: let
         unzip -j ${pkgs.fetchurl archive} -d $out
       '';
 
-    # Applio resolves rvc/models/... against the working directory, and both
-    # transformers and numba write caches that must not land in the store.
     applioEnv = ''
       cache=''${XDG_CACHE_HOME:-$HOME/.cache}/rvc
       mkdir -p "$cache"
@@ -162,10 +145,6 @@ pkgs: let
 in {
   inherit rate;
 
-  # ADA from Satisfactory, trained on the game audio. The training audio
-  # already carries the chorus and delay that
-  # https://satisfactory.guru/articles/read/index/id/47/name/ADA+Voice
-  # describes, so no effect chain runs on top of the conversion.
   ada = mkVoice {
     name = "ada";
     archive = {
@@ -177,8 +156,6 @@ in {
     pitch = 0;
   };
 
-  # Elmo speaks in falsetto: the training audio sits around 500 Hz against
-  # the 195 Hz of the neutral render, which is the +16 semitones below.
   elmo = mkVoice {
     name = "elmo";
     archive = {

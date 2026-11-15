@@ -11,7 +11,6 @@
         setopt HIST_FCNTL_LOCK
         setopt HIST_IGNORE_DUPS
 
-        # Find completions shipped by packages in the system and Home Manager profiles.
         for p in ''${(z)NIX_PROFILES}; do
           fpath=(
             $p/share/zsh/site-functions

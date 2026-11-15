@@ -41,7 +41,6 @@ in {
     envFiles = [templates.kettle_runner_agent_env.path];
     extraPath = [planEnv];
 
-    # idk man python... why
     extraPathWithPython = extraPath ++ [pkgs.python3];
     planEnvConfig.".config/plan-env-md/config" = secrets.kettle_plan_env_config.path;
 

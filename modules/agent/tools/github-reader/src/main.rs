@@ -27,8 +27,6 @@ use crate::{github::GitHub, session::Session};
 
 const SYSTEMD_FIRST_FD: i32 = 3;
 
-/// Serves the clients of the systemd socket, or one client on stdin and
-/// stdout when started by hand.
 fn main() -> ExitCode {
     let token = match load_token() {
         Ok(token) => token,
@@ -54,8 +52,6 @@ fn main() -> ExitCode {
     }
 }
 
-/// The token systemd passes with `LoadCredential=token:…`. Started by hand,
-/// there is none and requests are anonymous.
 fn load_token() -> io::Result<Option<String>> {
     let Some(directory) = env::var_os("CREDENTIALS_DIRECTORY") else {
         eprintln!("github-reader: no credential, requests are anonymous");
@@ -89,7 +85,5 @@ fn serve(listener: &UnixListener, github: &Arc<GitHub>) {
 fn systemd_listener() -> Option<UnixListener> {
     let for_us = env::var("LISTEN_PID").ok()?.parse::<u32>().ok()? == process::id();
     let one = env::var("LISTEN_FDS").ok()? == "1";
-    // SAFETY: with LISTEN_PID naming this process and LISTEN_FDS=1, systemd
-    // passed exactly one listening socket at fd 3, and nothing else owns it.
     (for_us && one).then(|| unsafe { UnixListener::from_raw_fd(SYSTEMD_FIRST_FD) })
 }

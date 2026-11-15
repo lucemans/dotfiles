@@ -3,9 +3,7 @@
   lib,
   ...
 }: let
-  # media.class Audio/Source/Virtual on the playback side segfaults pipewire
-  # 1.6.8 in spa audioconvert reconfigure_mode. Audio/Source is equivalent
-  # here and does not crash.
+  # pipewire 1.6.8 segfaults on Audio/Source/Virtual, so Audio/Source is used.
   loopback = lib.concatStringsSep " " [
     "${pkgs.pipewire}/bin/pw-loopback"
     "-c 1 -m '[ MONO ]'"
@@ -13,8 +11,6 @@
     "--playback-props='media.class=Audio/Source node.name=tts_mic node.description=\"TTS Microphone\"'"
   ];
 in {
-  # Running the loopback as a client keeps a crash inside it away from the
-  # daemon, which otherwise takes all system audio down with it.
   systemd.user.services.tts-mic = {
     description = "TTS virtual microphone";
     after = ["pipewire.service"];

@@ -11,8 +11,6 @@ in
   pkgs.writeShellApplication {
     name = "agent";
     runtimeInputs = [pkgs.coreutils pkgs.curl pkgs.fzf pkgs.git pkgs.gnused pkgs.jq];
-    # Single-quoted $names in the jq programs below are jq variables, not shell
-    # expansions.
     excludeShellChecks = ["SC2016"];
     text = ''
       project="$(realpath "$PWD")"
@@ -21,8 +19,6 @@ in
         exit 1
       fi
 
-      # Harness and profile data come from the manifest, which Nix writes from every
-      # harness module's entry.
       harness=""
       key=""
       marks=""
@@ -33,24 +29,15 @@ in
         def entry: harness | if .profiles then .profiles[] | select("\($harness)/\(.name)" == $key) else . end;
       '
 
-      # jq over the manifest, taking options first and the filter last as jq does.
       query() {
         jq --arg harness "$harness" --arg key "$key" --arg marks "$marks" "''${@:1:$#-1}" "$defs''${!#}" "${manifest}"
       }
 
-      # Reads a jq list into the named array, NUL-separated so an argument may hold
-      # any character.
       load() {
         mapfile -d ''' "$1" < <(query -j "$2"' | .[] | . + "\u0000"')
       }
 
-      # Kitty draws a logo through a virtual placement, which the rows only
-      # reference, so fzf can redraw and filter them like any other text. A row
-      # carries its image id as a 24-bit foreground colour, r=1 and b=index: fzf
-      # rewrites 8-bit colours into legacy SGR codes and would corrupt the id, but
-      # passes a truecolor triplet through unchanged. The id is drawn as two cells of
-      # U+10EEEE tagged (row 0, column 0) and (row 0, column 1) with kitty's
-      # rowcolumn diacritics.
+      # fzf rewrites 8-bit colours to legacy SGR codes, corrupting the image id; truecolor passes unchanged.
       rows() {
         query -r '
           logos as $logos
@@ -65,7 +52,6 @@ in
           | "\(.key)\t\($mark)  \(.name)\(" " * ($width - (.name | length) + 2))\u001b[2m\(.blurb)\u001b[0m"'
       }
 
-      # Toolsets carry no logo, so their rows always use the glyph.
       toolset_rows() {
         jq -r '
           (map(.label | length) | max) as $width
@@ -74,15 +60,11 @@ in
         ' ${toolsetManifest}
       }
 
-      # The terminator is written as \134 so the format does not end on an escaped
-      # backslash, which the linter reads as a quoting mistake.
       ready_marks() {
         if [ -n "$marks" ]; then
           return
         fi
         marks=glyph
-        # Herdr renders kitty placements for a kitty client but does not pass
-        # KITTY_WINDOW_ID into its panes.
         if [ -n "''${KITTY_WINDOW_ID:-}" ] || [ "''${HERDR_ENV:-}" = 1 ]; then
           marks=image
           while IFS=$'\t' read -r id logo; do
@@ -101,8 +83,6 @@ in
           "''${@:2}"
       }
 
-      # The proxy decides what exists: a model it cannot route must not be offered,
-      # so the catalog is its model list rather than the upstream's.
       models() {
         curl -sS --fail --max-time 15 -H "Authorization: Bearer $(cat "$2")" "$1" |
           jq -r --arg prefix "$3" --arg qualify "$4" '
@@ -115,8 +95,6 @@ in
           '
       }
 
-      # Any of these makes OMP load an existing session. An explicit --model would
-      # then replace the model that session recorded, so none is passed.
       resuming() {
         local arg
         for arg in "$@"; do
@@ -127,10 +105,6 @@ in
         return 1
       }
 
-      # The sandbox mounts the git directory read-only, so worktrees and their
-      # branches are made here, on the host.
-      # The worktree around $PWD comes first and keeps $PWD, so Enter starts where
-      # `agent` was run, subdirectory included.
       worktree_rows() {
         local field value path="" label row top first="" rest=""
         top="$(git rev-parse --show-toplevel)"
@@ -178,7 +152,6 @@ in
         cd "$path"
       }
 
-      # The session file named by --resume or --session, as a path or an id prefix.
       omp_session_file() {
         local ref="" file=""
         while [ "$#" -gt 0 ]; do
@@ -206,10 +179,6 @@ in
         printf '%s\n' "$file"
       }
 
-      # A session records every model it switched to, and each OMP profile starts on
-      # its own default model, so the last default-role model names the profile that
-      # owns the session. Resuming under that profile keeps its tiny, smol and slow
-      # roles.
       omp_session_key() {
         local file model
         file="$(omp_session_file "$@")" || return 1
@@ -225,8 +194,6 @@ in
             | "\($harness)/\(.name)")'
       }
 
-      # The toolsets that omp's agent-toolsets extension last recorded in the
-      # session, space-separated. A session from before the extension has none.
       omp_session_toolsets() {
         local file
         file="$(omp_session_file "$@")" || return 0
@@ -239,8 +206,6 @@ in
         interactive=true
       fi
 
-      # An unrecognised first argument means "ask me", not a usage error, so
-      # `agent --resume <id>` picks a harness and forwards its arguments untouched.
       harness="''${1:-}"
       if [ -n "$harness" ] && query -e 'any(.[]; .name == $harness)' >/dev/null; then
         shift
@@ -254,8 +219,6 @@ in
         harness="$(rows | pick harness)" || exit 130
       fi
 
-      # Leading +name arguments choose the toolsets, so `agent omp +rf` skips that
-      # picker. They come after the harness, or first when the picker asks for it.
       toolsets=()
       explicit=false
       while [ -n "''${1:-}" ] && [ "''${1#+}" != "$1" ]; do
@@ -272,26 +235,21 @@ in
           ready_marks
           key="$(rows | pick "$harness")" || exit 130
         else
-          # A harness run without a terminal gets its first profile.
           key="$(query -r 'harness | "\(.name)/\(.profiles[0].name)"')"
         fi
       fi
 
-      # A resumed session keeps the toolsets it recorded, so a herdr resume never
-      # asks. Any other harness resumes with base unless +names say otherwise.
       if ! $explicit; then
         if resuming "$@"; then
           if [ "$harness" = omp ]; then
             read -ra toolsets <<<"$(omp_session_toolsets "$@")"
           fi
         elif $interactive; then
-          # Base is the first row and every session has it, so it starts selected.
           picked="$(toolset_rows | pick "toolsets, tab adds" --multi --bind 'start:select')" || exit 130
           mapfile -t toolsets <<<"$picked"
         fi
       fi
 
-      # Every session has base, so only the toolsets added to it are passed on.
       extras=()
       for name in "''${toolsets[@]}"; do
         if ! jq -e --arg name "$name" 'any(.[]; .name == $name)' ${toolsetManifest} >/dev/null; then
@@ -305,7 +263,6 @@ in
       export AGENT_TOOLSETS="''${extras[*]}"
       plus=("''${extras[@]/#/+}")
 
-      # A resumed session stays in the directory it was recorded in.
       if $interactive && ! resuming "$@"; then
         pick_worktree
       fi
@@ -317,8 +274,6 @@ in
         load catalog 'entry | if .catalog then .catalog | [.url, .token, .prefix, .qualify] else [] end'
       fi
 
-      # A profile whose model is chosen from a live catalog resolves it here, so a
-      # fresh `agent omp` session on that profile asks too.
       if [ "''${#catalog[@]}" -gt 0 ]; then
         if ! $interactive; then
           echo "agent: $key picks its model interactively, so it needs a terminal" >&2

@@ -24,8 +24,6 @@ in {
 
     assets = ./data;
 
-    # The trusted subnet reaches every service, so it is an audience without
-    # being a group.
     audiences =
       ["trusted"]
       ++ lib.unique (lib.filter (g: g != null)
@@ -78,7 +76,6 @@ in {
       })
       audiences);
 
-    # Only "/" is rewritten, so that /icons/* still reaches the file server.
     audienceRoute = audience: ''
       @${audience} remote_ip ${lib.concatStringsSep " " (sourcesOf audience)}
       handle @${audience} {

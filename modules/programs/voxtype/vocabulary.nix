@@ -1,7 +1,3 @@
-# The system vocabulary file Voxtype reads at the start of every recording.
-# One entry per line: a bare term is boosted; `heard => meant` rewrites the
-# recognized words and boosts the replacement. The same format is used by the
-# per-user file edited with voxtype-vocab.
 {
   lib,
   pkgs,

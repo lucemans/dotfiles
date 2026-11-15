@@ -27,16 +27,11 @@ _: {
     ada-google-speak =
       import ./ada-google pkgs config.sops.secrets.google_tts_key.path;
 
-    # Voices the Qwen3-TTS server on teapot clones, named as it knows them.
-    # Only voices with a persona are offered, since the model needs one to
-    # stay in character.
     voicesWith = model:
       lib.filter (voice: characters ? ${voice})
       (lib.attrNames (lib.filterAttrs (_: preset: preset ? ${model}) cloneSet.presets));
     clones = voicesWith "qwen";
     cloneNames = map (voice: "${voice}-clone") clones;
-    # The fish entries send their clip from cloneSet.files: the clips of this
-    # repo's voices, and the fish clips of the private ones.
     fishNames = map (voice: "${voice}-fish") (lib.sort lib.lessThan (lib.filter (voice: !(cloneSet.personas ? ${voice})) clones ++ lib.filter (voice: cloneSet.personas ? ${voice}) (voicesWith "fish")));
     zonosNames = map (voice: "${voice}-zonos") (voicesWith "zonos");
 
@@ -59,9 +54,6 @@ _: {
       )
     );
 
-    # Handed to the model with every request, so the replies it proposes stay
-    # in character. The piper voices are named <character>-<variant>, the
-    # clones <voice>-<model>.
     characters =
       {
         ada = "ADA, the Artificial Directory and Assistant of FICSIT Inc. from the factory game Satisfactory by Coffee Stain Studios. A calm, formal corporate AI who addresses pioneers about productivity, efficiency, compliance and FICSIT, with deadpan and faintly passive-aggressive humour.";
@@ -93,11 +85,6 @@ _: {
       pkgs.writers.writePython3Bin "speech-stream" {flakeIgnore = ["E501"];}
       (builtins.readFile ./speech-stream.py);
 
-    # Each renderer keeps its voice loaded and turns every text line on stdin
-    # into raw 16-bit mono audio on stdout, so clauses handed over while the
-    # rest is still being typed start the audio long before the sentence is
-    # complete. ada-google renders a whole clip in one cloud call and cannot
-    # take part in this.
     tts-session = pkgs.writeShellApplication {
       name = "tts-session";
       runtimeInputs = [
@@ -223,8 +210,6 @@ _: {
       mode = "0400";
     };
 
-    # Also declared by the opencode provider module. The same values merge, and
-    # hosts without opencode still get the token.
     sops.secrets.v3x_inference_token = {
       owner = "luc";
       mode = "0400";
@@ -234,8 +219,6 @@ _: {
       programs.plasma.hotkeys.commands."tts-speak" = {
         name = "Speak Text Into Microphone";
         key = "Alt+T";
-        # Plasma caches the Exec line of the hotkey until the next login, so a
-        # store path here keeps running the build from before the last switch.
         command = "/run/current-system/sw/bin/tts-speak";
       };
     };

@@ -25,8 +25,6 @@
         concurrencyLimit = 10;
       };
 
-      # A decision model: it serves only /v1/systemone, reached through
-      # /upstream/clef-flash/v1/systemone. The whole prompt must fit in one ubatch.
       "clef-flash" = {
         litellm.model_name = "clef-flash";
         litellm.model_info = {
@@ -47,14 +45,9 @@
           "--no-webui"
         ];
         ttl = 900;
-        # Above the default 10: one `find` keeps 16 judgments in flight, and
-        # llama-server queues them on its single slot.
         concurrencyLimit = 32;
       };
 
-      # A non-causal model embeds each input in one ubatch, so the ubatch
-      # size caps the input length. No ttl: a cold load takes over a minute,
-      # longer than Mnemopi's 30 s request timeout.
       "embeddinggemma-2" = {
         litellm.model_info = {
           input_cost_per_token = 0.00000005;
@@ -75,8 +68,6 @@
         ];
       };
 
-      # Spark-X2.6-4B: on-device agent model, 1M context claimed. Q8_0 fits the
-      # card next to the speech server; the tiny title-generator and role move here.
       "spark-x2.6-4b" = {
         litellm.model_info = {
           input_cost_per_token = 0.00000005;
@@ -107,7 +98,6 @@
     ...
   }: let
     engine = import ../engine {inherit lib pkgs;} {
-      # The i7-12700K.
       cpuFlags = [
         "GGML_SSE42"
         "GGML_AVX"
@@ -117,7 +107,6 @@
         "GGML_BMI2"
         "GGML_AVX_VNNI"
       ];
-      # qwen3.6 runs a q8_0 KV cache, the other models f16.
       flashAttnQuants = "q8_0-q8_0;f16-f16";
       fetch = "store";
     };
@@ -140,9 +129,6 @@
       settings = {
         healthCheckTimeout = 300;
 
-        # No --n-gpu-layers or --n-cpu-moe: the speech server holds part of the
-        # card, and llama.cpp's --fit, on by default, places the layers and
-        # experts in whatever memory is free when a model loads.
         models = served.swap;
 
         groups.local-gpu = {
@@ -155,7 +141,6 @@
           ];
         };
 
-        # persistent stops a local-gpu swap from unloading the embedding model.
         groups.embedding = {
           swap = false;
           exclusive = false;

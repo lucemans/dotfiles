@@ -1,5 +1,3 @@
-# GLaDOS voice lines from theportalwiki.com, Portal and Portal 2.
-# Generated data. The list order is the rofi menu order and the clip index.
 [
   {
     text = "Hello and, again, welcome to the Aperture Science computer-aided enrichment center.";

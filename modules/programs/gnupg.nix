@@ -3,7 +3,6 @@
     programs.gnupg.agent = {
       enable = true;
       pinentryPackage = pkgs.pinentry-qt;
-      # An empty value renders as `grab ` with no argument, the bare flag gpg-agent expects.
       settings.grab = "";
     };
 

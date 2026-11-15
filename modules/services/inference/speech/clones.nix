@@ -1,6 +1,3 @@
-# The voice-clone presets. Per preset name and per model: the reference audio
-# file and the words spoken in it. A model offers the presets that have its
-# key and no others. ZONOS3 clones from the audio alone, so it has no text.
 pkgs: inferenceData: let
   inherit (pkgs) lib;
   references = import ../../../programs/tts-speak/references.nix pkgs;
@@ -26,16 +23,11 @@ pkgs: inferenceData: let
     sox ${caveIntro} ${caveOutro05} ${caveOutro02} $out
   '';
 
-  # The first two GLaDOS voicelines back to back, about ten seconds.
   gladosText = "${(builtins.elemAt references.glados.lines 0).text} ${(builtins.elemAt references.glados.lines 1).text}";
 
-  # ada and elmo have no clean game audio, so the voice changers of tts-speak
-  # render them from these words.
   adaText = "Welcome, pioneer. I am ADA, your artificial directory and assistant. Please remember that productivity is the key to a successful FICSIT career.";
   elmoText = "Hi! Elmo is so happy to see you! Elmo was just playing with Dorothy, and now Elmo wants to play with you too.";
 
-  # Private voices, one folder each in the inference-data repo; its README
-  # describes voice.nix. Without that repo there are none.
   voicesDir = "${inferenceData}/voices";
   voices = lib.optionalAttrs (builtins.pathExists voicesDir) (
     lib.mapAttrs (name: _: import "${voicesDir}/${name}/voice.nix")
@@ -51,8 +43,6 @@ pkgs: inferenceData: let
     }
     // lib.mapAttrs (_: voice: voice.fish.text) fishVoices);
 
-  # One directory of <name>.wav and <name>.txt, which tts-speak hands to the
-  # speech server as a reference.
   files = pkgs.runCommand "tts-voice-references" {nativeBuildInputs = [pkgs.sox];} ''
     mkdir -p $out
     export HOME=$TMPDIR
@@ -111,7 +101,6 @@ pkgs: inferenceData: let
     };
   };
 
-  # The voice names OpenAI clients send, which fish and qwen answer with the cave preset.
   openai = ["alloy" "ash" "ballad" "coral" "echo" "fable" "nova" "onyx" "sage" "shimmer" "verse"];
   taken = lib.attrNames (builtins.intersectAttrs voices (builtIn // lib.genAttrs openai (_: null)));
 in

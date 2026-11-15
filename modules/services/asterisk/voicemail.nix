@@ -27,8 +27,6 @@
     caller="''${1:-unknown}"
     recording="''${2:-}"
 
-    # the secret files carry no trailing newline, so read reports EOF while
-    # still assigning the value, which set -e would otherwise treat as fatal
     read -r url < ${config.sops.secrets.asterisk_ntfy_url.path} || :
     read -r token < ${config.sops.secrets.asterisk_ntfy_token.path} || :
     read -r topic < ${config.sops.secrets.asterisk_ntfy_topic.path} || :
@@ -42,7 +40,6 @@
              -d "No message left"
     fi
 
-    # curl reads the token from stdin, so it never appears in argv
     printf '%s\n' "header = \"Authorization: Bearer $token\"" \
       | ${pkgs.curl}/bin/curl -K - -fsS --max-time 30 \
         -H "Tags: telephone_receiver" "$@" "''${url%/}/$topic"

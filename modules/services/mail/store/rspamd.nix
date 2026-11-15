@@ -59,12 +59,10 @@ in {
       "redis.conf".text = ''
         servers = "${config.services.redis.servers.rspamd.unixSocket}";
       '';
-      # Inbound mail was accepted by the relay already, so a reject here would make the relay bounce to a sender that is often forged.
       "actions.conf".text = ''
         reject = null;
         greylist = null;
       '';
-      # The greylist module forces a soft reject on its own; behind the relay it only delays mail, since the client is always the relay.
       "greylist.conf".text = ''
         enabled = false;
       '';
@@ -80,12 +78,8 @@ in {
       "dkim_signing.conf".text = ''
         path = "${dkimKeys}/$domain.$selector.key";
         selector = "dkim";
-        # Aliases in other domains are signed too; the sender login map
-        # and AUTH_FROM_NOT_ENVELOPE decide who may use which sender.
         allow_username_mismatch = true;
         use_esld = false;
-        # Only mail from an authenticated login is signed, not mail from a
-        # local process.
         sign_local = false;
       '';
       "milter_headers.conf".text = ''

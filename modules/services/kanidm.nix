@@ -80,7 +80,6 @@ in {
           scopeMaps.freshrss_users = ["openid" "profile" "email"];
         };
 
-        # Its secret is also kettle_forge_oidc_client_secret on the forge's host.
         systems.oauth2.kettle-forge = {
           displayName = services.forge.title;
           originUrl = "https://${services.forge.name}/auth/callback";

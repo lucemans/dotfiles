@@ -1,7 +1,4 @@
 _: {
-  # Qwen3-TTS through vLLM-Omni, which clones a voice from a short clip and its
-  # transcript. vLLM-Omni and its CUDA stack are not in nixpkgs, so the
-  # upstream image runs as a container.
   flake.nixosModules.qwen3Speech = {
     pkgs,
     inputs,
@@ -18,14 +15,7 @@ _: {
       pkgs.lib.filterAttrs (_: preset: preset ? qwen)
       (import ./clones.nix pkgs inputs.inference-data).presets;
 
-    # The upstream qwen3_tts.yaml from v0.30.0, sized for one listener on a
-    # 12 GB card that llama.cpp shares: 64 parallel sequences become 4, and
-    # the two stages hold about 6.4 GB between them instead of 7.2 GB. With
-    # the weights loaded that leaves the talker too little cache for its
-    # upstream 4096 frames, and 2048 frames is still over two minutes of
-    # speech for a request that carries one clause.
     frames = 2048;
-    # The code-to-wave stage sees all 16 codebooks of every frame.
     codes = 16 * frames;
 
     deploy = (pkgs.formats.yaml {}).generate "qwen3-tts-deploy.yaml" {
@@ -130,13 +120,9 @@ _: {
         "${deploy}:/etc/qwen3-tts.yaml:ro"
       ];
       environment.SPEAKER_SAMPLES_DIR = "/voices";
-      # The two stages hand audio codes over through shared memory, which the
-      # 64 MB /dev/shm of a default container cannot hold.
       extraOptions = ["--device=nvidia.com/gpu=all" "--ipc=host"];
     };
 
-    # The server keeps uploaded voices across restarts, but uploading on every
-    # start keeps them in step with the reference clips in the store.
     systemd.services.qwen3-speech-voices = {
       description = "Upload the cloned voices to the Qwen3 speech server";
       after = ["docker-qwen3-speech.service"];
@@ -146,7 +132,6 @@ _: {
       serviceConfig = {
         Type = "oneshot";
         RemainAfterExit = true;
-        # The first start downloads the image and the model before it listens.
         TimeoutStartSec = "1h";
       };
       script = ''
