@@ -181,7 +181,8 @@ in {
           database_url = "os.environ/DATABASE_URL";
         };
         model_list = let
-          models =
+          inAccessGroup = group: model: lib.recursiveUpdate model {model_info.access_groups = [group];};
+          selfHosted =
             localModels
             ++ [
               {
@@ -247,7 +248,18 @@ in {
                 };
                 model_name = "v3x-m/zonos3";
               }
-              {
+            ];
+          models =
+            map (model:
+              inAccessGroup (
+                if lib.hasPrefix "audio_" model.model_info.mode
+                then "speech"
+                else "local"
+              )
+              model)
+            selfHosted
+            ++ [
+              (inAccessGroup "zeroparams" {
                 litellm_params = {
                   api_base = "https://zeroparams.itdata.nu/v1";
                   api_key = "os.environ/ZEROPARAMS_API_KEY";
@@ -257,9 +269,9 @@ in {
                   mode = "chat";
                 };
                 model_name = "zeroparams/jonatan";
-              }
+              })
             ]
-            ++ openrouterModels;
+            ++ map (inAccessGroup "openrouter") openrouterModels;
           names = map (model: model.model_name) models;
         in
           assert lib.assertMsg (lib.length names == lib.length (lib.unique names)) "LiteLLM public model names must be unique"; models;
