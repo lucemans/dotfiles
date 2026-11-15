@@ -370,28 +370,6 @@
         ];
         concurrencyLimit = 4;
       };
-      "hemmingway-1" = {
-        litellm.model_info = {
-          input_cost_per_token = 0.0000002;
-          mode = "chat";
-          output_cost_per_token = 0.0000002;
-        };
-        name = "Hemmingway 1";
-        weights = {
-          repo = "bartowski/Altworld_Hemmingway-1-GGUF";
-          rev = "259605e26a47f2dcc8731ae1aa7305f8047d2c6d";
-          files."Altworld_Hemmingway-1-Q4_K_M.gguf" = "c029ba6cc24bc022a65d00e4d81796ff0bd678e371a36c9a7d1119a0acc7085e";
-        };
-        args = [
-          "--split-mode layer"
-          "--parallel 1"
-          "--flash-attn on"
-          "--spec-type draft-mtp"
-          "--spec-draft-n-max 6"
-          "--jinja"
-        ];
-        concurrencyLimit = 1;
-      };
 
       "flint-1" = {
         litellm.model_info = {
@@ -579,30 +557,6 @@
         concurrencyLimit = 4;
       };
 
-      "bonsai-2-27b" = {
-        litellm.model_info = {
-          input_cost_per_token = 0.0000001;
-          mode = "chat";
-          output_cost_per_token = 0.0000001;
-        };
-        weights = {
-          repo = "prism-ml/Ternary-Bonsai-2-27B-gguf";
-          rev = "b072e1d3b35a0a630cece372c2127528e0994386";
-          files."Ternary-Bonsai-2-27B-PQ2_0.gguf" = "3907dc1658db1f78a9826bf8d5bcb8dc65db0d466388937af57f2294fae62ec1";
-        };
-        fileArgs."--mmproj".files."Ternary-Bonsai-2-27B-mmproj-Q8_0.gguf" = "6807ede61d570bb86ba34b756a0fa109edc33668604de867c6ea6d8f1d631903";
-        args = [
-          "--split-mode layer"
-          "--ctx-size 32768"
-          "--flash-attn on"
-          "--jinja"
-          "--parallel 2"
-          "--no-webui"
-        ];
-        ttl = 900;
-        concurrencyLimit = 2;
-      };
-
       "humanizer-12b" = {
         litellm.model_info = {
           input_cost_per_token = 0.0000002;
@@ -772,7 +726,6 @@
             "flint-1"
             "nanbeige4.3-33b"
             "sage-a1.5"
-            "bonsai-2-27b"
             "arete-27b"
             "nex-n2.5-mini"
           ];
