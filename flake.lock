@@ -909,11 +909,11 @@
         "rust-overlay": "rust-overlay_6"
       },
       "locked": {
-        "lastModified": 1794713373,
-        "narHash": "sha256-6QJiXzdPJAtZZ7LwihF6puS7zLNntcIQi3BZntSzN1g=",
+        "lastModified": 1794763236,
+        "narHash": "sha256-ezgg1wefDwa/oggBWRWHIJDVptWwiSSAmDQOVNmdDRU=",
         "ref": "refs/heads/master",
-        "rev": "5684d2177cc55ef043b51b261edb588cf8d64791",
-        "revCount": 884,
+        "rev": "2bf1f4c6fc34ca9059ffddfccca38b62f06b88f5",
+        "revCount": 886,
         "type": "git",
         "url": "ssh://git@100.127.0.11:2222/v3xlabs/kettle-code.git"
       },
