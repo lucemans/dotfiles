@@ -35,6 +35,9 @@
       substituteInPlace servers/ggml/src/server/speakers.cpp --replace-fail \
         'sp.id = "default_" + sha1_hex(path.lexically_relative(root).generic_string()).substr(0, 16);' \
         'sp.id = path.lexically_relative(root).replace_extension().generic_string();'
+      substituteInPlace servers/ggml/src/server/speakers.cpp --replace-fail \
+        'svr.Post("/v2/speakers",' \
+        'svr.Get("/v1/audio/voices", guarded([&s](const httplib::Request & q, httplib::Response & r) { handle_list(s, q, r); const json list = json::parse(r.body); json ids = json::array(); for (const auto & sp : list["speakers"]) ids.push_back(sp["id"]); send_json(r, json{{"voices", ids}}); })); svr.Post("/v2/speakers",'
       substituteInPlace servers/ggml/src/server/generate.cpp --replace-fail \
         'if (set(body, "voice")) {' \
         'if (!set(body, "voice") || body["voice"].get<std::string>().empty()) fail(400, "voice is required"); {'
