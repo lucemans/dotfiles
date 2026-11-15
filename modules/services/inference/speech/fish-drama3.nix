@@ -35,11 +35,13 @@
         default_request_options.max_tokens = 500;
         voice_presets = let
           presets =
-            pkgs.lib.mapAttrs (_: preset: {
-              voice_ref = preset.fish.clip;
-              reference_text = preset.fish.text;
+            pkgs.lib.mapAttrs (_: preset: let
+              reference = preset.fish or preset.qwen;
+            in {
+              voice_ref = reference.clip;
+              reference_text = reference.text;
             })
-            (pkgs.lib.filterAttrs (_: preset: preset ? fish) clones.presets);
+            (pkgs.lib.filterAttrs (_: preset: preset ? fish || preset ? qwen) clones.presets);
         in
           presets // pkgs.lib.genAttrs clones.openai (_: presets.cave);
       }

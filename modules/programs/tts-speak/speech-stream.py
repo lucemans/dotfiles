@@ -1,7 +1,6 @@
 """Speak the text lines arriving on stdin in a cloned voice from an OpenAI-compatible speech API, as raw 16-bit mono audio on stdout."""
 
 import argparse
-import base64
 import io
 import json
 import sys
@@ -17,21 +16,12 @@ parser.add_argument("--model", required=True, help="speech model")
 parser.add_argument("--token", required=True, help="file that holds the API token")
 parser.add_argument("--rate", type=int, default=24000, help="sample rate the model renders at, which the player is started with")
 parser.add_argument("--timeout", type=float, default=30.0, help="seconds to wait for one clause")
-voice = parser.add_mutually_exclusive_group(required=True)
-voice.add_argument("--voice", help="cloned voice the server knows by name")
-voice.add_argument("--reference", help="clip to clone the voice from, as <name>.wav next to <name>.txt with the words spoken in it")
+parser.add_argument("--voice", required=True, help="cloned voice the server knows by name")
 args = parser.parse_args()
 
 with open(args.token) as token:
     secret = token.read().strip()
 out = sys.stdout.buffer
-
-if args.voice:
-    speaker = {"voice": args.voice}
-else:
-    with open(args.reference, "rb") as clip, open(args.reference.removesuffix(".wav") + ".txt") as words:
-        speaker = {"voice_ref": {"type": "base64", "data": base64.b64encode(clip.read()).decode()},
-                   "reference_text": words.read().strip()}
 
 for line in sys.stdin:
     text = line.strip()
@@ -40,7 +30,7 @@ for line in sys.stdin:
 
     request = urllib.request.Request(
         args.api + "/audio/speech",
-        data=json.dumps({"model": args.model, "input": text, "response_format": "wav"} | speaker).encode(),
+        data=json.dumps({"model": args.model, "input": text, "response_format": "wav", "voice": args.voice}).encode(),
         headers={"Authorization": "Bearer " + secret, "Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(request, timeout=args.timeout) as response:

@@ -174,17 +174,17 @@ _: {
             ;;
           *-fish)
             session=(44100 ${lib.getExe speech-stream}
-              --api http://${services.llamaMediabus.upstream}/v1
-              --model fish-drama3
+              --api https://${services.inference.name}/v1
+              --model v3x-m/fish-drama3
               --token ${config.sops.secrets.v3x_inference_token.path}
               --rate 44100
               --timeout 120
-              --reference "${cloneSet.files}/''${choice%-fish}.wav")
+              --voice "''${choice%-fish}")
             ;;
           *-zonos)
             session=(44100 ${lib.getExe speech-stream}
-              --api http://${services.llamaMediabus.upstream}/v1
-              --model zonos3
+              --api https://${services.inference.name}/v1
+              --model v3x-m/zonos3
               --token ${config.sops.secrets.v3x_inference_token.path}
               --rate 44100
               --timeout 60
