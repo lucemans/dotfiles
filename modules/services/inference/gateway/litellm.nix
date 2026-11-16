@@ -94,6 +94,49 @@ in {
               });
             in
               (super.litellm.override {prisma = prismaPython;}).overridePythonAttrs (old: {
+                postPatch =
+                  (old.postPatch or "")
+                  + ''
+                    substituteInPlace litellm/main.py \
+                      --replace-fail 'optional_params["instructions"] = instructions' 'optional_params["instructions"] = instructions
+                        reference = {key: kwargs.pop(key) for key in ("voice_ref", "reference_text") if key in kwargs}
+                        if "voice_ref" in reference and not (isinstance(reference["voice_ref"], dict) and reference["voice_ref"].get("type") == "base64"):
+                            raise litellm.BadRequestError(
+                                message="voice_ref must be an object with type base64",
+                                model=model,
+                                llm_provider=custom_llm_provider,
+                            )
+                        if reference:
+                            optional_params["extra_body"] = reference'
+                    substituteInPlace litellm/proxy/_types.py \
+                      --replace-fail '"/v1/audio/speech",' '"/v1/audio/speech",
+                            "/v1/audio/voices",'
+                    substituteInPlace litellm/proxy/proxy_server.py \
+                      --replace-fail 'async def _audio_speech_chunk_generator(' '@router.get("/v1/audio/voices", dependencies=[Depends(user_api_key_auth)], tags=["audio"])
+                    async def audio_voices(model: str, user_api_key_dict: UserAPIKeyAuth = Depends(user_api_key_auth)):
+                        if model in (user_api_key_dict.aliases or {}) or model in (user_api_key_dict.team_model_aliases or {}):
+                            raise HTTPException(status_code=400, detail=f"{model} is a model alias")
+                        await can_key_call_resolved_model(model=model, llm_model_list=llm_model_list, valid_token=user_api_key_dict, llm_router=llm_router)
+                        deployments = llm_router.get_model_list(model_name=model, team_id=user_api_key_dict.team_id) if llm_router else None
+                        if not deployments:
+                            raise HTTPException(status_code=404, detail=f"Unknown model {model}")
+                        deployment = deployments[0]
+                        if deployment.get("model_info", {}).get("mode") != "audio_speech":
+                            raise HTTPException(status_code=400, detail=f"{model} is not a speech model")
+                        params = deployment["litellm_params"]
+                        response = await litellm.module_level_aclient.get(
+                            params["api_base"] + "/audio/voices",
+                            params={"model": params["model"].split("/", 1)[1]},
+                            headers={"Authorization": "Bearer " + params["api_key"]},
+                            timeout=300,
+                        )
+                        if response.status_code != 200:
+                            raise HTTPException(status_code=502, detail=f"Upstream answered {response.status_code}")
+                        return response.json()
+
+
+                    async def _audio_speech_chunk_generator('
+                  '';
                 makeWrapperArgs =
                   (old.makeWrapperArgs or [])
                   ++ [

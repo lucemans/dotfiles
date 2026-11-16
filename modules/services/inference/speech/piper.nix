@@ -93,6 +93,11 @@ _: {
         app = Flask(__name__)
 
 
+        @app.get("/v1/audio/voices")
+        def list_voices():
+            return jsonify(voices=sorted(voices))
+
+
         @app.post("/v1/audio/speech")
         def speech():
             body = request.get_json(force=True)
