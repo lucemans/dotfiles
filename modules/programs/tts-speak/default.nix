@@ -107,7 +107,7 @@ _: {
             --status "$scratch/status" \
             --persona "$persona" \
             --api https://${services.inference.name}/v1 \
-            --model v3x-m/nex-n2.5-mini-uncensored \
+            --model v3x-m/suggester \
             --token ${config.sops.secrets.v3x_inference_token.path} \
           | sed -u -E -f ${dictionary} \
           | tts-play \

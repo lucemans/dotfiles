@@ -38,18 +38,14 @@ COMPLETE_INTERVAL = 3.0
 COMPLETE_WORDS = 2
 REQUEST_SECONDS = 20.0
 RATE_LIMIT_REST = 15.0
-ANSWER_TOKENS = 1024
 
-ANSWERS = {
-    "suggest": ("replies", {"type": "array", "items": {"type": "string"}, "minItems": 3, "maxItems": 3}),
-    "complete": ("words", {"type": "string"}),
-}
+ANSWERS = {"suggest": "replies", "complete": "words"}
 
 INSTRUCTIONS = """You are voicing a character on a live voice call. The user picks or types what the character says, and a text-to-speech voice speaks it aloud.
 
 Character: {persona}
 
-Stay fully in character. Write only words that are spoken aloud: no stage directions, emotes, emojis, markdown or quotation marks.
+Stay fully in character. Write only words that are spoken aloud: no stage directions, emotes, emojis, markdown or quotation marks. Never describe actions.
 
 This is a conversation, not a speech. Match the length of the other person: answer a quick remark with a few words, and a long story with a few sentences of your own."""
 
@@ -57,7 +53,7 @@ SUGGEST = """The call so far:
 {transcript}
 
 Their last turn was {words} words long, so keep each reply about that long.
-Propose three different things the character could say next, each with a different angle or tone."""
+Answer as JSON: {{"replies": ["...", "...", "..."]}}. Each reply is a different thing the character says next, in full spoken sentences, never a description of its tone or style."""
 
 COMPLETE = """The call so far:
 {transcript}
@@ -121,29 +117,30 @@ class Assistant:
         """One request of each kind at a time, and none while resting from the rate limit."""
         return kind not in self.asking and time.monotonic() >= self.resting_until
 
-    def ask(self, kind, key, prompt, temperature):
+    def ask(self, kind, key, prompt):
         self.asking.add(kind)
         messages = [
             {"role": "system", "content": INSTRUCTIONS.format(persona=self.persona)},
             {"role": "user", "content": prompt},
         ]
-        threading.Thread(target=self._ask, args=(kind, key, messages, temperature), daemon=True).start()
+        threading.Thread(target=self._ask, args=(kind, key, messages), daemon=True).start()
 
-    def _ask(self, kind, key, messages, temperature):
-        field, shape = ANSWERS[kind]
-        schema = {"type": "object", "properties": {field: shape}, "required": [field],
-                  "additionalProperties": False}
+    def _ask(self, kind, key, messages):
+        field = ANSWERS[kind]
+        body = {"model": self.model, "messages": messages}
+        # The suggester preset holds the grammar of the replies; a request schema replaces it, so only complete sends one.
+        if kind == "complete":
+            shape = {"type": "string", "minLength": 1, "maxLength": 160}
+            schema = {"type": "object", "properties": {field: shape}, "required": [field],
+                      "additionalProperties": False}
+            body["response_format"] = {"type": "json_schema",
+                                       "json_schema": {"name": field, "strict": True, "schema": schema}}
         try:
             with open(self.token) as token:
                 secret = token.read().strip()
             request = urllib.request.Request(
                 self.api + "/chat/completions",
-                data=json.dumps({
-                    "model": self.model, "messages": messages,
-                    "temperature": temperature, "max_tokens": ANSWER_TOKENS,
-                    "response_format": {"type": "json_schema",
-                                        "json_schema": {"name": field, "strict": True, "schema": schema}},
-                }).encode(),
+                data=json.dumps(body).encode(),
                 headers={"Authorization": "Bearer " + secret, "Content-Type": "application/json"})
             with urllib.request.urlopen(request, timeout=REQUEST_SECONDS) as response:
                 reply = json.load(response)
@@ -389,7 +386,7 @@ def converse(fd, screen, decoder, player, assistant, emit):
                     break
                 words += len(text.split())
             prompt = SUGGEST.format(transcript=transcript_text(transcript), words=words)
-            assistant.ask("suggest", None, prompt, 0.9)
+            assistant.ask("suggest", None, prompt)
 
         completable = len(pending.split()) >= COMPLETE_WORDS and asked_for != pending
         rested = now >= typed_at + COMPLETE_PAUSE and now >= completed_at + COMPLETE_INTERVAL
@@ -397,7 +394,7 @@ def converse(fd, screen, decoder, player, assistant, emit):
             asked_for = pending
             completed_at = now
             prompt = COMPLETE.format(transcript=transcript_text(transcript), pending=spoken + pending)
-            assistant.ask("complete", pending, prompt, 0.7)
+            assistant.ask("complete", pending, prompt)
 
 
 def linger(screen, player):

@@ -1,0 +1,8 @@
+root ::= "{\"replies\": [" item ", " item ", " item "]}"
+letter ::= [A-Za-z0-9\u00c0-\u024f]
+alpha ::= letter{1,24} ['\u2019] letter{1,12} | letter{1,24}
+num ::= [0-9]{1,4} [:.,] [0-9]{1,4}
+word ::= num | alpha
+join ::= " " | [,;.!?\u2026] " " | "... " | [\u2013\u2014\x2d] | " " [\u2013\u2014] " "
+stop ::= [.!?]{1,3}
+item ::= "\"" word (join word){2,39} stop "\""
