@@ -41,6 +41,13 @@ in {
       access = ["f0" "f1" "f2"];
       lan = ["10.0.0.222"];
     };
+    playground = {
+      name = "playground.${zone}";
+      title = "Playground";
+      icon = "playground";
+      upstream = "${hosts.v3x-teapot.address}:4000";
+      access = ["f0" "f1" "f2"];
+    };
     mealie = {
       name = "meals.${zone}";
       title = "Recipes";
@@ -275,7 +282,7 @@ in {
     }
     {
       title = "Tools";
-      services = ["code" "forge" "chat" "duplex" "usage" "agent" "inference" "llamaTeapot" "llamaMediabus"];
+      services = ["code" "forge" "chat" "duplex" "usage" "agent" "inference" "playground" "llamaTeapot" "llamaMediabus"];
     }
     {
       title = "Media";

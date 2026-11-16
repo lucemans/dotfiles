@@ -5,6 +5,7 @@ _: let
 in {
   flake.nixosModules.proxy = {
     config,
+    inputs,
     lib,
     pkgs,
     ...
@@ -84,7 +85,19 @@ in {
       }
     '';
 
-    vhost = _: svc:
+    sites.playground = inputs.playground.packages.${pkgs.stdenv.hostPlatform.system}.default;
+
+    handlers = key: svc:
+      if sites ? ${key}
+      then [
+        "reverse_proxy /v1/* ${svc.upstream}"
+        "root * ${sites.${key}}"
+        "try_files {path} /index.html"
+        "file_server"
+      ]
+      else ["reverse_proxy ${svc.upstream}"];
+
+    vhost = key: svc:
       lib.nameValuePair "https://${svc.name}" {
         useACMEHost = zone;
         extraConfig = ''
@@ -94,7 +107,7 @@ in {
             @denied not remote_ip ${lib.concatStringsSep " " (allowedFrom svc)}
             respond @denied 403
 
-            reverse_proxy ${svc.upstream}
+            ${lib.concatStringsSep "\n  " (handlers key svc)}
           }
 
           handle_errors {
