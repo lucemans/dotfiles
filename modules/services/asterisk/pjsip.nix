@@ -67,6 +67,7 @@ in {
     bind=0.0.0.0:5060
 
     #include "${config.sops.templates.asterisk-pjsip.path}"
+    #include "${config.sops.templates.asterisk-epvpn.path}"
 
     [1001]
     type=aor

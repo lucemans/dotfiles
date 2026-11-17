@@ -56,7 +56,7 @@ in {
     same => n,Set(FROM=''${CALLERID(num)})
     same => n,Answer()
     same => n,Playback(hello-world)
-    same => n,Dial(PJSIP/1001&PJSIP/1002,25,m(default))
+    same => n,Dial(PJSIP/1001&PJSIP/1002,25,m(default)i)
     same => n,GotoIf($["''${DIALSTATUS}"="ANSWER"]?done)
     same => n,Set(CALLERID(num)=+''${P0_NUMBER})
     same => n,Dial(PJSIP/''${P1_NUMBER}@trunk&PJSIP/''${P2_NUMBER}@trunk,45,m(default))
@@ -94,6 +94,7 @@ in {
     exten => _0X.,1,Goto(trunk-out,+31''${EXTEN:1},1)
     exten => _00X.,1,Goto(trunk-out,+''${EXTEN:2},1)
     exten => _+X.,1,Goto(trunk-out,''${EXTEN},1)
+    exten => _9X.,1,Goto(epvpn-out,''${EXTEN:1},1)
 
     [trunk-out]
     exten => _+.,1,Goto(trunk-dial,''${EXTEN},refused)
@@ -131,5 +132,19 @@ in {
     same => n(limited),Log(WARNING,Outbound call to ''${EXTEN} refused for ''${CALLERID(num)}, ${toString maxCallsPerHour} calls this hour or the counter failed)
     same => n,Set(CDR(userfield)=rate-limited)
     same => n,Congestion(3)
+
+    [from-epvpn]
+    exten => _X.,1,Dial(PJSIP/1001&PJSIP/1002,25,i)
+    same => n,Hangup()
+
+    [epvpn-out]
+    exten => _X.,1,GotoIf($[''${REGEX("^[0-9]+$" ''${EXTEN})}=1]?:refused)
+    same => n,Dial(PJSIP/''${EXTEN}@epvpn,60,i)
+    same => n,NoOp(DIALSTATUS=''${DIALSTATUS} HANGUPCAUSE=''${HANGUPCAUSE})
+    same => n,Hangup()
+    same => n(refused),Log(WARNING,EPVPN call to ''${EXTEN} refused for ''${CALLERID(num)} on ''${CHANNEL})
+    same => n,Answer()
+    same => n,Playback(ss-noservice)
+    same => n,Hangup()
   '';
 }

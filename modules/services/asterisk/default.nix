@@ -3,6 +3,7 @@
     config,
     pkgs,
     signaling_nets,
+    epvpn_nets,
     ...
   }: let
     moh = pkgs.runCommand "asterisk-moh-opsound" {} ''
@@ -15,6 +16,7 @@
   in {
     imports = [
       ./trunk.nix
+      ./epvpn.nix
       ./pjsip.nix
       ./dialplan.nix
       ./voicemail.nix
@@ -60,12 +62,14 @@
 
     services.fail2ban = {
       enable = true;
-      ignoreIP = [
-        "127.0.0.1/8"
-        "10.0.0.0/24"
-        "10.90.0.0/24"
-        "100.127.0.0/24"
-      ];
+      ignoreIP =
+        [
+          "127.0.0.1/8"
+          "10.0.0.0/24"
+          "10.90.0.0/24"
+          "100.127.0.0/24"
+        ]
+        ++ epvpn_nets;
       jails.asterisk.settings = {
         enabled = true;
         filter = "asterisk";
@@ -92,6 +96,11 @@
       + lib.concatMapStringsSep "\n" (net: ''
         iptables -A nixos-fw -s ${net} -p tcp --dport 5061 -j ACCEPT
       '')
-      signaling_nets;
+      signaling_nets
+      + lib.concatMapStringsSep "\n" (net: ''
+        iptables -A nixos-fw -s ${net} -p tcp --dport 5061 -j ACCEPT
+        iptables -A nixos-fw -s ${net} -p udp --dport 10000:20000 -j ACCEPT
+      '')
+      epvpn_nets;
   };
 }
