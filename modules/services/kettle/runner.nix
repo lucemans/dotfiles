@@ -104,11 +104,11 @@ in {
               deviceNode = "/dev/nvidia1";
             };
           };
-          v3x-fighter."0000:01:00.0" = {
-            renderNode = "/dev/dri/renderD129";
-            driver = "nvidia";
-            deviceNode = "/dev/nvidia0";
-          };
+          # v3x-fighter."0000:01:00.0" = {
+          #   renderNode = "/dev/dri/renderD129";
+          #   driver = "nvidia";
+          #   deviceNode = "/dev/nvidia0";
+          # };
         }.${
           config.networking.hostName
         } or {

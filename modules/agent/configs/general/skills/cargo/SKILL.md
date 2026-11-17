@@ -56,8 +56,8 @@ M-STRONG-TYPES M-IMPL-IO
 
 **Chosen Constants**
 Chosen values (think timeout, limit, pool size, retry count) are named `const`
-Its doc says why it exists, what breaks if changed, and outside-system dependencies.
-Values following from meaning (`0`, `1`, `len() -1`) stay inline.
+Its doc says why it exists, what breaks if changed, and outside-system dependencies
+Values following from meaning (`0`, `1`, `len() -1`) stay inline
 M-DOCUMENTED-MAGIC
 
 **Naming Types**
@@ -78,7 +78,7 @@ Items consumers must not see go in a private module
 Every public item has one path
 No `pub use x::*` and no re-export of another crate's type
 A library may define one `prelude` module
-M-SINGLE-ITEM-PATH M-NO-GLOB-REEXPORTS M-FOREIGN-REEXPORTS. The prelude deviates from M-NO-PRELUDE.
+M-SINGLE-ITEM-PATH M-NO-GLOB-REEXPORTS M-FOREIGN-REEXPORTS. The prelude deviates from M-NO-PRELUDE
 
 **Files**
 One concept per file

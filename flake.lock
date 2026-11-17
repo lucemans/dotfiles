@@ -861,12 +861,12 @@
     "inference-data": {
       "flake": false,
       "locked": {
-        "lastModified": 1794691495,
+        "lastModified": 1794921014,
         "lfs": true,
-        "narHash": "sha256-yTHwIYyrWrY5TZlsQin7BEhbD65EIgG54q1elqPZ9wQ=",
+        "narHash": "sha256-pCLpIF0O39qusAx1MI17v1JRK9L4K6Kn1lWH2gaCvss=",
         "ref": "refs/heads/master",
-        "rev": "341efdafe1d240f5271ae57ddb4ab97cdf5c456d",
-        "revCount": 3,
+        "rev": "c15a9a8296c51388307676e800a51e1dc5315db6",
+        "revCount": 4,
         "type": "git",
         "url": "ssh://git@100.127.0.11:2222/lucemans/inference-data.git"
       },
@@ -1574,11 +1574,11 @@
         "nixpkgs": "nixpkgs_7"
       },
       "locked": {
-        "lastModified": 1794800132,
-        "narHash": "sha256-jkVmzJNtvpao5FgfNBxIXUQN+qITU27HqQfTMPzQE9s=",
+        "lastModified": 1794830568,
+        "narHash": "sha256-nOqPqV3gNOYgXhp7QN40oMMQzknzZvuUivhz7Zd/npY=",
         "ref": "refs/heads/master",
-        "rev": "4f62399a1f94d2d5ff1cf712898910822d6af328",
-        "revCount": 2,
+        "rev": "2df0553b0199f73867d49dff90cb073269c25360",
+        "revCount": 3,
         "type": "git",
         "url": "ssh://git@100.127.0.11:2222/v3xlabs/playground.git"
       },
