@@ -5,8 +5,8 @@
   anthropic_fable = "anthropic/claude-fable-5-2";
   openai_luna = "openai/gpt-6-luna";
   openai_terra = "openai/gpt-6.1-terra";
-  openai_sol = "openai/gpt-6.1-sol";
-  openai_astra = "openai/gpt-6-astra";
+  openai_sol = "openai/gpt-6.2-sol";
+  openai_astra = "openai/gpt-6.2-astra";
   meta_wonder_full = "meta/muse-wonder-full-1.0";
   kimi_k3 = "moonshot/kimi-k3";
   kimi_pro = "moonshot/kimi-k3.1-pro";

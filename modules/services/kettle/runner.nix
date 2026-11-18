@@ -175,7 +175,7 @@ in {
         extraDeny = ompNetworkDeny;
         settings = {
           model_provider = "v3x";
-          model = "gpt-6.1-sol";
+          model = "gpt-6.2-sol";
           model_providers.v3x = {
             name = "v3x agent gateway";
             base_url = "https://${services.agent.name}/v1";
