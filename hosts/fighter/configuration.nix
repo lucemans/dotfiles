@@ -95,6 +95,7 @@
     networking.networkmanager.enable = true;
 
     programs.clearurlsClipboard.enable = true;
+    programs.discord.nvidiaRenderNode = "/dev/dri/by-path/pci-0000:01:00.0-render";
     time.timeZone = "Europe/Amsterdam";
 
     services.xserver = {
