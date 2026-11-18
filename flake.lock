@@ -1574,11 +1574,11 @@
         "nixpkgs": "nixpkgs_7"
       },
       "locked": {
-        "lastModified": 1794830568,
-        "narHash": "sha256-nOqPqV3gNOYgXhp7QN40oMMQzknzZvuUivhz7Zd/npY=",
+        "lastModified": 1795040595,
+        "narHash": "sha256-IjVvRbhumDZxHy4OXtgcavgXbA0xQVcRnbUgqPPt2jA=",
         "ref": "refs/heads/master",
-        "rev": "2df0553b0199f73867d49dff90cb073269c25360",
-        "revCount": 3,
+        "rev": "c8464a5fe82ddb924b283264975e494311272da7",
+        "revCount": 4,
         "type": "git",
         "url": "ssh://git@100.127.0.11:2222/v3xlabs/playground.git"
       },

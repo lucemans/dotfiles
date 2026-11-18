@@ -99,15 +99,21 @@ in {
                   + ''
                     substituteInPlace litellm/main.py \
                       --replace-fail 'optional_params["instructions"] = instructions' 'optional_params["instructions"] = instructions
-                        reference = {key: kwargs.pop(key) for key in ("voice_ref", "reference_text") if key in kwargs}
-                        if "voice_ref" in reference and not (isinstance(reference["voice_ref"], dict) and reference["voice_ref"].get("type") == "base64"):
+                        forwarded = {key: kwargs.pop(key) for key in ("voice_ref", "reference_text", "temperature") if key in kwargs}
+                        if "voice_ref" in forwarded and not (isinstance(forwarded["voice_ref"], dict) and forwarded["voice_ref"].get("type") == "base64"):
                             raise litellm.BadRequestError(
                                 message="voice_ref must be an object with type base64",
                                 model=model,
                                 llm_provider=custom_llm_provider,
                             )
-                        if reference:
-                            optional_params["extra_body"] = reference'
+                        if "temperature" in forwarded and (isinstance(forwarded["temperature"], bool) or not isinstance(forwarded["temperature"], (int, float))):
+                            raise litellm.BadRequestError(
+                                message="temperature must be a number",
+                                model=model,
+                                llm_provider=custom_llm_provider,
+                            )
+                        if forwarded:
+                            optional_params["extra_body"] = forwarded'
                     substituteInPlace litellm/proxy/_types.py \
                       --replace-fail '"/v1/audio/speech",' '"/v1/audio/speech",
                             "/v1/audio/voices",'
