@@ -7,6 +7,8 @@
 
   maxConcurrentCalls = 2;
   maxCallsPerHour = 20;
+  epvpnMaxConcurrentCalls = 2;
+  epvpnNameLength = 24;
 
   dutchPatterns = [
     "_+31[1-57]XXXXXXXX"
@@ -61,14 +63,21 @@ in {
     same => n,Set(CALLERID(num)=+''${P0_NUMBER})
     same => n,Dial(PJSIP/''${P1_NUMBER}@trunk&PJSIP/''${P2_NUMBER}@trunk,45,m(default))
     same => n,GotoIf($["''${DIALSTATUS}"="ANSWER"]?done)
-    same => n,Playback(vm-nobodyavail)
-    same => n,Set(RECORDING=/var/spool/asterisk/missed/''${UNIQUEID}.wav)
-    same => n,Record(''${RECORDING},5,120,k)
+    same => n,Gosub(missed-call,s,1)
     same => n,Hangup()
-    same => n(done),Set(ANSWERED=1)
-    same => n,Hangup()
+    same => n(done),Hangup()
 
-    exten => h,1,GotoIf($["''${ANSWERED}"="1"]?done)
+    include => missed-call-hangup
+
+    [missed-call]
+    include => missed-call-hangup
+    exten => s,1,Playback(vm-nobodyavail)
+    same => n,Set(RECORDING=/var/spool/asterisk/missed/''${ARG1}''${UNIQUEID}.wav)
+    same => n,Record(''${RECORDING},5,120,k)
+    same => n,Return()
+
+    [missed-call-hangup]
+    exten => h,1,GotoIf($["''${DIALSTATUS}"="ANSWER"]?done)
     same => n,TrySystem(${config.system.build.voicemail} "''${FROM}" "''${RECORDING}")
     same => n(done),NoOp()
 
@@ -134,8 +143,24 @@ in {
     same => n,Congestion(3)
 
     [from-epvpn]
-    exten => _X.,1,Dial(PJSIP/1001&PJSIP/1002,25,i)
-    same => n,Hangup()
+    include => missed-call-hangup
+    exten => _X.,1,Set(GROUP()=epvpn-in)
+    same => n,GotoIf($[''${GROUP_COUNT(epvpn-in)}>${toString epvpnMaxConcurrentCalls}]?epvpn-busy,s,1)
+    same => n,Set(CALLER=''${FILTER(0-9,''${CALLERID(num)})})
+    same => n,Set(FROM=epvpn ''${CALLER})
+    same => n,Set(CNAME=''${TRIM(''${FILTER(A-Za-z0-9 ._\-,''${CALLERID(name)})})})
+    same => n,Set(CALLERID(name)=EP-''${IF($[''${LEN(''${CNAME})}=0]?''${CALLER}:''${CNAME:0:${toString epvpnNameLength}})})
+    same => n,Set(CALLERID(num)=9''${CALLER})
+    same => n,Dial(PJSIP/1001&PJSIP/1002,25,i)
+    same => n,GotoIf($["''${DIALSTATUS}"="ANSWER"]?done)
+    same => n,Answer()
+    same => n,Gosub(missed-call,s,1(epvpn-''${CALLER}-))
+    same => n(done),Hangup()
+
+    ; a context of its own, from-epvpn has the h step that sends a missed call notice
+    [epvpn-busy]
+    exten => s,1,Set(CDR(userfield)=epvpn-busy)
+    same => n,Busy(3)
 
     [epvpn-out]
     exten => _X.,1,GotoIf($[''${REGEX("^[0-9]+$" ''${EXTEN})}=1]?:refused)
