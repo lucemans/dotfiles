@@ -136,6 +136,7 @@ in {
             openai = 3;
             moonshot = 3;
             meta = 3;
+            google = 3;
           };
           advisor.enabled = false;
           symbolPreset = "nerd";

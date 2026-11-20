@@ -35,6 +35,15 @@ _: {
           quota-exceeded:
             switch-project: true
 
+          oauth-excluded-models:
+            antigravity:
+              - "claude-*"
+              - "gpt-*"
+              - "gemini-3*"
+              - "gemini-4-argon-high"
+              - "gemini-4-carbon-high"
+              - "gemini-4-hydrogen-xhigh"
+
           routing:
             strategy: "fill-first"
             session-affinity: true
