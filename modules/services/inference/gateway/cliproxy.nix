@@ -39,10 +39,6 @@ _: {
             antigravity:
               - "claude-*"
               - "gpt-*"
-              - "gemini-3*"
-              - "gemini-4-argon-high"
-              - "gemini-4-carbon-high"
-              - "gemini-4-hydrogen-xhigh"
 
           oauth-model-alias:
             antigravity:
@@ -76,7 +72,7 @@ _: {
       backend = "docker";
 
       containers.cliproxy = {
-        image = "eceasy/cli-proxy-api:v8.0.77";
+        image = "eceasy/cli-proxy-api:v8.0.80";
 
         extraOptions = ["--network=host"];
 
