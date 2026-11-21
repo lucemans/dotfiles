@@ -1,17 +1,26 @@
 let
-  default = "v0.8.0";
+  default = "v1.0.0";
 
   builds = {
-    # Flint (#30928), DeepSeek-V4.1-Flash (#31086) and LFM3 need at least this release.
-    "v0.8.0" = {
-      version = "0.8.0";
+    "v1.0.0" = {
+      version = "1.0.0";
       src = {
         owner = "ggml-org";
         repo = "llama.cpp";
-        tag = "v0.8.0";
-        hash = "sha256-WQAtD8Hos6fEtgPQId7nZiLGyP4asAMKJYEXZid1nqc=";
+        tag = "v1.0.0";
+        hash = "sha256-aYziwYzK9Zj7sopAEsrANhMGs4BO0F2g0cDCGmYLxDA=";
       };
-      npmDepsHash = "sha256-XLtEZsSFdk+2SyfXzBp8HQ2e27PQPpDCn1YjePU1/9w=";
+      npmDepsHash = "sha256-0OJIueUN5oD/V2NtVcXTiRW59u2tJIG3OxW8aJ8JDBY=";
+      patches = [];
+    };
+    "b12611" = {
+      version = "1.0.0-dev";
+      src = {
+        owner = "ggml-org";
+        repo = "llama.cpp";
+        tag = "b12611";
+        hash = "sha256-5uAFmAICM75/TncEPw8NMjH9xguhzYYAVjGix7t8nBk=";
+      };
       patches = [];
     };
   };
@@ -28,16 +37,28 @@ in
         (pkgs.llama-cpp.override {
           cudaSupport = true;
           cpuArchDynamicDispatch = false;
-        }).overrideAttrs (old: {
-          inherit (chunk) version npmDepsHash;
-          patches = chunk.patches or [];
-          src = pkgs.fetchFromGitHub chunk.src;
-          cmakeFlags =
-            old.cmakeFlags
-            ++ map (flag: lib.cmakeBool flag true) cpuFlags
-            ++ [(lib.cmakeFeature "GGML_CUDA_FA_QUANTS" flashAttnQuants)];
-          doCheck = false;
-        });
+        }).overrideAttrs (old:
+          {
+            inherit (chunk) version;
+            patches = chunk.patches or [];
+            src = pkgs.fetchFromGitHub chunk.src;
+            cmakeFlags =
+              old.cmakeFlags
+              ++ map (flag: lib.cmakeBool flag true) cpuFlags
+              ++ [(lib.cmakeFeature "GGML_CUDA_FA_QUANTS" flashAttnQuants)]
+              ++ lib.optional (!chunk ? npmDepsHash) (lib.cmakeBool "LLAMA_USE_PREBUILT_UI" false);
+            doCheck = false;
+          }
+          // (
+            if chunk ? npmDepsHash
+            then {inherit (chunk) npmDepsHash;}
+            else {
+              npmDeps = null;
+              buildInputs = old.buildInputs ++ [pkgs.cudaPackages.cuda_nvml_dev];
+              nativeBuildInputs = lib.remove pkgs.npmHooks.npmConfigHook old.nativeBuildInputs;
+              preConfigure = "";
+            }
+          ));
     in {
       inherit package;
       server = lib.getExe' package "llama-server";

@@ -340,11 +340,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1795269967,
-        "narHash": "sha256-aJsiU8GOD8CIXxlH34VOHWjodqMYArnA5R88NYPOChg=",
+        "lastModified": 1795298782,
+        "narHash": "sha256-0tNtlAgSh0qh+32VgFY1eyGIVN1hWKf9/hD0JopK+Sg=",
         "ref": "master",
-        "rev": "47fbb8fe7357208db05d7ab22635da574c4418ab",
-        "revCount": 74,
+        "rev": "86401cc4b16c489bc6fcefbf33b17790ef7d3d8c",
+        "revCount": 76,
         "type": "git",
         "url": "ssh://git@100.127.0.11:2222/v3xlabs/dmn.git"
       },

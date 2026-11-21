@@ -649,6 +649,33 @@
         ttl = 900;
         concurrencyLimit = 2;
       };
+      "inkling-2-mini" = {
+        litellm.model_info = {
+          input_cost_per_token = 0.0000002;
+          mode = "chat";
+          output_cost_per_token = 0.0000002;
+        };
+        llama-cpp = "b12611";
+        weights = {
+          repo = "unsloth/Inkling-2-Mini-GGUF";
+          rev = "ae9327c5fbc7333116ba32eee78bb5d2bbefae4f";
+          files."Mainline_Support/Inkling-2-Mini-UD-Q4_K_XL.gguf_file" = "e64276656f072e9b2197a61723667cbdb71da66a716ffd966e572c21088f3cd3";
+        };
+        args = [
+          "--split-mode layer"
+          "--ctx-size 65536"
+          "--flash-attn on"
+          "--jinja"
+          "--parallel 1"
+          "--temp 1.0"
+          "--top-p 1.0"
+          "--top-k 0"
+          "--min-p 0"
+          "--no-webui"
+        ];
+        ttl = 900;
+        concurrencyLimit = 2;
+      };
     };
   };
 
@@ -754,6 +781,7 @@
             "sage-a1.5"
             "arete-27b"
             "nex-n2.5-mini"
+            "inkling-2-mini"
           ];
         };
 
