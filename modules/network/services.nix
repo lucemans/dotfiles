@@ -192,6 +192,13 @@ in {
       upstream = "${hosts.v3x-watch.address}:8472";
       access = [];
     };
+    dmn = {
+      name = "dmn.${zone}";
+      title = "Domains";
+      icon = "domain-monitor";
+      upstream = "${hosts.v3x-watch.address}:3200";
+      access = [];
+    };
     shelf = {
       name = "shelf.${zone}";
       title = "Shelf";
@@ -282,7 +289,7 @@ in {
     }
     {
       title = "Tools";
-      services = ["code" "forge" "chat" "duplex" "usage" "agent" "inference" "playground" "llamaTeapot" "llamaMediabus"];
+      services = ["code" "forge" "chat" "duplex" "dmn" "usage" "agent" "inference" "playground" "llamaTeapot" "llamaMediabus"];
     }
     {
       title = "Media";

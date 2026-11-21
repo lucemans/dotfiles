@@ -149,15 +149,6 @@ in {
             };
           });
         };
-      google =
-        gateway
-        // {
-          discovery = {
-            type = "openai-models-list";
-            ownedBy = ["antigravity"];
-            authoritative = true;
-          };
-        };
       v3x-inference = {
         baseUrl = "https://${services.inference.name}/v1";
         api = "openai-completions";

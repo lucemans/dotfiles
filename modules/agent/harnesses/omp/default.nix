@@ -184,15 +184,6 @@
                 };
               });
             };
-          google =
-            gateway
-            // {
-              discovery = {
-                type = "openai-models-list";
-                ownedBy = ["antigravity"];
-                authoritative = true;
-              };
-            };
           v3x-inference = {
             baseUrl = "https://${services.inference.name}/v1";
             api = "openai-completions";
@@ -234,7 +225,6 @@
             anthropic: 3
             moonshot: 3
             meta: 3
-            google: 3
         retry:
           fallbackChains:
             web: [web/hosted]
@@ -371,7 +361,7 @@
             lib.mapAttrs' (name: _: lib.nameValuePair "${name}-reviewer" "@slow") pinned
             // {comment-sicko = "@smol";};
           settings = {
-            disabledProviders = ["openai" "anthropic" "moonshot" "meta" "google"];
+            disabledProviders = ["openai" "anthropic" "moonshot" "meta"];
             generate_image.enabled = false;
             images.describeForTextModels = false;
             mnemopi.scoping = "per-project";

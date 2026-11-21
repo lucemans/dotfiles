@@ -17,6 +17,7 @@ _: {
       self.nixosModules.mailStore
       self.nixosModules.ntfy
       self.nixosModules.duplex
+      self.nixosModules.dmn
       self.nixosModules.backup
     ];
 
@@ -78,6 +79,14 @@ _: {
             group = "acme";
           }
           "/var/lib/cli-proxy-api"
+          {
+            directory = "/var/lib/private/dmn";
+            user = "-";
+            group = "-";
+            mode = "0700";
+            configureParent = true;
+            parent.mode = "0700";
+          }
           "/var/lib/docker"
           "/var/lib/duplex-server"
           "/var/lib/nixos"

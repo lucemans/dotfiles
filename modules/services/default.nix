@@ -22,6 +22,7 @@
     ./vaultwarden.nix
     ./ntfy.nix
     ./duplex.nix
+    ./dmn.nix
     ./music-assistant.nix
     ./mail
   ];

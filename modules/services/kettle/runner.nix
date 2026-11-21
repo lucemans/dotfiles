@@ -136,7 +136,6 @@ in {
             openai = 3;
             moonshot = 3;
             meta = 3;
-            google = 3;
           };
           advisor.enabled = false;
           symbolPreset = "nerd";
@@ -216,6 +215,7 @@ in {
         enable = true;
         inherit envFiles;
         extraPath = extraPathWithPython;
+        models = ["muse-wonder-1.0" "muse-wonder-1.0-contributor" "muse-wonder-full-1.0" "muse-wonder-full-1.0-contributor" "muse-spark-1.3"];
         extraDeny = ompNetworkDeny;
         env.MUSE_API_KEY_ENV = "ANTHROPIC_API_KEY";
         settings.endpoint_transport.base_url = "https://${services.agent.name}/v1";

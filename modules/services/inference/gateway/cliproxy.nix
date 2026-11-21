@@ -44,13 +44,6 @@ _: {
               - "gemini-4-carbon-high"
               - "gemini-4-hydrogen-xhigh"
 
-          antigravity:
-            sensitive-words-replace:
-              "RFC 2119 keywords: MUST, REQUIRED, SHOULD, RECOMMENDED, MAY, OPTIONAL. `NEVER` = `MUST NOT`; `AVOID` = `SHOULD NOT`.": ""
-              "Read xd://<tool> for full docs + JSON schema before first use.": ""
-              "You are omp's trusted coding assistant.": "You are a trusted coding assistant."
-              "Touch displayed changed lines only; `…`, `..`, collapsed `N-M:` and out-of-window lines UNSEEN.": "Edit only lines that the read output showed."
-
           routing:
             strategy: "fill-first"
             session-affinity: true

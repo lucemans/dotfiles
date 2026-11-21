@@ -84,6 +84,7 @@
     ingestarr.inputs.nixpkgs.follows = "nixpkgs";
     duplex.url = "git+ssh://git@100.127.0.11:2222/v3xlabs/duplex.git?ref=refs/tags/v0.0.4";
     duplex.inputs.nixpkgs.follows = "nixpkgs";
+    dmn.url = "git+ssh://git@100.127.0.11:2222/v3xlabs/dmn.git?ref=master";
     playground.url = "git+ssh://git@100.127.0.11:2222/v3xlabs/playground.git";
   };
 

@@ -1,14 +1,14 @@
 ---
 name: solid-js-v2
-description: Build, review, and debug Solid 2 (v2/RC) static SPAs, especially Vite apps with Solid Router 2 file routes, typed OpenAPI clients, TanStack Solid Query, or viem/wagmi. Use only after confirming the project uses Solid 2 APIs; do not apply Solid 1 conventions to it.
+description: Build, review, and debug Solid 2 (stable, 2.0.x) static SPAs, especially Vite apps with Solid Router 2 file routes, typed OpenAPI clients, TanStack Solid Query, or viem/wagmi. Use only after confirming the project uses Solid 2 APIs; do not apply Solid 1 conventions to it.
 ---
 
-> this file was written by an llm, the contents are a summary of the solid-js-v2 docs at https://v2.solidjs.com/ taken 2026-09-16
-> it may contain innaccuracies report to the user when this skill becomes stale and needs updating.
+> this file was written by an llm, the contents are a summary of the Solid 2 docs at https://docs.solidjs.com/ and the solid-js 2.0.3 package, taken 2026-11-21
+> it may contain inaccuracies report to the user when this skill becomes stale and needs updating.
 
 # Solid 2 frontend engineering
 
-Apply the repository instructions and the TypeScript skill first. This skill is for **Solid 2** (`solid-js` v2 / matching v2 packages), whose APIs and async model differ materially from Solid 1. Verify installed package versions and existing router/data setup before changing code. Follow the project’s established libraries; do not add, replace, or upgrade Solid, a router, TanStack Query, OpenAPI tooling, viem, or wagmi without approval.
+Apply the repository instructions and the TypeScript skill first. This skill is for **stable Solid 2** (`solid-js` and `@solidjs/web` 2.x, `@solidjs/router` 2.x, `@solidjs/vite-plugin` 3.x), whose APIs and async model differ materially from Solid 1. Verify installed package versions and existing router/data setup before changing code. Follow the project’s established libraries; do not add, replace, or upgrade Solid, a router, TanStack Query, OpenAPI tooling, viem, or wagmi without approval.
 
 ## Non-negotiable execution model
 
@@ -19,7 +19,7 @@ A Solid component is setup code that normally runs **once**, not a render functi
 - Write from event handlers. Writes land in a batch after the current synchronous work, so do not set a signal and expect an immediate read on the next line to be new. Derive the next value first; in tests, wait for updates or use `flush()` only outside actions.
 - Derive rather than synchronize copies of state. Use a plain function for a cheap, single-reader derivation; use `createMemo` when it is expensive, shared, async, or needs an equality boundary.
 - `createEffect(compute, effect)` is specifically an **imperative exit from Solid**. The compute function tracks and returns the external input; the effect runs after the DOM has updated. Use it for storage, analytics, charts, a socket send, or imperative library updates—not fetching, mapping state, setting one signal from another, or handling a click.
-- `untrack(() => value())` is intentional opt-out for a one-time snapshot. Do not use it to suppress a reactivity problem.
+- `untrack(() => value())` is intentional opt-out for a one-time snapshot. Do not use it to suppress a reactivity problem such as `STRICT_READ_UNTRACKED`; move the read to where the value is used.
 - Create signals, stores, memos, effects, and custom `createX` primitives in a component body, context provider, or another owned primitive—not in an event handler, ref callback, or module scope. An owner disposes its effects/cleanups when its subtree leaves.
 - Register every listener, timer, observer, subscription, and stream teardown with `onCleanup`, or return it from `onSettled`. `onSettled` is client-only one-time setup; it does not track reads.
 
@@ -46,11 +46,11 @@ const LineTotal = (props: Props) => {
 
 ### Props, children, context, and state ownership
 
-- Props are a reactive proxy. **Never destructure reactive props** (`const { user } = props`) or capture a current prop value in the component body. Read `props.user` in a tracked expression; use `splitProps`, `merge`, `omit`, or a memo if necessary.
+- Props are a reactive proxy. **Never destructure reactive props** (`const { user } = props`) or capture a current prop value in the component body. Read `props.user` in a tracked expression; use `merge`, `omit` (they replace `mergeProps` and `splitProps`), or a memo if necessary.
 - Components have no implicit `children` type. Declare it when a component accepts children (`ParentProps`, `FlowProps`, or an explicit prop) and use the `children` helper only when resolving/inspecting children is actually necessary.
 - Keep ephemeral UI state local. Put shareable URL state in the URL, remote API state in its query cache, and stable cross-tree capabilities in context. Context values are created inside a provider, once per browser app—never a module-scope signal/store unless it is deliberately application-global.
 - A context without a default should intentionally throw outside its provider; expose a `useX()` function so misuse fails close to the cause.
-- Use `createStore` for cohesive, deeply nested local/client state. Its returned proxy is read-only; mutate only through its draft setter. Do not put `Date`, `Map`, class instances, DOM nodes, or a remote-query cache into a store and expect deep tracking.
+- Use `createStore` for cohesive, deeply nested local/client state. Its returned proxy is read-only; mutate only through its draft setter. Do not put `Date`, `Map`, DOM nodes, or a remote-query cache into a store and expect deep tracking. Class instances are wrapped; `markRaw(MyClass)` (2.0.3+) keeps a self-managing class out of the wrapping.
 - For derived collection views use `createProjection`; for a plain snapshot for serialization/non-reactive integrations use `snapshot`.
 
 ```tsx
@@ -65,7 +65,7 @@ setForm((draft) => {
 - Use real semantic HTML: `<button>` for actions, `<a>`/router links for navigation, a label for every input, visible focus, native keyboard behavior, and accessible pending/error messaging. Prefer installed accessible primitives (for example Kobalte) over handmade dialog/menu/focus management.
 - Use `onInput` for immediate text/checkbox updates and read `event.currentTarget`, not a loosely typed `target`.
 - Use `<Show when={value} fallback={...}>`; its function child receives an accessor, so call it (`{(user) => user().name}`). Use `<Switch>`/`<Match>` for mutually exclusive cases.
-- Use `<For each={items()}>` for normal collections: rows retain identity when the same object remains. Use `<Index>`/`<Repeat>` only when positions are the identity and row slots should remain while values change. Do not use array `.map()` in JSX for dynamic lists or mutate/recreate all rows unnecessarily.
+- Use `<For each={items()}>` for normal collections: rows retain identity when the same object remains. Use `<For keyed={false}>` (item is an accessor, index a number) or `<Repeat>` only when positions are the identity and row slots should remain while values change. Do not use array `.map()` in JSX for dynamic lists or mutate/recreate all rows unnecessarily.
 - Give domain objects stable IDs and preserve object identity across refreshes. This prevents focus, input values, and expensive row setup from being destroyed. Window very large lists rather than rendering thousands of nodes.
 - Conditional `class` accepts strings, objects, and arrays. Follow the project class utility/design tokens; do not imperatively manipulate classes.
 - Use callback `ref`s for element assignment only. They run untracked and without an owner, so do not create effects or cleanups inside them. Establish external widgets once with `onSettled`, update them with `createEffect`, and destroy them in its cleanup.
@@ -73,7 +73,7 @@ setForm((draft) => {
 
 ## Async reactivity and boundaries (Solid 2 names)
 
-Solid 2 reads promise-returning memos and stores as values. It does **not** use the Solid 1 `createResource`/`<Suspense>`/`<ErrorBoundary>` model for new v2 code.
+Solid 2 reads promise-returning memos and stores as values. `createResource`, `<Suspense>`, and `<ErrorBoundary>` do not exist in Solid 2.
 
 - Make a remote derivation with `createMemo(() => request(reactiveInput()))`, or a fetching store with `createStore(async () => request(), seed)`. Read every reactive input before the first `await`; reads after it are not tracked.
 - Put `<Loading fallback={...}>` tightly around the region that reads async data. It catches the not-ready read and shows a fallback. Put `<Errored fallback={(error, reset) => ...}>` at the same product/region boundary to contain failures and offer retry/recovery.
@@ -236,6 +236,16 @@ This frontend is built as static client assets and served by Rust; it does not u
 - Use Vite client environment values only for public, build-time configuration such as an API base URL. `VITE_*` is public by design—never put a secret, private key, privileged token, or trusted authorization decision there.
 - Configure the Rust host to serve hashed static assets and fall back to `index.html` for non-file client routes, so deep links and refreshes reach the SPA.
 - The browser owns UI state and calls the Rust API. The Rust API owns secrets, sessions/cookies, authorization, validation, persistence, and API-side rate limiting. Do not disguise a backend concern as a client route guard or TypeScript type.
+
+## Migrating to stable v2
+
+Solid 2.0.0 shipped on 2026-11-17. On 2026-11-21 `solid-js@latest` was 2.0.3 and the `next` tag still pointed at `2.0.0-rc.23`. No export of `solid-js` or `@solidjs/web` was renamed or removed between `2.0.0-rc.23` and 2.0.3; 2.0.3 added `markRaw`. Ask before changing any version, then in a project on a prerelease:
+
+- Move `solid-js`, `@solidjs/web`, `@solidjs/router`, and `@solidjs/vite-plugin` off `next` and `2.0.0-rc.*` ranges as one set: `solid-js` and `@solidjs/web` `^2.0.3`, `@solidjs/router` `^2.0.1`, `@solidjs/vite-plugin` `^3.0.1` (peers Vite 8 or 9).
+- `@solidjs/vite-plugin` replaces `vite-plugin-solid`. `vite-plugin-solid@latest` (2.11.x) peers `solid-js ^1.7.2`.
+- `@tanstack/solid-query@latest` (5.x) peers `solid-js ^1.6.0`. The Solid 2 builds, `@tanstack/solid-query` 6 and `@tanstack/solid-router` 2, were still on the `rc` tag on 2026-11-21. Report this; do not upgrade them without approval.
+- Replace `v2.solidjs.com` links with `docs.solidjs.com` (the old host redirects).
+- Run the type check, lint, and tests in development mode with no Solid diagnostics, then the production build.
 
 ## Debugging and completion checklist
 
