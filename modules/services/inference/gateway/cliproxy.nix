@@ -42,8 +42,24 @@ _: {
 
           oauth-model-alias:
             antigravity:
+              - name: "gemini-4-argon-high"
+                alias: "gemini-4-argon"
+                fork: true
+              - name: "gemini-4-carbon-high"
+                alias: "gemini-4-carbon"
+                fork: true
+              - name: "gemini-4-hydrogen-xhigh"
+                alias: "gemini-4-hydrogen"
+                fork: true
               - name: "gemini-4-neon-xhigh"
                 alias: "gemini-4-neon"
+                fork: true
+              - name: "gemini-3.8-flash-high"
+                alias: "gemini-3.8-flash"
+                fork: true
+              - name: "gemini-3.1-flash-lite"
+                alias: "gemini-3.1-flash-lite-preview"
+                fork: true
 
           routing:
             strategy: "fill-first"
