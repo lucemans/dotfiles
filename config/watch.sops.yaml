@@ -14,7 +14,7 @@ ntfy_hash_mission: ENC[AES256_GCM,data:s+kE5R8m6gW8u7FSZk6lRD1q5c4kozKDyG1jOG8gr
 ntfy_token_mission: ENC[AES256_GCM,data:OW9gDRDSjhVZIQGMgsa+F234XEm9YkQQMZ9Q+K7msVo=,iv:O2qFU11ci5PkxXuAHpZhPYR0f5VYU2J3pD6XbuAI3oQ=,tag:kUE0qjQMfvRA89Q6TCdPow==,type:str]
 duplex_server_key: ENC[AES256_GCM,data:kEkaMalgbxWgrZJfRj+vgl7QWdPWLddeZ8MjNzdPYJY=,iv:u4UNdVfmAKDwwmUPMNfl3he/kK+zPFubqQSQye/QKe4=,tag:zJo/MK6UcqNKFlTQMhCD8g==,type:str]
 duplex_telegram_app: ENC[AES256_GCM,data:Jok33BlAyl3IIyzlaItI4mE4Vtj7colCNkfoAWzN2p1KqOrWcGA7qVTuasHtoR2ZwccR3TxF/xxfuhXZsaa+Mw==,iv:tz/8drdGVE1KiMytMXwLzJMI15gnzx1zHqakTlk8i+Q=,tag:2mpHyS5FUEhOVVLDaONsOA==,type:str]
-dmn_env: ENC[AES256_GCM,data:83cRxdGf8g01E7ipG4vLv6aum0zQqmU1NENovpQayQrG5EdWk5pI2rlJ/21sOYmTja33ltHrK/B5QsWH3jXOsR+6C2mf9jvlLBOd4ATuJE3ivY676XQYY+bXGwdz5FduXkrxsE6Q6IvgQmVOJoGFXCpZ5bO/DrfAuQdEEyUbgAqlVXzsOj57/Nd1DGy1Cmt+5nigGjdjauko6R1Ftywfzt39WBAC5cMutuBjCPyLuYnS8Fg38WokN7P9/aLSJVEb9uApeypp4sW+4Mk1H+Yt/IqO9g+0rGtKnTtZajwH+ZSk7mlOA0HdmEdpdE7sAzPQ8UtkajJgLBWTFi4NBvEBVctJpUn98rFG96fT7XyYjXW1spRLCNnr1AF4sR/5TeFdY+nMSuTBpYSdcBmc4bVtC3dns/nXD0dAP7vaNQPHp18yn5cXRxIBkIOdCyEdFabKp9l00eFx,iv:fpMfn/M2I8y878HwFc0EFXkIWbZ0UUJXR3yEncmhj8c=,tag:yrBjhQWq8+KjE70a4Irkyg==,type:str]
+dmn_env: ENC[AES256_GCM,data:XqLWf0PqWUKvr6OupC+0JxlqkHc19jo8AAYcX4Ez0KX/lDKGAUqGBDKmlXyNBImDs7rQZd4tJjoYmqqvivldr4U1GoksILBHJwrS+kdh4xGndC6fqoWacw+gHEBlAItji0T9N0hZekUEAwYlouCXAT0KZVvLQNCL2WqjpTjHeP0KezJ6w9CYCwLfTqo/3BS8zbi0X14SyHP/TW6uhb77vd9EpN0Pv8p58smlvOGSaihMyAK2sxIc5PWqO6Fy9TGnUXykQzUthjoXW3JQG3kHT462uwOPZ5J1tYTPEDfxvmoTl0jZYx6N6n39Tng0jM6k+kPczDIJeP/WvIDdthWV78fxxs+YmaJ+H0lC+ell6x5y3H75nUkrGnE+cqcDssmgRRv+h+Qyh/gDwTy62jZKrtmi5SJfEjb5JN1/fw4UdyoqxyjI8Iqziw14qCth+rrkJJ0Yd0L/OvxSzhD2uMmGpn69vwb0T3TFKR0hEyKWrQWxiaCsiwPyZmRRLITI+NcnMBlQECl+jgbrhAATp2/T,iv:BaLjf5AsfMWxbgeMd2pMsKu45jqdNtogwkiUJQVMlJ8=,tag:Oo/IxIvlqPv99WODPyaBdg==,type:str]
 sops:
     age:
         - enc: |
@@ -35,8 +35,8 @@ sops:
             OlVD2ijvLVDKY475jLzRqRaUHQxmtvgA8DVZ2U0gcvY+4sWhmBM13w==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1n7jujacv5qkqnsp45pl69wppun0j5exntvzg9nk5q88unal70ynq60wm9u
-    lastmodified: "2026-11-21T15:00:02Z"
-    mac: ENC[AES256_GCM,data:3kxrgk+XwoksXHfQPwiawCWG0TvhnXpEEcgSp+0PX62sBQTcfTbj07UmSl34WWmkbOUEGYlLYP5PVcQuyjwn1194NgUG8FmokUvjkQmXqBnSolq6UfiCTeFbTtnVtBbIRSd4Anyw1AhaVcapjhbw9t97RKsrEqwXXKmUuJiO6gQ=,iv:48y0LopWK8Fj68Y3QTIEpXj+dyeuITi9oBmTVvodSag=,tag:ouHXpUgrrmRDcqu5YPX34w==,type:str]
+    lastmodified: "2026-11-21T15:06:26Z"
+    mac: ENC[AES256_GCM,data:ZiccyofodPenYUaFdfpd+GgtQWDRr1kxEOVsbKhWxFnbFdcG/+fy2jvyZCNe+BevAUL1U/oV4Rc665Yg8uyQ8x7vRYThLuWoS3mZlcMw1VxWMffEkT2xfWm+v1IFmo6DIQDqIf0QVK8YKKqtXXJXmeEbhRkKKKvizWrOG1wDLeU=,iv:n8V6dRwTCSwGuMwNT94C4PGTPIbkUzB+a+SVTf+wRSM=,tag:7grvfUkq98DBrK70s6FMvQ==,type:str]
     pgp:
         - created_at: "2026-11-09T23:47:31Z"
           enc: |-

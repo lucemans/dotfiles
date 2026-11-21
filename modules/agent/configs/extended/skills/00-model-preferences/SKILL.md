@@ -13,6 +13,7 @@ Anthropic = omp || claude-code
 Openai = codex || omp
 Meta = muse-code
 Kimi = omp
+Gemini = antigravity
 
 ## Model
 
@@ -30,13 +31,13 @@ Work gets done, no decisions are made
 These models authorize decisions
 {anthropic_opus}
 {openai_sol}
-{gemini_4_neon} (new, let the user know if it did well)
+{gemini_4_neon}
 
 ### Thinkers, Security, Sanity
 These models overturn decisions, and authorize assumptions
 {anthropic_fable}
 {openai_astra}
-{gemini_4_neon} (new, let the user know if it did well)
+{gemini_4_neon}
 {meta_wonder_full}
 {kimi_pro}
 
@@ -44,7 +45,7 @@ These models overturn decisions, and authorize assumptions
 Find broken states, spot decision or intent changes, spot edgecases
 {anthropic_opus}
 {openai_sol}
-{gemini_4_neon} (new, let the user know if it did well)
+{gemini_4_neon}
 {meta_wonder_full}
 
 ### Repo Quality Review

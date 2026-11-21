@@ -69,6 +69,12 @@ in {
           ANTHROPIC_API_KEY="${config.sops.placeholder.v3x_agent_token}"
         '';
       };
+      kettle_runner_antigravity_env = {
+        mode = "0400";
+        content = ''
+          GEMINI_API_KEY="${config.sops.placeholder.v3x_agent_token}"
+        '';
+      };
       kettle_runner_inference_token = {
         owner = "kettle-runner";
         mode = "0400";
@@ -241,6 +247,15 @@ in {
           feedbackDrafts = "off";
         };
         files = planEnvConfig;
+      };
+
+      harnesses.antigravity = {
+        enable = true;
+        envFiles = [templates.kettle_runner_antigravity_env.path];
+        extraPath = extraPathWithPython;
+        env.GOOGLE_GEMINI_BASE_URL = "https://${services.agent.name}";
+        settingsFile = ".gemini/antigravity-cli/settings.json";
+        settings.modelProvider = "gemini";
       };
     };
   };

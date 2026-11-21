@@ -44,6 +44,11 @@ _: {
               - "gemini-4-carbon-high"
               - "gemini-4-hydrogen-xhigh"
 
+          oauth-model-alias:
+            antigravity:
+              - name: "gemini-4-neon-xhigh"
+                alias: "gemini-4-neon"
+
           routing:
             strategy: "fill-first"
             session-affinity: true
