@@ -100,6 +100,8 @@ _: {
         (channel "youtube-tweakers" "Tweakers" "@tweakers")
         (channel "youtube-notexttospeec" "No Text To Speech" "@notexttospeech")
         (channel "youtube-bennjordan" "Benn Jordan" "@BennJordan")
+        (channel "youtube-omegagiven" "OmegaGiven" "@OmegaGiven")
+        (channel "youtube-coffeezilla" "Coffeezilla" "@Coffeezilla")
       ];
       collections = [
         {
