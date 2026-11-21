@@ -1033,11 +1033,11 @@
         "rust-overlay": "rust-overlay_10"
       },
       "locked": {
-        "lastModified": 1795229549,
-        "narHash": "sha256-GpU5bgD5/uP1F7J78obu9rqgz/UMlmU7cNipC4bSkN0=",
+        "lastModified": 1795230938,
+        "narHash": "sha256-0G8MhhN1y5mXN9t5g8FRnux3XI9+j695zyO+pZj+Ubg=",
         "owner": "v3xlabs",
         "repo": "metered-usage",
-        "rev": "e51d6d50f0428648164b82f5bf5b36e57f519089",
+        "rev": "e665c14022d89c3e57de7a28a2af7bf63beb23b9",
         "type": "github"
       },
       "original": {
