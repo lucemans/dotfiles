@@ -725,6 +725,10 @@
       source = inputs.zonos3-src;
       dir = modelsDir;
     };
+    haru = import ../speech/haru.nix {
+      inherit pkgs;
+      dir = modelsDir;
+    };
   in {
     systemd.tmpfiles.rules = [
       "d ${modelsDir} 0755 root root -"
@@ -738,7 +742,7 @@
       serviceConfig = {
         Type = "exec";
         RemainAfterExit = true;
-        ExecStart = lib.getExe (import ../engine/model-fetch.nix {inherit lib pkgs;} (served.files ++ [fish.file qwen3Tts.file] ++ zonos.files));
+        ExecStart = lib.getExe (import ../engine/model-fetch.nix {inherit lib pkgs;} (served.files ++ [fish.file qwen3Tts.file haru.file] ++ zonos.files));
         Restart = "on-failure";
         RestartSec = "5min";
       };
@@ -766,6 +770,7 @@
           // {
             "fish-drama3" = fish.swap;
             "qwen3-tts" = qwen3Tts.swap;
+            "haru-4b" = haru.swap;
           }
           // zonos.swap;
 
@@ -782,6 +787,7 @@
             "arete-27b"
             "nex-n2.5-mini"
             "inkling-2-mini"
+            "haru-4b"
           ];
         };
 

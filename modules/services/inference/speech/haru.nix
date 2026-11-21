@@ -1,0 +1,29 @@
+{
+  pkgs,
+  dir,
+}: let
+  inherit (import ../../../network/services.nix) services;
+
+  speech = pkgs.callPackage ./speech-cpp/package.nix {};
+
+  filename = "Haru-4B-F16.gguf";
+  file = {
+    repo = "sakasegawa/Haru-4B-GGUF";
+    rev = "fc026182f7bbfaa0400b2d44358a5e9e327b957f";
+    file = filename;
+    sha256 = "ea6caae8deccbf58f9b87dd11f893b13dfb96510357393994be94ce4258cc489";
+    gated = false;
+    dest = "${dir}/sakasegawa--Haru-4B-GGUF/${filename}";
+  };
+
+  address = "127.0.0.2";
+in {
+  inherit file;
+  swap = {
+    cmd = "${speech}/bin/speech serve ${file.dest} --host ${address} --port \${PORT} --cors-origin https://${services.llamaMediabus.name} --max-seconds 600";
+    proxy = "http://${address}:\${PORT}";
+    env = ["GGML_VK_VISIBLE_DEVICES=0"];
+    checkEndpoint = "/health";
+    ttl = 300;
+  };
+}
