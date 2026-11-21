@@ -340,11 +340,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1795223045,
-        "narHash": "sha256-FaxzpAhd18alpWLUiDzr/fsNH+/gdQN3ATAB9zrukPM=",
+        "lastModified": 1795269967,
+        "narHash": "sha256-aJsiU8GOD8CIXxlH34VOHWjodqMYArnA5R88NYPOChg=",
         "ref": "master",
-        "rev": "f742dd8c43070f876a0638e049327daa121204de",
-        "revCount": 71,
+        "rev": "47fbb8fe7357208db05d7ab22635da574c4418ab",
+        "revCount": 74,
         "type": "git",
         "url": "ssh://git@100.127.0.11:2222/v3xlabs/dmn.git"
       },
@@ -1033,11 +1033,11 @@
         "rust-overlay": "rust-overlay_10"
       },
       "locked": {
-        "lastModified": 1795214854,
-        "narHash": "sha256-zCYQ9lifpoNJ0obbLmz12NUzHX5WuUuF3Bc64joIDt4=",
+        "lastModified": 1795229549,
+        "narHash": "sha256-GpU5bgD5/uP1F7J78obu9rqgz/UMlmU7cNipC4bSkN0=",
         "owner": "v3xlabs",
         "repo": "metered-usage",
-        "rev": "dc414f6ddbd164130ff01cf87a447f09d19823cb",
+        "rev": "e51d6d50f0428648164b82f5bf5b36e57f519089",
         "type": "github"
       },
       "original": {
