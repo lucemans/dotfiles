@@ -20,9 +20,9 @@
 in {
   inherit file;
   swap = {
-    cmd = "${speech}/bin/speech serve ${file.dest} --host ${address} --port \${PORT} --cors-origin https://${services.llamaMediabus.name} --max-seconds 600";
+    cmd = "${speech}/bin/speech serve ${file.dest} --host ${address} --port \${PORT} --cors-origin https://${services.llamaMediabus.name} --cors-origin https://${services.playground.name} --max-seconds 600";
     proxy = "http://${address}:\${PORT}";
-    env = ["GGML_VK_VISIBLE_DEVICES=0"];
+    env = ["CUDA_VISIBLE_DEVICES=0"];
     checkEndpoint = "/health";
     ttl = 300;
   };

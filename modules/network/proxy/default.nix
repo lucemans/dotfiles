@@ -90,6 +90,11 @@ in {
     handlers = key: svc:
       if sites ? ${key}
       then [
+        ''
+          handle /v1/dialogue {
+              rewrite * /upstream/haru-4b/v1/dialogue
+              reverse_proxy ${services.llamaMediabus.upstream}
+            }''
         "reverse_proxy /v1/* ${svc.upstream}"
         "root * ${sites.${key}}"
         "try_files {path} /index.html"

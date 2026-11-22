@@ -1,14 +1,12 @@
 {
   lib,
-  stdenv,
   fetchFromGitHub,
   cmake,
   ninja,
-  shaderc,
-  vulkan-headers,
-  vulkan-loader,
+  autoAddDriverRunpath,
+  cudaPackages,
 }:
-stdenv.mkDerivation {
+cudaPackages.backendStdenv.mkDerivation {
   pname = "speech-cpp";
   version = "0.11.0";
 
@@ -17,18 +15,21 @@ stdenv.mkDerivation {
   nativeBuildInputs = [
     cmake
     ninja
-    shaderc
+    cudaPackages.cuda_nvcc
+    autoAddDriverRunpath
   ];
 
-  buildInputs = [
-    vulkan-headers
-    vulkan-loader
+  buildInputs = with cudaPackages; [
+    cccl
+    cuda_cudart
+    libcublas
   ];
 
   cmakeFlags = [
     (lib.cmakeFeature "CMAKE_BUILD_TYPE" "Release")
-    (lib.cmakeBool "GGML_VULKAN" true)
+    (lib.cmakeBool "GGML_CUDA" true)
     (lib.cmakeBool "GGML_NATIVE" false)
+    (lib.cmakeFeature "CMAKE_CUDA_ARCHITECTURES" cudaPackages.flags.cmakeCudaArchitecturesString)
   ];
 
   ninjaFlags = ["speech-cli"];
@@ -40,7 +41,7 @@ stdenv.mkDerivation {
   '';
 
   meta = {
-    description = "speech.cpp, ggml speech runtime with an OpenAI audio server and the Haru dialogue model, on Vulkan";
+    description = "speech.cpp, ggml speech runtime with an OpenAI audio server and the Haru dialogue model, on CUDA";
     homepage = "https://github.com/nyosegawa/speech.cpp";
     license = lib.licenses.mit;
     mainProgram = "speech";
