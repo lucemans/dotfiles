@@ -14,7 +14,7 @@
       system = "x86_64-linux";
       specialArgs = {inherit inputs self;};
       modules = [
-        inputs.sops-nix.nixosModules.sops
+        inputs.secret-sauce.nixosModules.default
         inputs.disko.nixosModules.disko
         inputs.voice-channel.nixosModules.default
         self.nixosModules.voice

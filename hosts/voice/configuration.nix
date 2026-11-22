@@ -18,16 +18,25 @@ _: {
     networking.useDHCP = true;
     time.timeZone = "Europe/Amsterdam";
 
-    sops = {
-      age.keyFile = "/var/lib/sops-nix/key.txt";
-      defaultSopsFile = ../../config/voice.sops.yaml;
-      secrets = {
-        acme_cloudflare_token = {};
-        voice_component = {};
-        voice_turn = {
-          owner = "turnserver";
-          mode = "0440";
+    sauce = {
+      recipient = "age1qu04wd2esq756kealdsl6ekxqpjr9zn47n7jh0ljzvyekrl095xqge2g34";
+      adminRecipients = ["age138hwuu082j7xx6vy3u88nw8kjmdjky4sz4gxx9jtpe8gsmwjqdcqp3ddw8"];
+      identityFile = "/var/lib/sops-nix/key.txt";
+      defaultDir = ../../config;
+      secrets."voice-channel/cloudflare-token".note = "Cloudflare API token with Zone DNS Edit on voice.channel";
+      secrets."voice-channel/component-secret".generator = {
+        encoding = "alphanum";
+        min = 40;
+        max = 64;
+      };
+      secrets."voice-channel/turn-secret" = {
+        generator = {
+          encoding = "alphanum";
+          min = 40;
+          max = 64;
         };
+        owner = "turnserver";
+        mode = "0440";
       };
     };
 
@@ -39,8 +48,7 @@ _: {
         extraDomainNames = ["voice.channel"];
         dnsProvider = "cloudflare";
         extraLegoFlags = ["--dns.propagation.wait=60s"];
-        credentialFiles.CF_DNS_API_TOKEN_FILE =
-          config.sops.secrets.acme_cloudflare_token.path;
+        credentialFiles.CF_DNS_API_TOKEN_FILE = config.sauce.secrets."voice-channel/cloudflare-token".path;
         group = "voice-channel-certs";
         reloadServices = ["prosody.service"];
       };
@@ -62,8 +70,8 @@ _: {
       domain = "voice.channel";
       admins = ["admin@voice.channel"];
       certificates.useACMEHost = "voice.channel";
-      componentSecretFile = config.sops.secrets.voice_component.path;
-      turn.secretFile = config.sops.secrets.voice_turn.path;
+      componentSecretFile = config.sauce.secrets."voice-channel/component-secret".path;
+      turn.secretFile = config.sauce.secrets."voice-channel/turn-secret".path;
       openFirewall = true;
     };
 

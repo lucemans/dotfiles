@@ -1,0 +1,14 @@
+sauce: 1
+name: voice-channel/cloudflare-token
+commitment: jSJinv12KWhK2qtG8sNilEqyruFs779PbpbEuKEsZR4
+facts: Kn90yKbXMdHSxXkUTiXVcLLLJ8bu4PFktqD/og2vvaUeyC/u+Cm6slHYYv6rPHYh0Ss3q013eecwxXBTdW1Givj84cYWvX/COz0QPETkQ/PB7H8ij+s2kjkziSvOu/9cO9/wDN2Q7DUplm0XcrSfxBs+KCDs96iHepc9KGOFK8DODTMTKgY29y4hcvRsaIXwD2LUvBPZ0uy2Sle2kigEWAxYyf6VsngZMfUWu8OPidgOWaRCDWUO8GnFmjQ2eBy+kuUIzGigMMiH7yGNSuNGiNPshDDw5XPRXkIPMkKEiH2/AE9RkyoRcQFV78pbx83dVyoD/+Usu4NY/gAh3rcUG3CV/ih29ge0QHdOkwxnQKI
+value: HZL5cKwRKKQFhaWMyUPNa8pT4f24iLpUc2iyYV1jfa+1EE/87dnhLvP6Q3w4Pw/Gs1VZR4qatHctrRstl5gJUQpaRjXtNJieVn74MImJL/XJj11uufe1zboymFtg6OAeUAmVyf0Npp/oIIoc/piyr6Q2Gs28yqrRaKeC718yB7FEnZ7ykh0mCbvhkKeAPiQaQHakxBII9V54JBp3NmNu1Ad3ATgRY3x3GW0m9tAVSB+F+cyiMPGiMqh79rFVc+VGY3lwHNkZ8/3s/qNxiDrDoxuLmoYG72TUW0zE9666a2LLfBSlic7JDtzskYYyLu+Bw4gvtoCAky2r/zFCQJxMT+3J/aX/WB42adUmUBRX588
+keys:
+  - for: admin
+    age: age138hwuu082j7xx6vy3u88nw8kjmdjky4sz4gxx9jtpe8gsmwjqdcqp3ddw8
+    wrap:
+      - X25519 YYvWj1wAvUtgkscdCnkL6oioM+dazdB2oSbmBBcpP00 n5VY8LEQwHxBbLP4wrHtXHmSeQyMiTQ5/4xZaikPeNg
+  - for: v3x-voice
+    age: age1qu04wd2esq756kealdsl6ekxqpjr9zn47n7jh0ljzvyekrl095xqge2g34
+    wrap:
+      - X25519 NZIA+oDJO0zfKD48KdvyUpPr2hDmzjeCa2O56fK7gnc uwKtIc7tCuBVuY14trorb+9MYWtdS0RVncRIInKRYqw

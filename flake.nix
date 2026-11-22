@@ -86,6 +86,8 @@
     duplex.inputs.nixpkgs.follows = "nixpkgs";
     dmn.url = "git+ssh://git@100.127.0.11:2222/v3xlabs/dmn.git?ref=master";
     playground.url = "git+ssh://git@100.127.0.11:2222/v3xlabs/playground.git";
+    secret-sauce.url = "git+ssh://git@100.127.0.11:2222/v3xlabs/secret-sauce.git";
+    secret-sauce.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs = inputs:
