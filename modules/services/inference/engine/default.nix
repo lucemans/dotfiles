@@ -45,15 +45,21 @@
   entry = name: m: let
     alias =
       m.alias or name;
+    server =
+      if m.server or null == "whisper"
+      then lib.getExe' (pkgs.whisper-cpp.override {cudaSupport = true;}) "whisper-server"
+      else llama-cpp.builds.${m.llama-cpp or llama-cpp.default}.server;
     cmd = lib.concatStringsSep " " (
-      [llama-cpp.builds.${m.llama-cpp or llama-cpp.default}.server "--port" "\${PORT}" "--model" (pathOf m.weights)]
+      [server "--port" "\${PORT}" "--model" (pathOf m.weights)]
       ++ lib.optionals (alias != null) ["--alias" alias]
       ++ lib.concatLists (lib.mapAttrsToList (flag: src: [flag (pathOf src)]) (fileArgsOf m))
       ++ m.args or []
     );
   in
-    removeAttrs m ["weights" "fileArgs" "args" "llama-cpp" "alias" "litellm"] // {inherit cmd;};
+    removeAttrs m ["weights" "fileArgs" "args" "llama-cpp" "server" "alias" "litellm"] // {inherit cmd;};
+
+  hosted = lib.filterAttrs (_: m: m ? weights) models;
 in {
-  swap = lib.mapAttrs entry models;
-  files = lib.unique (lib.concatMap (m: lib.concatMap filesOf (sourcesOf m)) (lib.attrValues models));
+  swap = lib.mapAttrs entry hosted;
+  files = lib.unique (lib.concatMap (m: lib.concatMap filesOf (sourcesOf m)) (lib.attrValues hosted));
 }

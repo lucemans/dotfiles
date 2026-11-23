@@ -229,72 +229,6 @@ in {
         };
         model_list = let
           inAccessGroup = group: model: lib.recursiveUpdate model {model_info.access_groups = [group];};
-          selfHosted =
-            localModels
-            ++ [
-              {
-                litellm_params = {
-                  api_base = "http://127.0.0.1:8083/v1";
-                  api_key = "local";
-                  model = "openai/piper";
-                };
-                model_info = {
-                  health_check_voice = "glados-original";
-                  input_cost_per_character = 0.000001;
-                  mode = "audio_speech";
-                };
-                model_name = "v3x-t/piper";
-              }
-              {
-                litellm_params = {
-                  api_base = "http://${services.llamaMediabus.upstream}/v1";
-                  api_key = "local";
-                  model = "openai/fish-drama3";
-                };
-                model_info = {
-                  input_cost_per_character = 0.00003;
-                  mode = "audio_speech";
-                };
-                model_name = "v3x-m/fish-drama3";
-              }
-              {
-                litellm_params = {
-                  api_base = "http://${services.llamaMediabus.upstream}/v1";
-                  api_key = "local";
-                  model = "openai/qwen3-tts";
-                };
-                model_info = {
-                  input_cost_per_character = 0.000015;
-                  mode = "audio_speech";
-                };
-                model_name = "v3x-m/qwen3-tts";
-              }
-              {
-                litellm_params = {
-                  api_base = "http://${services.llamaMediabus.upstream}/v1";
-                  api_key = "local";
-                  model = "openai/zonos3";
-                };
-                model_info = {
-                  health_check_voice = "cave";
-                  input_cost_per_character = 0.000005;
-                  mode = "audio_speech";
-                };
-                model_name = "v3x-m/zonos3";
-              }
-              {
-                litellm_params = {
-                  api_base = "http://${services.llamaMediabus.upstream}/v1";
-                  api_key = "local";
-                  model = "openai/whisper-large-v3-turbo";
-                };
-                model_info = {
-                  input_cost_per_second = 0.00001;
-                  mode = "audio_transcription";
-                };
-                model_name = "v3x-m/whisper-large-v3-turbo";
-              }
-            ];
           models =
             map (model:
               inAccessGroup (
@@ -303,7 +237,7 @@ in {
                 else "local"
               )
               model)
-            selfHosted
+            localModels
             ++ [
               (inAccessGroup "zeroparams" {
                 litellm_params = {

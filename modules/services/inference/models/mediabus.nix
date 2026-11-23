@@ -676,6 +676,39 @@
         ttl = 900;
         concurrencyLimit = 2;
       };
+      "whisper-large-v3-turbo" = {
+        litellm.model_info = {
+          input_cost_per_second = 0.00001;
+          mode = "audio_transcription";
+        };
+        server = "whisper";
+        alias = null;
+        env = ["CUDA_VISIBLE_DEVICES=1"];
+        weights = {
+          repo = "ggerganov/whisper.cpp";
+          rev = "5359861c739e955e79d9a303bcbc70fb988958b1";
+          files."ggml-large-v3-turbo-q8_0.bin" = "317eb69c11673c9de1e1f0d459b253999804ec71ac4c23c17ecf5fbe24e259a1";
+        };
+        args = [
+          "--inference-path /v1/audio/transcriptions"
+          "--convert"
+          "--language auto"
+        ];
+        ttl = 300;
+      };
+      "fish-drama3".litellm.model_info = {
+        input_cost_per_character = 0.00003;
+        mode = "audio_speech";
+      };
+      "qwen3-tts".litellm.model_info = {
+        input_cost_per_character = 0.000015;
+        mode = "audio_speech";
+      };
+      "zonos3".litellm.model_info = {
+        health_check_voice = "cave";
+        input_cost_per_character = 0.000005;
+        mode = "audio_speech";
+      };
     };
   };
 
@@ -729,10 +762,6 @@
       inherit pkgs clones;
       dir = modelsDir;
     };
-    whisper = import ../speech/whisper.nix {
-      inherit pkgs;
-      dir = modelsDir;
-    };
   in {
     systemd.tmpfiles.rules = [
       "d ${modelsDir} 0755 root root -"
@@ -746,7 +775,7 @@
       serviceConfig = {
         Type = "exec";
         RemainAfterExit = true;
-        ExecStart = lib.getExe (import ../engine/model-fetch.nix {inherit lib pkgs;} (served.files ++ [fish.file qwen3Tts.file haru.file whisper.file] ++ zonos.files));
+        ExecStart = lib.getExe (import ../engine/model-fetch.nix {inherit lib pkgs;} (served.files ++ [fish.file qwen3Tts.file haru.file] ++ zonos.files));
         Restart = "on-failure";
         RestartSec = "5min";
       };
@@ -775,7 +804,6 @@
             "fish-drama3" = fish.swap;
             "qwen3-tts" = qwen3Tts.swap;
             "haru-4b" = haru.swap;
-            "whisper-large-v3-turbo" = whisper.swap;
           }
           // zonos.swap;
 

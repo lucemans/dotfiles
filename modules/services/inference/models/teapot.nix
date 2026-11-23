@@ -89,6 +89,15 @@
         ttl = 600;
         concurrencyLimit = 4;
       };
+
+      "piper" = {
+        litellm.model_info = {
+          health_check_voice = "glados-original";
+          input_cost_per_character = 0.000001;
+          mode = "audio_speech";
+        };
+        litellm.litellm_params.api_base = "http://127.0.0.1:8083/v1";
+      };
     };
   };
 
