@@ -55,6 +55,7 @@
       selfpkgs.agentsview
       selfpkgs.agentsview-desktop
       inputs.herdr.packages.${pkgs.stdenv.hostPlatform.system}.default
+      inputs.secret-sauce.packages.${pkgs.stdenv.hostPlatform.system}.sauce
       pkgs.kubectl
       pkgs.kicad-unstable
       pkgs.sqlite
