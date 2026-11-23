@@ -20,6 +20,7 @@
       ./pjsip.nix
       ./dialplan.nix
       ./voicemail.nix
+      ./haru.nix
     ];
 
     services.asterisk = {

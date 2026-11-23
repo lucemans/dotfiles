@@ -21,6 +21,7 @@ _: {
     sauce = {
       recipient = "age1qu04wd2esq756kealdsl6ekxqpjr9zn47n7jh0ljzvyekrl095xqge2g34";
       adminRecipients.age = ["age138hwuu082j7xx6vy3u88nw8kjmdjky4sz4gxx9jtpe8gsmwjqdcqp3ddw8"];
+      adminRecipients.pgp = ["716C1889C8EBE5C434C106C4C3575672485E2CEC"];
       identityFile = "/var/lib/sops-nix/key.txt";
       defaultDir = ../../config;
       secrets."voice-channel/cloudflare-token".note = "Cloudflare API token with Zone DNS Edit on voice.channel";

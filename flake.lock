@@ -2022,11 +2022,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795457636,
-        "narHash": "sha256-hgoC2T/LN5tgfgTOEcQIzWd6gn9UHCB93WLx4JBhyCg=",
+        "lastModified": 1795462566,
+        "narHash": "sha256-Uniush9pZTO0fyozDKF1uTiSedSBrugp58fuSZkF5OE=",
         "ref": "refs/heads/master",
-        "rev": "a0dbe7fc5944b39ac885a5ee835d90f2b79ceb2e",
-        "revCount": 24,
+        "rev": "e57db7dfb22abeb868207f98dc7deaedd5c9168f",
+        "revCount": 33,
         "type": "git",
         "url": "ssh://git@100.127.0.11:2222/v3xlabs/secret-sauce.git"
       },

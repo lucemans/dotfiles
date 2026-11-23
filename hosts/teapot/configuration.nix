@@ -60,8 +60,8 @@ _: {
     sauce = {
       recipient = "age17w63cmtlu9jvh7sr3ru6stn2mkjgcjfksnxcnsxj47akdc88gq6qytsv86";
       adminRecipients.age = ["age138hwuu082j7xx6vy3u88nw8kjmdjky4sz4gxx9jtpe8gsmwjqdcqp3ddw8"];
-      # adminRecipients.pgp = ["716C1889C8EBE5C434C106C4C3575672485E2CEC"];
-      identityFile = "/var/lib/sauce/key.txt";
+      adminRecipients.pgp = ["716C1889C8EBE5C434C106C4C3575672485E2CEC"];
+      identityFile = "/var/lib/sops-nix/key.txt";
       defaultDir = ../../config;
     };
 

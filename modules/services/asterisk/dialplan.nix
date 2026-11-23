@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  haru_phone,
   ...
 }: let
   allowedForeignPrefixes = [];
@@ -98,6 +99,9 @@ in {
     exten => 1001,1,Dial(PJSIP/1001,30,m)
     same => n,Hangup()
     exten => 1002,1,Dial(PJSIP/1002,30,m)
+    same => n,Hangup()
+    exten => 4278,1,Answer()
+    same => n,AudioSocket(''${UUID()},${haru_phone})
     same => n,Hangup()
 
     exten => _0X.,1,Goto(trunk-out,+31''${EXTEN:1},1)
