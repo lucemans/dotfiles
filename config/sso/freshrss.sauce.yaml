@@ -1,0 +1,14 @@
+sauce: 1
+name: sso/freshrss
+commitment: 3Z44bLSZAGiqGqjeqt0vePG/x11ivpVCBjt8FH52Qlk
+facts: doQRtbEF+VSscwhM8n4TCf7k1Ea0m20HOM9P5+NGh5aTyxynt77zOVvTvBwm/NqPgJsrt7HLhSvkcQqxxj4EC0uBXGTrAMzCKsCpfgOPelTzf5H/H1dT1pixKea6Ltk5neNwowjBoywOe6zJeyfBoGI3iIww8YTHRDsXSeUrB3wwZuMp0yBP7XjldYcTh/NKrW3YnEh0msF1jhoM0emht853F/j1W2i8ZOuYUtnfuMMglRx97YE+b2YmZuQzVBkrJA4klK/9RuA/BdLky+7/NxbTUGHgG8Of0C+K6Z++xuXF6orsdawBXAFcvF6OXH+y0ue2mZxPSGoFwmX1p/TBco4R7eDigA7ci7X0YRlnGiY
+value: Wbm3tFJjWzMsjxWENeoQVNRJhPt/VbhZnSbR9qR9XWaaAZkPZ7DlKwMcC+ys1Us/cx5Y4CBBfshhBLFRjSnwBkOU8YJx1MebzT4KFYy69SSdADy7KNElCc3GlA5YnYhRywSEyfq01xrmYuGuymcK3nBeqaUzZzavg622NVegNrnzFt/myG8L32YAJlHkHFEX5l7I7jjzfHijuXwIiKUxy5fmIJHiQ8pRz9uZdF/KChaHq51eBB8MgCwg7HeA88tNFBa/tgsC6JRJoRWX40SgzQMfMWg+QbLB0i+X8+//lP+xw01mCM2y2aHZtQgRgEtEl8KItMCBRqk5vbKOSGOHoiCkEB71UalHr+T6ArXNTkE
+keys:
+  - for: admin
+    age: age138hwuu082j7xx6vy3u88nw8kjmdjky4sz4gxx9jtpe8gsmwjqdcqp3ddw8
+    wrap:
+      - X25519 /Ef2X/G5BAxLAk7RM3t21YPnpFmJxloW/CbfgCrPwX4 t0pW2YVngeT7MEpzCKvCaK6v12IPGBEjvMGis8RuC3w
+  - for: v3x-teapot
+    age: age17w63cmtlu9jvh7sr3ru6stn2mkjgcjfksnxcnsxj47akdc88gq6qytsv86
+    wrap:
+      - X25519 v+F7tYOVLb2+GeijGjOvWqJ0M6XTYXd3CQ9NBCgMf2Y Ag7E/d8faI8By1q+1J4gLLvySTo6rOrhqMPWDhqhqQ4

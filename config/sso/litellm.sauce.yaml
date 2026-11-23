@@ -1,0 +1,14 @@
+sauce: 1
+name: sso/litellm
+commitment: PBSRcNnc82IaeezfP5v5k71FXOn3LMjRjFoK0m2ALRU
+facts: DfMK9V7Eut8qo0Dnt5sAbBgkOS4SFXUfvBUqisJCWL6FrH/jegz5c5gq8gYJlt/24yrgaBYz+zeBMxBvpacMIW9thQhwWYnzA0NvNY9q3vrN2yAOKjskoQ4+qXsRmecCTZvDFKvX5U9WCe9BW+97OSzWZrYkAXm1PA3b/LEbrHYLef/VFUsUN5gcHpNBeIt5lhFEJ90XTsXHIY8RPJAFBwInyFjw8/XBFN6KmpJyVNcvKzL8jcxNuvFsLJJB6Dk4jrfTfobDRHvZN9L8twbXkoeMFhf/nosP1KhS0P3N/ldVhumC4DQVyOGoobuEm9jVkoIQ71Y6wpSSmgmg/41ip+Z7OuhcuZ91mPb2mWiXWCY
+value: GBJzhew3RZmz7gxH5Euh0ZEMMX4F5FOsw/ET0hvGub3RRYP78/EhxvrIOjXqeGBUbj/cHGOE2sOlfWM1ogMK+cVxrxhZUtNnIvqzqQvvgL5+URC4JE3iLyKwOYFf6DkzO/8IUEyn8lzM/zUlcF9usIfEB189KHX7FNfTPU3Q9dtBv9tD/I2220/vDrXLiCCAb0G41F7VAEaJYtykjEbjHaP7N1Eyb+7Z1Lz5f5RihDMBfV8IejiVS72uR+aTVdp5LYZ7sDEWBj0w28SjQFlGDUcHWiRMRk2i9Sf2INhJWD+NNNbq9+JKVPb3UmUmCtDiydYwfVuuztHEvKMpMZspZnxCPcXvagZA5A2Fwje8Sxg
+keys:
+  - for: admin
+    age: age138hwuu082j7xx6vy3u88nw8kjmdjky4sz4gxx9jtpe8gsmwjqdcqp3ddw8
+    wrap:
+      - X25519 zgrtEANetqWMgfKcM1TROzJzQR9lvTAv63jOWH14bWM YT1U9XmpH/UlM7bQGzWa4ldz1kp+VJ/oCWIGhIoLv6Y
+  - for: v3x-teapot
+    age: age17w63cmtlu9jvh7sr3ru6stn2mkjgcjfksnxcnsxj47akdc88gq6qytsv86
+    wrap:
+      - X25519 u3b8MnwCZcX3aPXzsW6NQ0uWE6vGbMpHn5eCtVL9Jz0 LChhxzygUqgVSt6KQIFrOSr4WMe8XIbh48k7D2bHs5A

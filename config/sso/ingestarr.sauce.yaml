@@ -1,0 +1,18 @@
+sauce: 1
+name: sso/ingestarr
+commitment: SLS1StFvjwtU+cqVVmGkyCf9s4NTTWJlOQmztG8znXQ
+facts: iQpNvmMbQSJFsrdUTOTlLFzJloL9m03BQ4OoDSupsjd1/FCnQ9njrT5g+gspCv2cREGzRh9ReG9YY8OS0GIkX/FgZGwUgNyQhtpNxoGPhHskeDNyICl5ovbY5RIyU5vH9EUKLt4iEbRP8TaU2yRGXor2Mj5l2Y6gQKQhmP25NVGA10PMr7o3NRdzEn4oDonLRwBRu8fD8b7DCYLbnosumQ6DfCHZ2QN1uQeDlUxLsvE2wuc+B1MDqcqhwViKSZYf8FDUo9VESnhMwp0Mg+ZF9Fppjnr/C1PzRqKJa3/24bC1ETnN27yk4b8rxeHKeqlbsGoV7XwGpg1gfZMEUt/dKKFiN1If5ZwnNkj2MSYMZ1o
+value: 1iyutSdSeCGynWZvEgMHGH1mlT7jYL8zZAnzRbMHdza93LzjHsIuN9cEt493lYAbPOwp8gtmSgYZq08nUreBXgcsdD2VwyBvxvWi7QeWnWJnR4y2OI95RYOwHHjWljIAfy7v8Nk9NP1ZwLJplsadKwkEo5SAmtabXAjTcsJO2el4n8RPfd/+E9HRkn/Ptfvuinmd+H8eixPhlFUOzpusHerIHnEfJkC1Aizly7acXwzZx6YtPrDtP1aAKeMFwcJKP/jcqymL683/RekuhQbIdOcXWgnczH6BmO48+SF4czRZ0kmYwNLYaj3ZEkt0TuNCRUzm4ZAZW5JJcYzsCbWqJ4hjS0AtZTDIbI0wmK38vKM
+keys:
+  - for: admin
+    age: age138hwuu082j7xx6vy3u88nw8kjmdjky4sz4gxx9jtpe8gsmwjqdcqp3ddw8
+    wrap:
+      - X25519 7cz6ZFWUQ1X6HX18HwXtAYuLAOuu+1wbe19DfE2OBD8 ZNGqsITy+8p8++G7a0TUpqMlbKPsPfc/DUBJCd06+fo
+  - for: v3x-teapot
+    age: age17w63cmtlu9jvh7sr3ru6stn2mkjgcjfksnxcnsxj47akdc88gq6qytsv86
+    wrap:
+      - X25519 /RiaTR8C4+t+vPOI9/MJEcOY2VjXBmcb47VX6qjz9i8 UGJY9nKsSXO9NesjXkmlhusxlTU+A3mWMv2ytXutPjc
+  - for: v3x-watch
+    age: age1n7jujacv5qkqnsp45pl69wppun0j5exntvzg9nk5q88unal70ynq60wm9u
+    wrap:
+      - X25519 Q/FHgzZn/RA3b4xmFYxFw0YiUFGT4aJoQHIb8h9CBxU 2kyWkysR+vCLMBbVK+Pkd9GyFcdagHumKVRHiXxVwv0

@@ -22,6 +22,13 @@ _: {
     ];
 
     sops.defaultSopsFile = ../../config/mediabus.sops.yaml;
+    sauce = {
+      recipient = "age1qxt3zd9233z647ua2kwz37y09tressmcr6vyd4q9pfga3xnggclqeqq8fl";
+      adminRecipients.age = ["age138hwuu082j7xx6vy3u88nw8kjmdjky4sz4gxx9jtpe8gsmwjqdcqp3ddw8"];
+      # adminRecipients.pgp = ["716C1889C8EBE5C434C106C4C3575672485E2CEC"];
+      identityFile = "/var/lib/sops-nix/key.txt";
+      defaultDir = ../../config;
+    };
     v3x.backup = {
       enable = true;
       paths = [

@@ -1,0 +1,18 @@
+sauce: 1
+name: sso/kettle-forge
+commitment: 2JamoSAeb0cMqr8DIhX8p+uUZ4gdtUdqMHYzt0RotTw
+facts: FWLXnPkeCoqai+ZueK56vBb0tTdqVkDsI8U+QaI9tE8hl/INbjzQP/LVi0EagjAccb2/Ls6g3X9NNvwmHNn18on6CcCEKHrfzSGFy40xhaz3d/REyiwY+RD7x4OHz0FK079sX8y/DVSE/ywFEmir7TV3gTcLXxM3KwZJhdebre4xaTFo3yYVb/4dde7nwvZ/UfDzcHtG9aNSCbsgSVhjecIOrWadoxKezBqhX6FJSBZAHCOpbpgBYsZne3yoL6zh40aC5z6vxGdzP8Aj0N0w7CZtN4LEgeyIhSCiznZmi4jWlOIUKJmodWkPSCIIzPW9iznbIwku625KKfK9uCb+LrDDaGR0cKR2IU9L8PKddAU
+value: glEqcfl/bqT2sDch1o5i1dwwilCrVNdl+urfSQIov6dVis8YhOEOsEtyCwG94hpzReOTECF23Ml5rJ5Vh79eB58Z3B/dWV/c6dX4i85VxtXbe+ULg6zwn74bH+JrgSOmJdiXg/EBKY0PS3UV4ezMJGeKLw7jk9rr7VPEZ1l9RefHca1vgADhjuEkCA8qPtO0m99vyeA73JNm0mifJr9/FPyaZkzRVpXn3/z6rFi09NXiaem6my0/ujr0ROYkELSHXOd/izULuldIkqyLZLMZghrNfkCyfqEibW/BdJKIuxKECdgSbF4KSTX5toOiZo+SK58LROxXKN6As1sg2fc5Zl3vjCBPjNU3GECMK6/aSNk
+keys:
+  - for: admin
+    age: age138hwuu082j7xx6vy3u88nw8kjmdjky4sz4gxx9jtpe8gsmwjqdcqp3ddw8
+    wrap:
+      - X25519 nSgY1Mmr+PP4SJSslqz76XjU9DT0cbwGptj3Rg9kQHs 4fcg3o07i45nKym6OvFhVJZWSa9VHSjZ/dAKf9+fDCw
+  - for: v3x-mediabus
+    age: age1qxt3zd9233z647ua2kwz37y09tressmcr6vyd4q9pfga3xnggclqeqq8fl
+    wrap:
+      - X25519 3AFODObPIDJdG8yGzJBwluoMXUkSGf2KOesMT+IhcEM Njer0s5wgOQZ/sTKi8NYur7FyzYOgkphCaRtIpUm914
+  - for: v3x-teapot
+    age: age17w63cmtlu9jvh7sr3ru6stn2mkjgcjfksnxcnsxj47akdc88gq6qytsv86
+    wrap:
+      - X25519 SdZ6h9tawzMHeXDgdg9C8++DCnZOGrRnOLRgD6GXuxo ntZvF0fe+mWmfEbJoYcdGePofB1A+9XPcyMmh1nsGdc

@@ -183,10 +183,13 @@ in {
         LITELLM_SALT_KEY=${config.sops.placeholder.teapot_litellm_salt_key}
         OPENROUTER_API_KEY=${config.sops.placeholder.teapot_litellm_openrouter_key}
         ZEROPARAMS_API_KEY=${config.sops.placeholder.teapot_litellm_zeroparams_key}
-        GENERIC_CLIENT_SECRET=${config.sops.placeholder.teapot_litellm_oauth2_secret}
         DATABASE_URL=postgresql://litellm@127.0.0.1/litellm
       '';
     };
+
+    sauce.templates.teapot_litellm_oauth2_env.content = ''
+      GENERIC_CLIENT_SECRET=${config.sauce.placeholder."sso/litellm"}
+    '';
 
     services.postgresql = {
       enable = true;
@@ -318,6 +321,7 @@ in {
       after = ["postgresql.service" "wireguard-wg0.service"];
       wants = ["wireguard-wg0.service"];
       path = [pkgs.openssl];
+      serviceConfig.EnvironmentFile = [config.sauce.templates.teapot_litellm_oauth2_env.path];
     };
   };
 }

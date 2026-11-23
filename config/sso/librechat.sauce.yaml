@@ -1,0 +1,14 @@
+sauce: 1
+name: sso/librechat
+commitment: GzeQAJ3kPFQWEDDeumx4lH/Pp8JMMTBm66L1wmHGpfI
+facts: f+O1Cu1lyIUnotx881ElRBVdPT7SPu8u3SIUqtmiP4UQM0tTxtPzA0q2JclJn899rB6w5GKdoK+lyVrMYIFbe4B6zpr4p0qTbKcjGtuIWb2qpaKbEVu7NuCuSPXTIsLAHLu8YWJtvcGCI06tnN7+47lcE3fTU+9/Jbsavnn+hHlFJlWDpwMT/G/rByY3YuboowUJhEjlTc2fQ3EYqzTCmku33XboUgbu9aWmMqQomIqJW1r8H7n6g3H3Ki4oi0P24p4uUWOpiKTI0pJc72EnM/nOKnP7I/Y5eaiM8qbQ1c5SavHEPq0QX7QkItNv41zVBs5RsHO+pPUTlORI2N/nrVUL74VnStyiR3IfKbmHekw
+value: YLnATTqGVKHUtR7R5WGLfZlSKy6sc//ZTFV9fnqDs5Exwfxi6Db725IiOqwP0debFZ+ihhpaDqy8XPiyJ0XEidJrkz4rYmdMA7aU9RNDdaTKqHKAO9qz5oYEE2FRRhCDf7yL1lLr0dvFKC/Y/V+FxT3n2xtjZB7fMvFFxo2Tfd/LxbmBsqmGNNXZ67VlMcnrb5/xsMtHlPEy1oYcHwGDlDnxF1zAFsC/gNUacuY9wnCjjFfdncZ5IAUSQsawIRi0NHSVno0PBuqwLBZ/KsU9jPE+UyEJUZLrg1L502cGZgGmv9oWOPcht6HG84iCMESIRvE9r2cJYoLnAb3icvBzJRhQr9sdkRuBmkpOVQPWL/Y
+keys:
+  - for: admin
+    age: age138hwuu082j7xx6vy3u88nw8kjmdjky4sz4gxx9jtpe8gsmwjqdcqp3ddw8
+    wrap:
+      - X25519 o7J6AeqgizVj4T1dKDYH6nHF4JltdzZMe6lPEKbQVGc kle7btGl6hfNKlPgR4wdH6EbyEaWedJkWZWBSqfEkZg
+  - for: v3x-teapot
+    age: age17w63cmtlu9jvh7sr3ru6stn2mkjgcjfksnxcnsxj47akdc88gq6qytsv86
+    wrap:
+      - X25519 JHyDwbESYJUGcRHp70gsp3FCF/ima7C8O/hJZ00lgEA UYy2IlFxObNzyzetZuFPru+ewGol0NBDUl6CuiuOqxw

@@ -114,11 +114,14 @@ in {
         JWT_SECRET=${config.sops.placeholder.teapot_librechat_jwt_secret}
         JWT_REFRESH_SECRET=${config.sops.placeholder.teapot_librechat_jwt_refresh_secret}
         MEILI_MASTER_KEY=${config.sops.placeholder.teapot_librechat_meili_key}
-        OPENID_CLIENT_SECRET=${config.sops.placeholder.teapot_librechat_oauth2_secret}
         OPENID_SESSION_SECRET=${config.sops.placeholder.teapot_librechat_openid_session_secret}
         LITELLM_KEY=${config.sops.placeholder.teapot_librechat_litellm_key}
       '';
     };
+
+    sauce.templates.teapot_librechat_oauth2_env.content = ''
+      OPENID_CLIENT_SECRET=${config.sauce.placeholder."sso/librechat"}
+    '';
 
     sops.templates.teapot_librechat_meili_env = {
       mode = "0400";
@@ -169,7 +172,10 @@ in {
 
           extraOptions = onNetwork ++ ["--add-host=${services.auth.name}:${config.v3x.address}"];
           ports = ["${config.v3x.address}:${toString port}:${toString port}"];
-          environmentFiles = [config.sops.templates.teapot_librechat_env.path];
+          environmentFiles = [
+            config.sops.templates.teapot_librechat_env.path
+            config.sauce.templates.teapot_librechat_oauth2_env.path
+          ];
 
           environment = {
             HOST = "0.0.0.0";

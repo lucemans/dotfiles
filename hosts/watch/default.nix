@@ -15,6 +15,7 @@
       specialArgs = {inherit inputs self;};
       modules = [
         inputs.sops-nix.nixosModules.sops
+        inputs.secret-sauce.nixosModules.default
         inputs.disko.nixosModules.disko
         inputs.preservation.nixosModules.preservation
         self.nixosModules.watch

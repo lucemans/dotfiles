@@ -35,7 +35,7 @@ in {
       self.nixosModules.ingestarrHog
     ];
 
-    sops.secrets.ingestarr_oidc_client_secret.restartUnits = ["ingestarr.service"];
+    sauce.secrets."sso/ingestarr".restartUnits = ["ingestarr.service"];
 
     v3x.backup.paths = ["/var/lib/private/ingestarr"];
 
@@ -47,7 +47,7 @@ in {
       auth = {
         issuer = "https://${services.auth.name}/oauth2/openid/ingestarr";
         baseUrl = "https://${services.ingestarr.name}";
-        clientSecretFile = config.sops.secrets.ingestarr_oidc_client_secret.path;
+        clientSecretFile = config.sauce.secrets."sso/ingestarr".path;
         allowedGroups = ["ingestarr_users@${services.auth.name}"];
       };
 

@@ -11,14 +11,12 @@ in {
       }
     ];
 
-    sops.secrets = {
-      kettle_forge_oidc_client_secret.mode = "0400";
-      kettle_forge_github_token.mode = "0400";
-    };
+    sops.secrets.kettle_forge_github_token.mode = "0400";
+    sauce.secrets."sso/kettle-forge" = {};
 
     services.kettle-forge = {
       enable = true;
-      oidcClientSecretFile = config.sops.secrets.kettle_forge_oidc_client_secret.path;
+      oidcClientSecretFile = config.sauce.secrets."sso/kettle-forge".path;
       githubTokenFile = config.sops.secrets.kettle_forge_github_token.path;
       settings = {
         listen = "0.0.0.0:${toString forge.port}";

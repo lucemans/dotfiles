@@ -4,6 +4,7 @@ _: let
 in {
   flake.nixosModules.kanidm = {
     config,
+    lib,
     pkgs,
     ...
   }: let
@@ -32,11 +33,11 @@ in {
         enable = true;
 
         instanceUrl = "https://${services.auth.name}:8443";
-        idmAdminPasswordFile = config.sops.secrets.teapot_kanidm_idm_admin_password.path;
+        idmAdminPasswordFile = config.sauce.secrets."kanidm/idm-admin-password".path;
 
         groups.librechat_users = {};
         groups.freshrss_users = {};
-        extraJsonFile = config.sops.secrets.kanidm_people.path;
+        extraJsonFile = config.sauce.secrets."kanidm/people".path;
 
         groups.f0 = {};
         groups.f1 = {};
@@ -57,7 +58,7 @@ in {
           displayName = services.chat.title;
           originUrl = "https://${services.chat.name}/oauth/openid/callback";
           originLanding = "https://${services.chat.name}";
-          basicSecretFile = config.sops.secrets.teapot_librechat_oauth2_secret.path;
+          basicSecretFile = config.sauce.secrets."sso/librechat".path;
           preferShortUsername = true;
           scopeMaps.librechat_users = ["openid" "profile" "email"];
         };
@@ -66,7 +67,7 @@ in {
           displayName = services.inference.title;
           originUrl = "https://${services.inference.name}/sso/callback";
           originLanding = "https://${services.inference.name}";
-          basicSecretFile = config.sops.secrets.teapot_litellm_oauth2_secret.path;
+          basicSecretFile = config.sauce.secrets."sso/litellm".path;
           preferShortUsername = true;
           scopeMaps.litellm_users = ["openid" "profile" "email"];
         };
@@ -75,7 +76,7 @@ in {
           displayName = services.rss.title;
           originUrl = "https://${services.rss.name}/i/oidc/";
           originLanding = "https://${services.rss.name}";
-          basicSecretFile = config.sops.secrets.teapot_freshrss_oauth2_secret.path;
+          basicSecretFile = config.sauce.secrets."sso/freshrss".path;
           preferShortUsername = true;
           scopeMaps.freshrss_users = ["openid" "profile" "email"];
         };
@@ -84,7 +85,7 @@ in {
           displayName = services.forge.title;
           originUrl = "https://${services.forge.name}/auth/callback";
           originLanding = "https://${services.forge.name}";
-          basicSecretFile = config.sops.secrets.teapot_kettle_forge_oauth2_secret.path;
+          basicSecretFile = config.sauce.secrets."sso/kettle-forge".path;
           preferShortUsername = true;
           scopeMaps.kettle_forge_users = ["openid" "profile" "email"];
         };
@@ -93,46 +94,29 @@ in {
           displayName = services.ingestarr.title;
           originUrl = "https://${services.ingestarr.name}/auth/callback";
           originLanding = "https://${services.ingestarr.name}";
-          basicSecretFile = config.sops.secrets.teapot_ingestarr_oauth2_secret.path;
+          basicSecretFile = config.sauce.secrets."sso/ingestarr".path;
           preferShortUsername = true;
           scopeMaps.ingestarr_users = ["openid" "profile" "groups"];
         };
       };
     };
 
-    sops.secrets = {
-      teapot_kanidm_idm_admin_password = {
-        owner = "kanidm";
-        mode = "0400";
+    sauce.secrets =
+      lib.genAttrs [
+        "kanidm/idm-admin-password"
+        "sso/librechat"
+        "sso/litellm"
+        "sso/freshrss"
+        "sso/kettle-forge"
+        "sso/ingestarr"
+      ] (_: {owner = "kanidm";})
+      // {
+        "kanidm/people" = {
+          maxLength = 1020;
+          owner = "kanidm";
+          restartUnits = ["kanidm.service"];
+        };
       };
-      teapot_librechat_oauth2_secret = {
-        owner = "kanidm";
-        mode = "0400";
-      };
-      teapot_litellm_oauth2_secret = {
-        owner = "kanidm";
-        mode = "0400";
-      };
-      teapot_freshrss_oauth2_secret = {
-        owner = "kanidm";
-        mode = "0400";
-      };
-      teapot_kettle_forge_oauth2_secret = {
-        owner = "kanidm";
-        mode = "0400";
-      };
-      teapot_ingestarr_oauth2_secret = {
-        owner = "kanidm";
-        mode = "0400";
-      };
-      kanidm_people = {
-        sopsFile = ../../config/auth.sops.yaml;
-        key = "people";
-        owner = "kanidm";
-        mode = "0400";
-        restartUnits = ["kanidm.service"];
-      };
-    };
 
     users.users.kanidm.extraGroups = ["caddy"];
     security.acme.certs.${zone}.reloadServices = ["kanidm.service"];

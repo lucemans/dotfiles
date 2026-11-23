@@ -157,6 +157,14 @@ _: {
       defaultSopsFile = ../../config/watch.sops.yaml;
     };
 
+    sauce = {
+      recipient = "age1n7jujacv5qkqnsp45pl69wppun0j5exntvzg9nk5q88unal70ynq60wm9u";
+      adminRecipients.age = ["age138hwuu082j7xx6vy3u88nw8kjmdjky4sz4gxx9jtpe8gsmwjqdcqp3ddw8"];
+      # adminRecipients.pgp = ["716C1889C8EBE5C434C106C4C3575672485E2CEC"];
+      identityFile = "/persist/var/lib/sops-nix/key.txt";
+      defaultDir = ../../config;
+    };
+
     virtualisation.docker.enable = true;
 
     networking.hostName = "v3x-watch";

@@ -9,16 +9,13 @@ in {
     port = 8090;
     stateDir = "/var/lib/freshrss";
   in {
-    sops = {
-      secrets.teapot_freshrss_oidc_crypto_key.mode = "0400";
+    sauce = {
+      secrets."freshrss/oidc-crypto-key" = {};
 
-      templates.teapot_freshrss_env = {
-        mode = "0400";
-        content = ''
-          OIDC_CLIENT_SECRET=${config.sops.placeholder.teapot_freshrss_oauth2_secret}
-          OIDC_CLIENT_CRYPTO_KEY=${config.sops.placeholder.teapot_freshrss_oidc_crypto_key}
-        '';
-      };
+      templates.teapot_freshrss_env.content = ''
+        OIDC_CLIENT_SECRET=${config.sauce.placeholder."sso/freshrss"}
+        OIDC_CLIENT_CRYPTO_KEY=${config.sauce.placeholder."freshrss/oidc-crypto-key"}
+      '';
     };
 
     systemd.tmpfiles.rules = ["d ${stateDir} 0700 root root -"];
@@ -34,7 +31,7 @@ in {
           "--add-host=${services.auth.name}:${config.v3x.address}"
         ];
 
-        environmentFiles = [config.sops.templates.teapot_freshrss_env.path];
+        environmentFiles = [config.sauce.templates.teapot_freshrss_env.path];
 
         environment = {
           LISTEN = "${config.v3x.address}:${toString port}";

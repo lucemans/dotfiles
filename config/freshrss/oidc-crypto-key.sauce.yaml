@@ -1,0 +1,14 @@
+sauce: 1
+name: freshrss/oidc-crypto-key
+commitment: yrJCdUiZ6BsPhme2SI00QmPHjp9shlju/KLYgCvts+w
+facts: P6q44zEUzTo1CXiyCFajC7CIE9N9NUfbYbBhVPhn2SD/RpvzaxOIV0TV7nEtyterihZYHLCy3QEjqvYynFs7Ab++piIPGTPzD7v9YDPh5eXVBlkfrCMbLUt4uXreeY1CdjJIf0gm3sDzbbxuJzD/rHe+Ckfw1hsAKsZGPPxo+km6zPuxPPgnBV5+42E18GNEy0XVABYuCODkl5XSEq7At7n5IV2iU88R6VPzuk7eJyldgEayd4nTj+b/PMWziI+YsEAKgGOqbTIssixwnWKUNiNiUxB76RpaCqo+5D1nVs1WRY/jXUBHhaLd4uMst7OeadPj3+TN8gdtGTApjEaqn9xs+ppN7KWwNyeROfngi1A
+value: yZmuXVlC9/Sfi4zAzo7T1rHlgidSiHiBAD1J0bwLBPqi4uQz8dEU4XM1zXegcBozMMTFcZA5GWiR66rCl+LZ3vw2OlcLJLe3eYC2UShLA7jBv7bGhuEiuny9Oh4F+4/4MX4uLR1mB2Y44WjfsLHC+OsGGBQS2fszTBmLfeEx26dEkzrHUGFevsWzM0TNoHNcZJsTtLOSLwx9AfP1Y6UbWcl+HdzXSQnLV3o6zogPIpseOEV1rsUBB15UDqxRo9GJkud1kcuWn2CxV/P1k+OO5LnHJZsTtbl/dC3RWFgSs0FgD4/XF1qcOJt0nJBFsAXtr2PprzR7IiJUOAG2o8TLsnOCw/eyk7cu7cWNfCRARRc
+keys:
+  - for: admin
+    age: age138hwuu082j7xx6vy3u88nw8kjmdjky4sz4gxx9jtpe8gsmwjqdcqp3ddw8
+    wrap:
+      - X25519 m2o6wjmDNNOjVbKu6fnxtyNDCBpH6PA66wmkZ8YfrBQ DpATDzTjfziZ/LWPa8dO4nYfuUR3fHz5pDHVF8JTlIA
+  - for: v3x-teapot
+    age: age17w63cmtlu9jvh7sr3ru6stn2mkjgcjfksnxcnsxj47akdc88gq6qytsv86
+    wrap:
+      - X25519 622/P/A20WvC+c/fYvPCOOu0wjlhUpek0nr6eZeEWEs bCVcY8kyMzbPxOpi3wbcB2+jhCcv/EhOwBwHgXv6KVQ
