@@ -282,6 +282,18 @@ in {
                 };
                 model_name = "v3x-m/zonos3";
               }
+              {
+                litellm_params = {
+                  api_base = "http://${services.llamaMediabus.upstream}/v1";
+                  api_key = "local";
+                  model = "openai/whisper-large-v3-turbo";
+                };
+                model_info = {
+                  input_cost_per_second = 0.00001;
+                  mode = "audio_transcription";
+                };
+                model_name = "v3x-m/whisper-large-v3-turbo";
+              }
             ];
           models =
             map (model:
