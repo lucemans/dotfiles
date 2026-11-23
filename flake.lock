@@ -340,11 +340,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1795298782,
-        "narHash": "sha256-0tNtlAgSh0qh+32VgFY1eyGIVN1hWKf9/hD0JopK+Sg=",
+        "lastModified": 1795435670,
+        "narHash": "sha256-qMwsp9Z+Z1QJpjUWN5MYsXMiihp4jROcS58x7BGImVg=",
         "ref": "master",
-        "rev": "86401cc4b16c489bc6fcefbf33b17790ef7d3d8c",
-        "revCount": 76,
+        "rev": "08fa68d68bfe25f9f02e4b3f12a45786286e725a",
+        "revCount": 81,
         "type": "git",
         "url": "ssh://git@100.127.0.11:2222/v3xlabs/dmn.git"
       },
@@ -2022,11 +2022,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795377181,
-        "narHash": "sha256-bxkrm8abLMTXNBulHmNXoT36CQQB/0vQeqCanXvuLeU=",
+        "lastModified": 1795457636,
+        "narHash": "sha256-hgoC2T/LN5tgfgTOEcQIzWd6gn9UHCB93WLx4JBhyCg=",
         "ref": "refs/heads/master",
-        "rev": "c9f953f363277c1b45ec2bb613dfc1ebc42fcbf8",
-        "revCount": 23,
+        "rev": "a0dbe7fc5944b39ac885a5ee835d90f2b79ceb2e",
+        "revCount": 24,
         "type": "git",
         "url": "ssh://git@100.127.0.11:2222/v3xlabs/secret-sauce.git"
       },

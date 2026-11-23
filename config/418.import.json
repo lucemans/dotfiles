@@ -1,9 +1,0 @@
-{
-  "teapot_freshrss_oauth2_secret": "sso/freshrss",
-  "teapot_freshrss_oidc_crypto_key": "freshrss/oidc-crypto-key",
-  "teapot_ingestarr_oauth2_secret": "sso/ingestarr",
-  "teapot_kanidm_idm_admin_password": "kanidm/idm-admin-password",
-  "teapot_kettle_forge_oauth2_secret": "sso/kettle-forge",
-  "teapot_librechat_oauth2_secret": "sso/librechat",
-  "teapot_litellm_oauth2_secret": "sso/litellm"
-}
