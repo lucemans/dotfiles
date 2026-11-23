@@ -95,6 +95,11 @@ in {
               rewrite * /upstream/haru-4b/v1/dialogue
               reverse_proxy ${services.llamaMediabus.upstream}
             }''
+        ''
+          handle /v1/dialogue/models {
+              rewrite * /upstream/haru-4b/v1/models
+              reverse_proxy ${services.llamaMediabus.upstream}
+            }''
         "reverse_proxy /v1/* ${svc.upstream}"
         "root * ${sites.${key}}"
         "try_files {path} /index.html"

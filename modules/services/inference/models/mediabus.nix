@@ -726,7 +726,7 @@
       dir = modelsDir;
     };
     haru = import ../speech/haru.nix {
-      inherit pkgs;
+      inherit pkgs clones;
       dir = modelsDir;
     };
   in {

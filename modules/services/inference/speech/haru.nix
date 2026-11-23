@@ -1,7 +1,9 @@
 {
   pkgs,
   dir,
+  clones,
 }: let
+  inherit (pkgs) lib;
   inherit (import ../../../network/services.nix) services;
 
   speech = pkgs.callPackage ./speech-cpp/package.nix {};
@@ -17,10 +19,16 @@
   };
 
   address = "127.0.0.2";
+
+  # Haru speaks in the voice of a recording of one speaker and needs no transcript, so it takes the clip Fish takes.
+  voices =
+    lib.mapAttrs (_: preset: (preset.fish or preset.qwen).clip)
+    (lib.filterAttrs (name: preset: lib.elem name ["jakob" "jonte"] && (preset ? fish || preset ? qwen)) clones.presets);
+  addVoices = lib.concatStrings (lib.mapAttrsToList (name: clip: " --add-voice ${name}=${clip}") voices);
 in {
   inherit file;
   swap = {
-    cmd = "${speech}/bin/speech serve ${file.dest} --host ${address} --port \${PORT} --cors-origin https://${services.llamaMediabus.name} --cors-origin https://${services.playground.name} --max-seconds 600";
+    cmd = "${speech}/bin/speech serve ${file.dest} --host ${address} --port \${PORT} --cors-origin https://${services.llamaMediabus.name} --cors-origin https://${services.playground.name} --max-seconds 600${addVoices}";
     proxy = "http://${address}:\${PORT}";
     env = ["CUDA_VISIBLE_DEVICES=0"];
     checkEndpoint = "/health";
