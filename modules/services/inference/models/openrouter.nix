@@ -70,6 +70,13 @@
       supports_reasoning = true;
     };
   };
+  "openrouter/thinkingmachines/inkling-2-mini" = {
+    model_info = {
+      base_model = "thinkingmachines/inkling-2-mini";
+      mode = "chat";
+      supports_reasoning = true;
+    };
+  };
   "openrouter/*" = {
   };
 }
