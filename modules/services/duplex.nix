@@ -18,6 +18,7 @@ in {
       trustedProxies = [hosts.${hub}.address];
       serverKeyFile = config.sops.secrets.duplex_server_key.path;
       telegram.appFile = config.sops.secrets.duplex_telegram_app.path;
+      alsoOffer = ["signal"];
     };
 
     systemd.services.duplex-server = {

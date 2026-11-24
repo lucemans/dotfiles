@@ -71,6 +71,11 @@ in {
       address = "100.127.10.12";
       group = "f2";
     };
+    v3x-lix = {
+      publicKey = "EVvVcEWdxN2yhc8X3pJhreYG20CB0Za7p1Scoq6R+Q0=";
+      address = "100.127.10.13";
+      group = "f2";
+    };
     v3x-pink = {
       publicKey = "RzPKF2SxsBa5r6AiGoRO/RhT0jrifdeawSwSKtGxWyQ=";
       address = "100.127.10.25";

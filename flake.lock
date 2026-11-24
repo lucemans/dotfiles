@@ -218,11 +218,11 @@
     },
     "crane_2": {
       "locked": {
-        "lastModified": 1787326676,
-        "narHash": "sha256-lWhBbBvC05/xwivKBBiM2YNizpmgqCgyOIzomvRuwxs=",
+        "lastModified": 1794962885,
+        "narHash": "sha256-zrweT2tXbcWiJMACOhOr2eYFJKVa6g59ouRaZ3BS5Do=",
         "owner": "ipetkov",
         "repo": "crane",
-        "rev": "692f7e9ef2ece8125b466f66f2af532b3edaed0d",
+        "rev": "95e62def851e9d650f0eab63cb4f59a3306e20bd",
         "type": "github"
       },
       "original": {
@@ -233,11 +233,11 @@
     },
     "crane_3": {
       "locked": {
-        "lastModified": 1792350552,
-        "narHash": "sha256-292lvpvxTGKryKxh3/3tcIVi85CwYGdl4oOi113Sob8=",
+        "lastModified": 1787326676,
+        "narHash": "sha256-lWhBbBvC05/xwivKBBiM2YNizpmgqCgyOIzomvRuwxs=",
         "owner": "ipetkov",
         "repo": "crane",
-        "rev": "e675a36b7377bebe41d548388a2501cbb16d380d",
+        "rev": "692f7e9ef2ece8125b466f66f2af532b3edaed0d",
         "type": "github"
       },
       "original": {
@@ -248,16 +248,15 @@
     },
     "crane_4": {
       "locked": {
-        "lastModified": 1787326676,
-        "narHash": "sha256-lWhBbBvC05/xwivKBBiM2YNizpmgqCgyOIzomvRuwxs=",
+        "lastModified": 1792350552,
+        "narHash": "sha256-292lvpvxTGKryKxh3/3tcIVi85CwYGdl4oOi113Sob8=",
         "owner": "ipetkov",
         "repo": "crane",
-        "rev": "692f7e9ef2ece8125b466f66f2af532b3edaed0d",
+        "rev": "e675a36b7377bebe41d548388a2501cbb16d380d",
         "type": "github"
       },
       "original": {
         "owner": "ipetkov",
-        "ref": "v0.24.0",
         "repo": "crane",
         "type": "github"
       }
@@ -279,6 +278,22 @@
       }
     },
     "crane_6": {
+      "locked": {
+        "lastModified": 1787326676,
+        "narHash": "sha256-lWhBbBvC05/xwivKBBiM2YNizpmgqCgyOIzomvRuwxs=",
+        "owner": "ipetkov",
+        "repo": "crane",
+        "rev": "692f7e9ef2ece8125b466f66f2af532b3edaed0d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ipetkov",
+        "ref": "v0.24.0",
+        "repo": "crane",
+        "type": "github"
+      }
+    },
+    "crane_7": {
       "locked": {
         "lastModified": 1785782307,
         "narHash": "sha256-MPaRdVkf6zZP5fCPxYCi8Dr4pZzgmXzg8T9nVEbp3Mw=",
@@ -371,22 +386,23 @@
     },
     "duplex": {
       "inputs": {
+        "crane": "crane_2",
         "nixpkgs": [
           "nixpkgs"
         ],
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1794780249,
-        "narHash": "sha256-Nhx1w/1jrebQM+inXwg4ek69pkyWh2zmlGSztDiVVdI=",
-        "ref": "refs/tags/v0.0.4",
-        "rev": "67477a12779ff6d2243a638542d6625fa96fc867",
-        "revCount": 123,
+        "lastModified": 1795539328,
+        "narHash": "sha256-Uo+WS6jfJOG9Ai+RehQssrcxdbQatWdfPSbZdQsmatg=",
+        "ref": "refs/tags/v0.0.5",
+        "rev": "36e4d749b97d5a4f4aa400ae727493a2197fff02",
+        "revCount": 238,
         "type": "git",
         "url": "ssh://git@100.127.0.11:2222/v3xlabs/duplex.git"
       },
       "original": {
-        "ref": "refs/tags/v0.0.4",
+        "ref": "refs/tags/v0.0.5",
         "type": "git",
         "url": "ssh://git@100.127.0.11:2222/v3xlabs/duplex.git"
       }
@@ -816,7 +832,7 @@
     },
     "gitgui": {
       "inputs": {
-        "crane": "crane_2",
+        "crane": "crane_3",
         "flake-parts": "flake-parts_3",
         "nixpkgs": [
           "nixpkgs"
@@ -897,7 +913,7 @@
     },
     "ingestarr": {
       "inputs": {
-        "crane": "crane_3",
+        "crane": "crane_4",
         "nixpkgs": [
           "nixpkgs"
         ],
@@ -919,7 +935,7 @@
     },
     "kettle-code": {
       "inputs": {
-        "crane": "crane_4",
+        "crane": "crane_5",
         "flake-utils": "flake-utils_2",
         "nixpkgs": "nixpkgs_3",
         "nixpkgs-codex": "nixpkgs-codex",
@@ -943,7 +959,7 @@
     },
     "kettle-forge": {
       "inputs": {
-        "crane": "crane_5",
+        "crane": "crane_6",
         "nixpkgs": "nixpkgs_5"
       },
       "locked": {
@@ -984,7 +1000,7 @@
     },
     "lanzaboote": {
       "inputs": {
-        "crane": "crane_6",
+        "crane": "crane_7",
         "nixpkgs": [
           "nixpkgs"
         ],
@@ -2022,11 +2038,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795473093,
-        "narHash": "sha256-YFOg89jXxvUYgUv55UIJT+4f0GRxjNVtVZXsaJSasJw=",
+        "lastModified": 1795551994,
+        "narHash": "sha256-V3g2DdP4ZVGgCJi2G+A8TinVWIOqD9wrslxBVNHgHSc=",
         "ref": "refs/heads/master",
-        "rev": "0400f00f8727e3bba84c17c4e16ffe2b420b2cfe",
-        "revCount": 40,
+        "rev": "7f84eb168319c2b4e64288e1db50101fbe4d0ef3",
+        "revCount": 48,
         "type": "git",
         "url": "ssh://git@100.127.0.11:2222/v3xlabs/secret-sauce.git"
       },
