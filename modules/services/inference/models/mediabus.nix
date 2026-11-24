@@ -676,6 +676,34 @@
         ttl = 900;
         concurrencyLimit = 2;
       };
+      "inkling-2-mini-abliterated" = {
+        litellm.model_info = {
+          input_cost_per_token = 0.0000002;
+          mode = "chat";
+          output_cost_per_token = 0.0000002;
+        };
+        llama-cpp = "b12611";
+        weights = {
+          repo = "orcarouter/Inkling-2-Mini-abliterated-GGUF";
+          rev = "20b83559fef0b641145603d089210269ae721a74";
+          files."Inkling-2-Mini-abliterated-Mix-12G.gguf" = "6a32c10cbd009fcbb0e727655f7418299fc03336a92cd5a2dc6d28aa9e88d7ff";
+          gated = true;
+        };
+        args = [
+          "--split-mode layer"
+          "--ctx-size 65536"
+          "--flash-attn on"
+          "--jinja"
+          "--parallel 1"
+          "--temp 1.0"
+          "--top-p 1.0"
+          "--top-k 0"
+          "--min-p 0"
+          "--no-webui"
+        ];
+        ttl = 900;
+        concurrencyLimit = 2;
+      };
       "whisper-large-v3-turbo" = {
         litellm.model_info = {
           input_cost_per_second = 0.00001;
@@ -820,6 +848,7 @@
             "arete-27b"
             "nex-n2.5-mini"
             "inkling-2-mini"
+            "inkling-2-mini-abliterated"
             "haru-4b"
           ];
         };
