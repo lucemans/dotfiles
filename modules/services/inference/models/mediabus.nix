@@ -219,6 +219,9 @@
         args = [
           "--spec-type draft-mtp"
           "--parallel 2"
+          "--ctx-size 131072"
+          "--cache-type-k q8_0"
+          "--cache-type-v q8_0"
           "--flash-attn on"
           "--spec-draft-n-max 6"
           "--spec-draft-n-ubatch 512"
