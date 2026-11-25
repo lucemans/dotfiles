@@ -188,14 +188,14 @@ in {
     duplex = {
       name = "duplex.${zone}";
       title = "Duplex";
-      icon = "bin";
+      icon = "duplex";
       upstream = "${hosts.v3x-watch.address}:8472";
       access = [];
     };
     dmn = {
       name = "dmn.${zone}";
       title = "Domains";
-      icon = "domain-monitor";
+      icon = "dmn";
       upstream = "${hosts.v3x-watch.address}:3200";
       access = [];
     };

@@ -42,6 +42,7 @@ _: {
     users.users.luc.extraGroups = lib.mkAfter ["audio" "realtime"];
 
     environment.systemPackages = with pkgs; [
+      lsp-plugins
       qpwgraph
       wireplumber
     ];

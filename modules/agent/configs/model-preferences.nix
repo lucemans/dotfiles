@@ -10,5 +10,5 @@
   meta_wonder_full = "meta/muse-wonder-full-1.0";
   kimi_k3 = "moonshot/kimi-k3";
   kimi_pro = "moonshot/kimi-k3.1-pro";
-  gemini_4_neon = "gemini/gemini-4-neon-xhigh";
+  gemini_4_neon = "gemini/gemini-4-neon";
 }
