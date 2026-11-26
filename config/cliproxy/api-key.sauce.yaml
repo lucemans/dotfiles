@@ -1,0 +1,17 @@
+sauce: 1
+name: cliproxy/api-key
+commitment: gbFmaLNkxjgxR2u5DhNBeFTE/FpL98/JfYpJPKaZnO8
+facts: 4gRm0zBKMxJdmaEfng89MQ8SLx7PUO6jcVzNMuI0tnVMro1sXv6P3RkNGecQQZlx/d9VZHgXv639cLu9Ytooxf3MgCzX462lvf77I6hXAvodOx8W+v88NGrusgUxrZsemC3Voq7XiSPDXIpi01q2RkEmAGXVS+5G8y/m/6gRmnX0MBY0gbnXAqfi4LrX9ROlIwbv+3SD6+Bk5bv6q/34GzEDZJ7RCOheBt0KqhRIrbYS3SdY0Dd3cTJ+wbKOXZcdaOfA4WumpPJTT7TJjLJbM+gtlRS6XLjIkbE3W6GUtm8+YZLvpL8OCj5vYP39lthVx9zADRZHzSD4Jn/btrxPaqVa6q3jFJs8bejLzZzBTho
+value: 8OBD8nWfSUM/Oe2kjwBh3lUgGrRH2wRy7JT88fVDWx8tnmVIS5JYDPzpJAi7kwoRuwLp90sVdW+YZJKenlwHGKzdEjp2xRP38wDdCObl41e3kfdvnabNefLY6KslZsz86P1dhgmQ3ScLLBiMz7+GoHsnY/rAg//w1eatnw/TmCaSicrBZ2ONQ0EFPEr8q+uuWFBd/ixBA4A3Ogdq7QJTte0ytmur11N8J7cBKbwNXw80jyl4wXOAhs6UFwBnFx1cZGsz2/5koAHv36imKt3Ta3OXIoO322+VXFKWSs/gPMW98SZt7NsrdIzmGzQnR+KjacjcALGhlMw5wtf8FQY+fRDiCnMOvX22KWeadizAogU
+keys:
+  - for: admin
+    age: age138hwuu082j7xx6vy3u88nw8kjmdjky4sz4gxx9jtpe8gsmwjqdcqp3ddw8
+    wrap:
+      - X25519 VANjaH/w4BlNQQdGAaI5R/2ZcXMtf7gJd1nxinZHZkA kAICSK9OPlz9gUKxrOPLYLelMFU/Lb4phcaD69I6x5o
+  - for: admin
+    pgp: 716C1889C8EBE5C434C106C4C3575672485E2CEC
+    wrap: hF4Dw1dWckheLOwSAQdAPkC4kJGhycXjvBhbLyALesiukrMqfC8nmlLI8UwwQx4wkPwv5kN05aKoS49gh3xXm5LWqn/ylhWm+eQO0tonhU3F3X+zjVwualrq0p90xVpV0jkBpzqsSE1NGLpph/iK2lboT4NaOQDHcLcZQ+FILXF6DhtlgN9Jk9P/owWlihfUdvfnePbltNlowX8
+  - for: v3x-watch
+    age: age1n7jujacv5qkqnsp45pl69wppun0j5exntvzg9nk5q88unal70ynq60wm9u
+    wrap:
+      - X25519 CxT0VfwBLe0Wt82zU90JUw322uk3FDW7bPSnoUizpg4 nYWxOulbSOIWHz7zjM20n2B5/PvOxfXibymuVPoNu1Y

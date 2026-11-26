@@ -3,16 +3,25 @@ _: {
     port = 8317;
     stateDir = "/var/lib/cli-proxy-api";
   in {
-    sops = {
-      secrets = {
-        watch_cliproxy_api_key.mode = "0400";
-        watch_cliproxy_management_password.mode = "0400";
+    sauce = {
+      secrets = let
+        key = {
+          generator = {
+            encoding = "base64url";
+            min = 64;
+            max = 128;
+          };
+          mode = "0400";
+        };
+      in {
+        "cliproxy/api-key" = key;
+        "cliproxy/management-password" = key;
       };
 
       templates.watch_cliproxy_env = {
         mode = "0400";
         content = ''
-          MANAGEMENT_PASSWORD=${config.sops.placeholder.watch_cliproxy_management_password}
+          MANAGEMENT_PASSWORD=${config.sauce.placeholder."cliproxy/management-password"}
         '';
       };
 
@@ -26,7 +35,7 @@ _: {
           auth-dir: "/data/auths"
 
           api-keys:
-            - "${config.sops.placeholder.watch_cliproxy_api_key}"
+            - "${config.sauce.placeholder."cliproxy/api-key"}"
 
           remote-management:
             allow-remote: true
@@ -92,7 +101,7 @@ _: {
 
         extraOptions = ["--network=host"];
 
-        environmentFiles = [config.sops.templates.watch_cliproxy_env.path];
+        environmentFiles = [config.sauce.templates.watch_cliproxy_env.path];
 
         environment = {
           TZ = config.time.timeZone;
@@ -100,7 +109,7 @@ _: {
         };
 
         volumes = [
-          "${config.sops.templates.watch_cliproxy_config.path}:/CLIProxyAPI/config.yaml:ro"
+          "${config.sauce.templates.watch_cliproxy_config.path}:/CLIProxyAPI/config.yaml:ro"
           "${stateDir}/auths:/data/auths"
           "${stateDir}/logs:/CLIProxyAPI/logs"
           "${stateDir}/static:/data/static"

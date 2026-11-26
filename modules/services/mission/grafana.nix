@@ -15,7 +15,9 @@ in {
       };
     });
   in {
-    sops.secrets.metered_usage_read_token = {
+    sauce.read = ["metered-usage/read-token"];
+
+    sauce.secrets."metered-usage/read-token" = {
       owner = "grafana";
       mode = "0400";
       restartUnits = ["grafana.service"];
@@ -68,7 +70,7 @@ in {
                 auth_method = "bearerToken";
                 allowedHosts = [meteredUsage];
               };
-              secureJsonData.bearerToken = "$__file{${config.sops.secrets.metered_usage_read_token.path}}";
+              secureJsonData.bearerToken = "$__file{${config.sauce.secrets."metered-usage/read-token".path}}";
             }
           ];
         };

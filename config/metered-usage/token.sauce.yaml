@@ -1,0 +1,17 @@
+sauce: 1
+name: metered-usage/token
+commitment: aSUtdBpCOpeu/mEK/SWFq7v4KfrRzWD08R5PESTQVps
+facts: 1RmUbJ/wtwAT66O9+O5dsA2MXfWoGfeDApPMmFhDF4PEPNnLLqIC4EJ28MGMR82kFvDerHWMxjAor7HZRPd9360rAbvX2UrLPCv+MY48hc5qY7Jyp6wWQWUQuVdIMqoduLbEKbGNE4JG4GbqyiKL7W5sXSLjD9C3mtJlacKTHK2FI8piClqHxOcAX9mppNbFVhdetFItOqFKQyAt41cRLJ0LSUMgjbcw/7L3iQw7YainWE6RiI3xJwtyz5CMZC1+A46B9CkouozsijwJWvmfpIgat2Bm+YDp+zfktn9EpP21JZIqfobh8NDh+8upTkwbUviVGDIKoagLk6tde0ckPGAeKpxi94RcrlzVsZQNego
+value: bsXIQGT50AsSqY9qViMfRB+I8TMjwSXEm+gGwXXi2gJTZ+yDbdREO7DMOwPCSaD/WMDrgo8SmoYisz0N4/KwqOoP1KKkms4BaqNCZGmdsWbnhPEgmzdVG98ynU5CBGUl/p6mGe+WjMpFDOnT0xgY+0ukqXnlyfI92WoW9tPX4i3IkNIEsEw76HIgGlm7G8sliw+Dms1gxcqgBCWGpopBGQaqNKlmYoM+QWU2QzqaaX71ekeuhx1OJzrBEgj2qssXFU1BhLMXrkrsIQbExFm9wZNJroh3IISC4dII5dEQcSBcMC2Li7+aJuAMzJs7x9kTlKYzYeJB2dEi+7thltrTDOupk6Ujf67icnjx+b3MzkE
+keys:
+  - for: admin
+    age: age138hwuu082j7xx6vy3u88nw8kjmdjky4sz4gxx9jtpe8gsmwjqdcqp3ddw8
+    wrap:
+      - X25519 4CJoKJ1GvWYwvYcoNUHV08zoNuwhbmmzb/lEjsGBsSo TLORKrvtZC06MVScdPJBDPQHSiR+h7sOU28fcWtw1ug
+  - for: admin
+    pgp: 716C1889C8EBE5C434C106C4C3575672485E2CEC
+    wrap: hF4Dw1dWckheLOwSAQdA1e0LeSHTIttHc5TF189O4iaZOJ/ON0rFuRlt603W2yowndSaGPG/PEa88WPgoercjOMFxcqT216MZxm14BxEzT+GYXjx5hu99wAkr0Pp8kvn0jkBuLwDV+hWnSf37PDb1gtY42n3kbvejBANsq+RSiOyukev3PPrCiXnAkDEX7QKkJ+h+gs+p5IL8Bs
+  - for: v3x-watch
+    age: age1n7jujacv5qkqnsp45pl69wppun0j5exntvzg9nk5q88unal70ynq60wm9u
+    wrap:
+      - X25519 ok+9/EYVQb9LZheg27NZtaM3+TC0NR6AyPDV0/OxxVo OlmihidkCVd9T9RNu2CDOb7Z1XrILiMyLZRutKNH2O4
