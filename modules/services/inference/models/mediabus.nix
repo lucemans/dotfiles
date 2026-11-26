@@ -707,6 +707,37 @@
         ttl = 900;
         concurrencyLimit = 2;
       };
+      "ternary-bonsai-2.5-27b" = {
+        litellm.model_info = {
+          input_cost_per_token = 0.0000002;
+          mode = "chat";
+          output_cost_per_token = 0.0000002;
+        };
+        weights = {
+          repo = "prism-ml/Ternary-Bonsai-2.5-27B-GGUF";
+          rev = "28a7093cc25bc151cc2b284c5570f12ce343fdcf";
+          files."Ternary-Bonsai-2.5-27B-Q2_0-mtp.gguf" = "b0f83de8481c3200c529aef5fb495dbfedf2a4a3f017f7a3ea0a69c67be1d306";
+        };
+        args = [
+          "--n-gpu-layers 999"
+          "--flash-attn on"
+          "--spec-type draft-mtp"
+          "--spec-draft-n-min 0"
+          "--spec-draft-n-max 3"
+          "--spec-draft-p-min 0"
+          "--ctx-size 131072"
+          "--parallel 2"
+          "--cache-type-k q8_0"
+          "--cache-type-v q8_0"
+          "--jinja"
+          "--temp 1.0"
+          "--top-p 0.95"
+          "--top-k 20"
+          "--min-p 0"
+        ];
+        ttl = 3600;
+        concurrencyLimit = 3;
+      };
       "whisper-large-v3-turbo" = {
         litellm.model_info = {
           input_cost_per_second = 0.00001;
