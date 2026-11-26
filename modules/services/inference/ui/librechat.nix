@@ -94,28 +94,61 @@ in {
 
     users.groups.librechat.gid = id;
 
-    sops.secrets = {
-      teapot_librechat_creds_key.mode = "0400";
-      teapot_librechat_creds_iv.mode = "0400";
-      teapot_librechat_jwt_secret.mode = "0400";
-      teapot_librechat_jwt_refresh_secret.mode = "0400";
-      teapot_librechat_meili_key.mode = "0400";
-      teapot_librechat_postgres_password.mode = "0400";
-      teapot_librechat_openid_session_secret.mode = "0400";
-      teapot_librechat_rag_openai_key.mode = "0400";
-      teapot_librechat_litellm_key.mode = "0400";
+    sauce.secrets = let
+      free = {
+        encoding = "base64url";
+        min = 64;
+        max = 128;
+      };
+    in {
+      "librechat/creds-key" = {
+        once = {
+          encoding = "hex";
+          bytes = 32;
+        };
+        mode = "0400";
+      };
+      "librechat/creds-iv" = {
+        once = {
+          encoding = "hex";
+          bytes = 16;
+        };
+        mode = "0400";
+      };
+      "librechat/jwt-secret" = {
+        generator = free;
+        mode = "0400";
+      };
+      "librechat/jwt-refresh-secret" = {
+        generator = free;
+        mode = "0400";
+      };
+      "librechat/meili-key" = {
+        generator = free;
+        mode = "0400";
+      };
+      "librechat/postgres-password" = {
+        once = free;
+        mode = "0400";
+      };
+      "librechat/openid-session-secret" = {
+        generator = free;
+        mode = "0400";
+      };
+      "librechat/rag-openai-key".mode = "0400";
+      "librechat/litellm-key".mode = "0400";
     };
 
-    sops.templates.teapot_librechat_env = {
+    sauce.templates.teapot_librechat_env = {
       mode = "0400";
       content = ''
-        CREDS_KEY=${config.sops.placeholder.teapot_librechat_creds_key}
-        CREDS_IV=${config.sops.placeholder.teapot_librechat_creds_iv}
-        JWT_SECRET=${config.sops.placeholder.teapot_librechat_jwt_secret}
-        JWT_REFRESH_SECRET=${config.sops.placeholder.teapot_librechat_jwt_refresh_secret}
-        MEILI_MASTER_KEY=${config.sops.placeholder.teapot_librechat_meili_key}
-        OPENID_SESSION_SECRET=${config.sops.placeholder.teapot_librechat_openid_session_secret}
-        LITELLM_KEY=${config.sops.placeholder.teapot_librechat_litellm_key}
+        CREDS_KEY=${config.sauce.placeholder."librechat/creds-key"}
+        CREDS_IV=${config.sauce.placeholder."librechat/creds-iv"}
+        JWT_SECRET=${config.sauce.placeholder."librechat/jwt-secret"}
+        JWT_REFRESH_SECRET=${config.sauce.placeholder."librechat/jwt-refresh-secret"}
+        MEILI_MASTER_KEY=${config.sauce.placeholder."librechat/meili-key"}
+        OPENID_SESSION_SECRET=${config.sauce.placeholder."librechat/openid-session-secret"}
+        LITELLM_KEY=${config.sauce.placeholder."librechat/litellm-key"}
       '';
     };
 
@@ -123,24 +156,24 @@ in {
       OPENID_CLIENT_SECRET=${config.sauce.placeholder."sso/librechat"}
     '';
 
-    sops.templates.teapot_librechat_meili_env = {
+    sauce.templates.teapot_librechat_meili_env = {
       mode = "0400";
       content = ''
-        MEILI_MASTER_KEY=${config.sops.placeholder.teapot_librechat_meili_key}
+        MEILI_MASTER_KEY=${config.sauce.placeholder."librechat/meili-key"}
       '';
     };
 
-    sops.templates.teapot_librechat_postgres_env = {
+    sauce.templates.teapot_librechat_postgres_env = {
       mode = "0400";
       content = ''
-        POSTGRES_PASSWORD=${config.sops.placeholder.teapot_librechat_postgres_password}
+        POSTGRES_PASSWORD=${config.sauce.placeholder."librechat/postgres-password"}
       '';
     };
 
-    sops.templates.teapot_librechat_rag_env = {
+    sauce.templates.teapot_librechat_rag_env = {
       mode = "0400";
       content = ''
-        RAG_OPENAI_API_KEY=${config.sops.placeholder.teapot_librechat_rag_openai_key}
+        RAG_OPENAI_API_KEY=${config.sauce.placeholder."librechat/rag-openai-key"}
       '';
     };
 
@@ -173,7 +206,7 @@ in {
           extraOptions = onNetwork ++ ["--add-host=${services.auth.name}:${config.v3x.address}"];
           ports = ["${config.v3x.address}:${toString port}:${toString port}"];
           environmentFiles = [
-            config.sops.templates.teapot_librechat_env.path
+            config.sauce.templates.teapot_librechat_env.path
             config.sauce.templates.teapot_librechat_oauth2_env.path
           ];
 
@@ -227,7 +260,7 @@ in {
           image = "getmeili/meilisearch:v1.35.1";
           user = runAs;
           extraOptions = onNetwork;
-          environmentFiles = [config.sops.templates.teapot_librechat_meili_env.path];
+          environmentFiles = [config.sauce.templates.teapot_librechat_meili_env.path];
 
           environment = {
             MEILI_HOST = "http://librechat-meilisearch:7700";
@@ -240,7 +273,7 @@ in {
         librechat-vectordb = {
           image = "pgvector/pgvector:0.8.0-pg15-trixie";
           extraOptions = onNetwork;
-          environmentFiles = [config.sops.templates.teapot_librechat_postgres_env.path];
+          environmentFiles = [config.sauce.templates.teapot_librechat_postgres_env.path];
 
           environment = {
             POSTGRES_DB = "librechat";
@@ -256,8 +289,8 @@ in {
           extraOptions = onNetwork;
 
           environmentFiles = [
-            config.sops.templates.teapot_librechat_postgres_env.path
-            config.sops.templates.teapot_librechat_rag_env.path
+            config.sauce.templates.teapot_librechat_postgres_env.path
+            config.sauce.templates.teapot_librechat_rag_env.path
           ];
 
           environment = {

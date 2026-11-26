@@ -1,0 +1,17 @@
+sauce: 1
+name: librechat/meili-key
+commitment: MU4FOpMr1uZsFUpSPyq6Lm1cgVjfEqqDWNFmrAfwwj4
+facts: /80TpmTSC8MPfg8Ok74puJSAG5ejOdtjEL7/3RTERtJ3InlVvlJ4mJnUlpdNt9WlD4FC/zwQVkVzGftM8TrsDKaeiiBoCN6DZAQG1z2ikFW3wFYInJbnrdH5m+1/gX1QFl3oH8/Y7Nt8eXsrD+vrVAdAmm3cBSm/zG6tQrgPgSOLjMF+x5qiMhAc/eti8K0FyapnVENS078Ma2ACkvUQV4tS++gD8WD9u4HamiKy/Ck5v4ja0K3M1eJBXBg74WtFB/virl+q/8stfVsVg+d+R4qVv8DLmnhOkYwl451VhzVDhGbfgfWcb+hIb1injlMWLLTGPPISQEd3vIr8XpOdw7T0v1UznuVZ4adnKiHAytU
+value: DBdMvmSvuF1ZeYBBxvjQGxhDntpT4eNdhPrU1wT8OxRFNy76+LErGI1vjhRZHrUuGVzLB54SeZMtQgvtcHwz/dLG/RCLnWcERC40gEVo8HMKVCNHPCGjcvFMlDQRpscs6lX+93LAvgr9BDKgCrw4t+1fD/qkiMOjbOKFuPHtaCPAAhKELHeRS5his82C/SUhP7J35I1zeZbmEFlASTZlwxLrirDTzgg4Ok0R9UK6yWSVKvl8Wvacph+lY6JbVUP23uTLuI5+K+uM/fWAwVyKdvJsdJhX9tSzoB4S1SXUR49Ixp7dzeXuxR/0cEEUReNmPP8ERrju/Co7YAdBZmD4psdGDsmW+6QETkTYB5if6Fs
+keys:
+  - for: admin
+    age: age138hwuu082j7xx6vy3u88nw8kjmdjky4sz4gxx9jtpe8gsmwjqdcqp3ddw8
+    wrap:
+      - X25519 oAo5e5r5HdY7i88/KfpYNvrOwY3iAWUzSEZ3676QiiY maNk1W0jNxoFKpCW9Jb7EEYwy8ku1XzrcecJxJpdBDY
+  - for: admin
+    pgp: 716C1889C8EBE5C434C106C4C3575672485E2CEC
+    wrap: hF4Dw1dWckheLOwSAQdA4ZiudAv3K3TL/PqgK+iUR+Apm8TJVdP0qZ1RNolIEXcwphuP+kG0nIfvyFWAB6zrS1mrtdO6fXcFVtJiQBKiu+9u0Eq6DnJ/64QZwE/Y5jf+0jkBvyz1Of5UEDKIIIWSHOEKWuPH9WV+nHaCW8bSk+bt3nh0riGMjMHVyr2nLRt7pygVA0a+Ovdcvhs
+  - for: v3x-teapot
+    age: age17w63cmtlu9jvh7sr3ru6stn2mkjgcjfksnxcnsxj47akdc88gq6qytsv86
+    wrap:
+      - X25519 CsW/4yKjtSK+/LJGXOPxNQuLKvCXd3eqJ8QPwfhEfFU BTiTwwdRHb+YI023wk28ZqR5o+zlncKyVwuZebpFRts
