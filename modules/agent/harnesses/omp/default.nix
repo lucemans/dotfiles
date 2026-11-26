@@ -187,7 +187,7 @@
           v3x-inference = {
             baseUrl = "https://${services.inference.name}/v1";
             api = "openai-completions";
-            apiKey = "!${pkgs.coreutils}/bin/cat ${lib.escapeShellArg config.sops.secrets.v3x_inference_token.path}";
+            apiKey = "!${pkgs.coreutils}/bin/cat ${lib.escapeShellArg config.sauce.secrets."v3x/inference-token".path}";
             authHeader = true;
             discovery.type = "litellm";
             models = [
@@ -380,7 +380,7 @@
           };
           catalog = {
             url = "https://${services.inference.name}/v1/models?return_wildcard_routes=true";
-            token = config.sops.secrets.v3x_inference_token.path;
+            token = config.sauce.secrets."v3x/inference-token".path;
             prefix = "openrouter/";
             qualify = "v3x-inference/";
           };

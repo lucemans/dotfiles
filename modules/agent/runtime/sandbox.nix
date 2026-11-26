@@ -250,7 +250,7 @@ in
 
       for secret in ${secrets}; do
         if [ ! -e "$secret" ]; then
-          echo "agent: $secret is not available, has sops run on this host?" >&2
+          echo "agent: $secret is not available, has sauce-install run on this host?" >&2
           exit 1
         fi
         args+=(--ro-bind "$secret" "$secret")

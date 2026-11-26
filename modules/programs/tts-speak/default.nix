@@ -25,7 +25,7 @@ _: {
     cloneSet = import ../../services/inference/speech/clones.nix pkgs inputs.inference-data;
     inherit (import ../../network/services.nix) services;
     ada-google-speak =
-      import ./ada-google pkgs config.sops.secrets.google_tts_key.path;
+      import ./ada-google pkgs config.sauce.secrets."google-tts/key".path;
 
     voicesWith = model:
       lib.filter (voice: characters ? ${voice})
@@ -108,7 +108,7 @@ _: {
             --persona "$persona" \
             --api https://${services.inference.name}/v1 \
             --model v3x-m/suggester \
-            --token ${config.sops.secrets.v3x_inference_token.path} \
+            --token ${config.sauce.secrets."v3x/inference-token".path} \
           | sed -u -E -f ${dictionary} \
           | tts-play \
               --sink tts_mic_sink \
@@ -168,7 +168,7 @@ _: {
             session=(24000 ${lib.getExe speech-stream}
               --api https://${services.inference.name}/v1
               --model v3x-m/qwen3-tts
-              --token ${config.sops.secrets.v3x_inference_token.path}
+              --token ${config.sauce.secrets."v3x/inference-token".path}
               --timeout 120
               --voice "''${choice%-clone}")
             ;;
@@ -176,7 +176,7 @@ _: {
             session=(44100 ${lib.getExe speech-stream}
               --api https://${services.inference.name}/v1
               --model v3x-m/fish-drama3
-              --token ${config.sops.secrets.v3x_inference_token.path}
+              --token ${config.sauce.secrets."v3x/inference-token".path}
               --rate 44100
               --timeout 120
               --voice "''${choice%-fish}")
@@ -185,7 +185,7 @@ _: {
             session=(44100 ${lib.getExe speech-stream}
               --api https://${services.inference.name}/v1
               --model v3x-m/zonos3
-              --token ${config.sops.secrets.v3x_inference_token.path}
+              --token ${config.sauce.secrets."v3x/inference-token".path}
               --rate 44100
               --timeout 60
               --voice "''${choice%-zonos}")
@@ -206,12 +206,12 @@ _: {
 
     environment.systemPackages = [tts-speak];
 
-    sops.secrets.google_tts_key = {
+    sauce.secrets."google-tts/key" = {
       owner = "luc";
       mode = "0400";
     };
 
-    sops.secrets.v3x_inference_token = {
+    sauce.secrets."v3x/inference-token" = {
       owner = "luc";
       mode = "0400";
     };

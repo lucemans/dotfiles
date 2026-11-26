@@ -9,12 +9,6 @@ launchpi_discord_token: ENC[AES256_GCM,data:BhRo5b5OXvG6BqnvAHphAtu98xjmOF8N0oak
 launchpi_hass_token: ENC[AES256_GCM,data:DJkZwfPm3+B1g1elT8S5rEXn+Zdt6mtFtO5eHhWL+u9epu5nbiP3v0s5mNfXTBWUuO/zo9cmsFxwvZPAgJaXwT7AG1Oh4pOtTGfWbjNFVJJ+g1YanZsgcFJitcx5M1pMxpbNVAtjwqscqC5X18CFlunzmA9GaKO/5ERHQcWd3DcV1TmbG6DU8xLG8Wq2dlBVQPLNLUniKeQjQ2H/L453sHE3VKLm0sytS8TyVMxGNjh0L9FIGU+N,iv:s21vV+S5Bdxfs8vERo+0S6GtzptT2BnmV1x/CjU/z0o=,tag:DF4uY/OJlE/8/Fq7IRawsw==,type:str]
 midjournal_github_token: ENC[AES256_GCM,data:BlKf/oqdSjNBgJEmDy67DDDotphwOihjMup4CaoByN+kSfDb7roIzLsGF4ld32qSQE2Pk0MDZiM7TcOxQyMhtwK2kj/drFQSIvASlTkXDGvAx0/I32/GQ3yQfZ5k,iv:9/uptkbSo9nv66T8irtgudaqx4NnXmn5TOYegrvB+bY=,tag:c4rTk2f07KLCXzcdPQPfXA==,type:str]
 calendar_private_1: ENC[AES256_GCM,data:EqfD668/X3Sisi5hiHnocC2J1wIWiOEO3yDM2DYJQJ+pcC1IjvwdEvnBWBAWKxLSFNR9puQMJt0BIXtRzwPD0YBlJgHhHZic3Rf2egOC233TlcwrhVYdO5a9xYdxVQ6B73CyKN8ivytSQXKN3ai7ewrC8nGw06LM1eg=,iv:Ne1JBrt+tvNJDYBohDFE1UbPcpJ5WoWDymqoSMkzyIY=,tag:mUjcZdX0+EWcaH8E3uymGw==,type:str]
-auto_commit_endpoint: ENC[AES256_GCM,data:7QZtu1eMCwdSoKduo7ML89okwQZ4izeXrasYtZg=,iv:9I6UPSDIFzBA9EwNtBtStFD0IFpxl8AsZFuPvIepHro=,tag:gU2nuBVfhlsr/hkMUtoa1Q==,type:str]
-auto_commit_token: ENC[AES256_GCM,data:MXy1SWRFO8sZyicaJifNt3VThFAz6tor4w==,iv:j+oCS3HygiApQw24MxbnaDr1nbu8c6VAj1Px05QOf3U=,tag:aH2BcWdMowIvJeayROe9HA==,type:str]
-v3x_inference_token: ENC[AES256_GCM,data:fsXS6qYYfkDCVp4yy1PYTfMuUNmfz3tANA==,iv:GBDT/x4Yq1jC7vqGvl2BnjlZP+Gwc9uedOkoEpym8ns=,tag:aD/sUPFhLk6j1G7GCymi+Q==,type:str]
-v3x_agent_token: ENC[AES256_GCM,data:YxddOxrd7BItzGYVyxo=,iv:htDl1q85lZrZBjmXLogvr5tfikXtO4C+xAe+HZU+nWU=,tag:jPN+f7uH64EawOhgmmizLA==,type:str]
-v3x_error_menu_token: ENC[AES256_GCM,data:S1ZEzCVtMhGSDoH646lgNoNVvl7a9t1Cd14Iq9W06TbGXdPjUr59qQk9lrfnN6PX6jh2NIdvBoeXpKRYugPPgwY4k6iSXWM=,iv:p/FMW55GJXqwjdektguusqCH6vz6WKPFD2oi3CBQkew=,tag:BQrwwk8u3cHdRhRxy1BHcw==,type:str]
-google_tts_key: ENC[AES256_GCM,data:bRVP0Lk=,iv:pSSRUPrGt2bY417wwLQ+6sU6vPCMxfG0tP5BWvQLNJc=,tag:9pQ4yxhiXzAQnb+xFXTIog==,type:str]
 github_reader_token: ENC[AES256_GCM,data:8I8/Zd9+rcYMSeOiwASIcQj9FR6OtRvoBOsYbcoUJZP0ZRa4FeZWLr+oi9pHegFJL7E22hYqXykJ3M7E09+Xb56XJZgPKVRVAaV//znV4Yfzi2KrndanhEYziKOZ,iv:TZmIL57uJ8/snZXzegM6rX4+8UQG8qjxgKiuLXOKYr0=,tag:ajbIUH0qVlKceJzbgFmY7g==,type:str]
 v3x_kaneo_token: ENC[AES256_GCM,data:kem3Fy2pWcTFYNMxLEBEOitzS99q8yyvrr/sInfv+Q4=,iv:o9bWL/4t4FqeRxzuxvJNGjHamGVcC0Lov1CTDeY6O7I=,tag:l1NeD5YBhz/scM9gqPddTA==,type:str]
 kettle_runner_key: ENC[AES256_GCM,data:CJbms9dEwr67KP4cqY6KChXi7No+ylQc+19qn2QLuJbykyblT3BBmcle6Uzn,iv:cKhKRHiwO3PxV6sPEBqL1VmCMSC0HIxCbJNHaVL1A78=,tag:TAIodyWM3+2emp1bHXiiNA==,type:str]
@@ -31,8 +25,8 @@ sops:
             gvMx1EkgQKFoI7lyHKHv7lu590a0A8fzLy8GLeEIvA652JPiatptxg==
             -----END AGE ENCRYPTED FILE-----
           recipient: age138hwuu082j7xx6vy3u88nw8kjmdjky4sz4gxx9jtpe8gsmwjqdcqp3ddw8
-    lastmodified: "2026-10-26T13:05:03Z"
-    mac: ENC[AES256_GCM,data:uBqq2ywTsFUybI/Bdj+O0vC69/ToZ7lHswztlmQTFo3gsj3G8nkx7Oy1BX48XDJz3MXcSLs2kUXmlnP/eB60K85BwZp1HasfvDN5X5SpvncZgpUakUl7XEsDcqJ/QAglPt/1jPL3Y4qChovpfvyUDmK+dOMnu+/AeCi3n0+kSBM=,iv:SgGNEiHWcCiz3dBjyazAwpmVu+vko2zuuq0FhefEHSo=,tag:CP8EXBb2A8X+nXCXw5XJfg==,type:str]
+    lastmodified: "2026-11-26T14:35:23Z"
+    mac: ENC[AES256_GCM,data:PKVgrVBsYH1OhToHqRBDUyclAWexOxvQp+e1WWsTsABAPEXsv4o4SjI3Fs6Xy344tiJnuoBWXucLjatXI0muX1AB5giKzipazuC99xtnmmCDkcBNplsQz8Dh7bOFaP7W4xJd0SzSidpjW/4vH43I1QZ33CVOOm8dNhIyEohXghI=,iv:oVVAvnVhSFGsVZoInTi+SDbrJldq65BUOEGoFPqzp9M=,tag:XbLO+exOwEbSTh7OrG8oEw==,type:str]
     pgp:
         - created_at: "2026-06-22T18:02:27Z"
           enc: |-

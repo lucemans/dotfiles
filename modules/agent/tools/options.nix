@@ -62,11 +62,11 @@ in {
       config = {
         agentRuntime.servers =
           lib.mapAttrs (
-            _: s: s // lib.optionalAttrs (s ? bearer) {bearer = config.sops.secrets.${s.bearer}.path;}
+            _: s: s // lib.optionalAttrs (s ? bearer) {bearer = config.sauce.secrets.${s.bearer}.path;}
           )
           servers;
 
-        sops.secrets = lib.mapAttrs' (_: s: lib.nameValuePair s.bearer {owner = "luc";}) bearers;
+        sauce.secrets = lib.mapAttrs' (_: s: lib.nameValuePair s.bearer {owner = "luc";}) bearers;
 
         agentRuntime.toolsets.all = let
           others = lib.attrValues (removeAttrs toolsets ["all"]);

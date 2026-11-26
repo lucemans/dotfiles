@@ -167,6 +167,21 @@
       defaultSopsFile = ../../config/patch.sops.yaml;
     };
 
+    sauce = {
+      recipient = "age12saqcupqmdachjcysjf3kqmnr256zjv6hpfc0c4kyzupe3kmeuxqq9v5n8";
+      adminRecipients.age = ["age138hwuu082j7xx6vy3u88nw8kjmdjky4sz4gxx9jtpe8gsmwjqdcqp3ddw8"];
+      adminRecipients.pgp = ["716C1889C8EBE5C434C106C4C3575672485E2CEC"];
+      identityFile = "/var/lib/sops-nix/key.txt";
+      defaultDir = ../../config;
+      read = [
+        "v3x/inference-token"
+        "v3x/agent-token"
+        "v3x/error-menu-token"
+        "auto-commit/endpoint"
+        "auto-commit/token"
+      ];
+    };
+
     home-manager.backupFileExtension = "backup";
     home-manager.users.luc = {
       programs.plasma.enable = false;

@@ -12,7 +12,7 @@
     pkgs,
     ...
   }: let
-    envFile = config.sops.templates.agent-env.path;
+    envFile = config.sauce.templates.agent-env.path;
     inherit (config.agentRuntime) harnesses servers toolsets;
 
     toolsetChoice = name: t:
@@ -44,8 +44,8 @@
       herdr = inputs.herdr.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
       secretPaths = [
-        config.sops.secrets.v3x_inference_token.path
-        config.sops.secrets.v3x_error_menu_token.path
+        config.sauce.secrets."v3x/inference-token".path
+        config.sauce.secrets."v3x/error-menu-token".path
         envFile
       ];
     };
@@ -73,12 +73,12 @@
         logo = ../../assets/icons/gnubash.png;
       };
 
-      sops.templates.agent-env = {
+      sauce.templates.agent-env = {
         owner = "luc";
         content = ''
-          ANTHROPIC_AUTH_TOKEN="${config.sops.placeholder.v3x_agent_token}"
-          ANTHROPIC_API_KEY="${config.sops.placeholder.v3x_agent_token}"
-          MNEMOPI_EMBEDDING_API_KEY="${config.sops.placeholder.v3x_inference_token}"
+          ANTHROPIC_AUTH_TOKEN="${config.sauce.placeholder."v3x/agent-token"}"
+          ANTHROPIC_API_KEY="${config.sauce.placeholder."v3x/agent-token"}"
+          MNEMOPI_EMBEDDING_API_KEY="${config.sauce.placeholder."v3x/inference-token"}"
           MNEMOPI_EMBEDDING_DIM=768
         '';
       };

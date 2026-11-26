@@ -4,23 +4,21 @@
       inputs.auto-commit.nixosModules.default
     ];
 
-    sops = {
-      secrets = {
-        auto_commit_endpoint = {
-          owner = "luc";
-          mode = "0400";
-        };
-        auto_commit_token = {
-          owner = "luc";
-          mode = "0400";
-        };
+    sauce.secrets = {
+      "auto-commit/endpoint" = {
+        owner = "luc";
+        mode = "0400";
+      };
+      "auto-commit/token" = {
+        owner = "luc";
+        mode = "0400";
       };
     };
 
     programs.auto-commit = {
       enable = true;
-      endpoint.file = config.sops.secrets.auto_commit_endpoint.path;
-      apiKey.file = config.sops.secrets.auto_commit_token.path;
+      endpoint.file = config.sauce.secrets."auto-commit/endpoint".path;
+      apiKey.file = config.sauce.secrets."auto-commit/token".path;
       model = "openai/gpt-6-luna";
       settings = {
         context_commits = 10;

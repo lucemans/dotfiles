@@ -11,7 +11,7 @@ in {
       }
     ];
 
-    sops.secrets.v3x_inference_token = {};
+    sauce.secrets."v3x/inference-token" = {};
 
     services.kettle-code = {
       enable = true;
@@ -45,7 +45,7 @@ in {
         endpoint = {
           baseUrl = "https://${services.inference.name}/v1";
           model = "v3x-m/titlegen";
-          apiKeyFile = config.sops.secrets.v3x_inference_token.path;
+          apiKeyFile = config.sauce.secrets."v3x/inference-token".path;
         };
         maxTokens = 32;
       };
@@ -54,7 +54,7 @@ in {
         endpoint = {
           baseUrl = "https://${services.inference.name}/v1";
           model = "v3x-m/summarizer";
-          apiKeyFile = config.sops.secrets.v3x_inference_token.path;
+          apiKeyFile = config.sauce.secrets."v3x/inference-token".path;
         };
         thinkingOff = true;
         maxTokens = 3072;
@@ -62,7 +62,7 @@ in {
 
       integrations.litellm = {
         url = "https://${services.inference.name}";
-        keyFile = config.sops.secrets.v3x_inference_token.path;
+        keyFile = config.sauce.secrets."v3x/inference-token".path;
       };
 
       pasteScan.enable = true;

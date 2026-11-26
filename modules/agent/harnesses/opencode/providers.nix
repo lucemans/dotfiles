@@ -10,7 +10,7 @@
     };
 
     config = {
-      sops.secrets.v3x_inference_token = {
+      sauce.secrets."v3x/inference-token" = {
         owner = "luc";
         mode = "0400";
       };
@@ -20,7 +20,7 @@
         name = "V3X Inference";
         options = {
           baseURL = "https://inference.v3x.host/v1";
-          apiKey = "{file:${config.sops.secrets.v3x_inference_token.path}}";
+          apiKey = "{file:${config.sauce.secrets."v3x/inference-token".path}}";
         };
         models = {
           "v3x-m/qwen3.8-27b" = {

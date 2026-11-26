@@ -53,7 +53,7 @@
       promptFile = ".claude/CLAUDE.md";
     };
 
-    sops.secrets.v3x_agent_token.owner = "luc";
+    sauce.secrets."v3x/agent-token".owner = "luc";
 
     environment.etc."claude-code/managed-settings.json".text = builtins.toJSON {
       env.ANTHROPIC_BASE_URL = "https://${services.agent.name}";
@@ -87,6 +87,7 @@
           "Bash(gpg2:*)"
           "Bash(direnv:*)"
           "Read(//run/secrets/**)"
+          "Read(//run/sauce/**)"
           "Read(//home/luc/.config/sops/**)"
           "Read(//etc/nixos/secrets/**)"
         ];

@@ -21,7 +21,7 @@
           "v3x-inference" = {
             baseUrl = "https://${services.inference.name}/v1";
             api = "openai-completions";
-            apiKey = "!${pkgs.coreutils}/bin/cat ${lib.escapeShellArg config.sops.secrets.v3x_inference_token.path}";
+            apiKey = "!${pkgs.coreutils}/bin/cat ${lib.escapeShellArg config.sauce.secrets."v3x/inference-token".path}";
             authHeader = true;
             models = map (id: {inherit id;}) [
               "v3x-m/gpt-oss-20b"

@@ -42,7 +42,7 @@
     };
     error_menu = {
       url = "https://error.menu/mcp";
-      bearer = "v3x_error_menu_token";
+      bearer = "v3x/error-menu-token";
       blurb = "error.menu projects and jobs";
     };
     sdrangel = {

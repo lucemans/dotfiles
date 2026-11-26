@@ -9,7 +9,8 @@ in {
     ...
   }: let
     inherit (pkgs.stdenv.hostPlatform) system;
-    inherit (config.sops) secrets templates;
+    inherit (config.sops) secrets;
+    inherit (config.sauce) templates;
 
     onHost = service: config.networking.hostName == service.host;
     codeUrl =
@@ -57,28 +58,31 @@ in {
       kettle_runner_key.mode = "0400";
       kettle_runner_launcher_token.mode = "0400";
       kettle_plan_env_config.mode = "0400";
-      v3x_agent_token = {};
-      v3x_inference_token = {};
     };
 
-    sops.templates = {
+    sauce.secrets = {
+      "v3x/agent-token" = {};
+      "v3x/inference-token" = {};
+    };
+
+    sauce.templates = {
       kettle_runner_agent_env = {
         mode = "0400";
         content = ''
-          ANTHROPIC_AUTH_TOKEN="${config.sops.placeholder.v3x_agent_token}"
-          ANTHROPIC_API_KEY="${config.sops.placeholder.v3x_agent_token}"
+          ANTHROPIC_AUTH_TOKEN="${config.sauce.placeholder."v3x/agent-token"}"
+          ANTHROPIC_API_KEY="${config.sauce.placeholder."v3x/agent-token"}"
         '';
       };
       kettle_runner_antigravity_env = {
         mode = "0400";
         content = ''
-          GEMINI_API_KEY="${config.sops.placeholder.v3x_agent_token}"
+          GEMINI_API_KEY="${config.sauce.placeholder."v3x/agent-token"}"
         '';
       };
       kettle_runner_inference_token = {
         owner = "kettle-runner";
         mode = "0400";
-        content = config.sops.placeholder.v3x_inference_token;
+        content = config.sauce.placeholder."v3x/inference-token";
       };
     };
 

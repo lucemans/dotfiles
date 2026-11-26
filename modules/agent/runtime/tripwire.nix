@@ -144,7 +144,7 @@ in {
           ' <<<"$input")"
         fi
 
-        secrets='(\.ssh/|id_(ed25519|rsa)|\.git/config|\.gitconfig|/run/secrets|\.config/sops|\.cargo/credentials|\.npmrc|\.netrc|\.sops\.yaml)'
+        secrets='(\.ssh/|id_(ed25519|rsa)|\.git/config|\.gitconfig|/run/secrets|/run/sauce|\.config/sops|\.cargo/credentials|\.npmrc|\.netrc|\.sops\.yaml)'
 
         detour='(nix[^;|&]*((#|-p +|--packages +)git([^a-z-]|$))|/nix/store/[^ ]*-git-[^ ]*/bin)'
 

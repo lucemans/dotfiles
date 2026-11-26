@@ -145,6 +145,14 @@
       defaultSopsFile = ../../config/fighter.sops.yaml;
     };
 
+    sauce = {
+      recipient = "age138hwuu082j7xx6vy3u88nw8kjmdjky4sz4gxx9jtpe8gsmwjqdcqp3ddw8";
+      adminRecipients.age = ["age138hwuu082j7xx6vy3u88nw8kjmdjky4sz4gxx9jtpe8gsmwjqdcqp3ddw8"];
+      adminRecipients.pgp = ["716C1889C8EBE5C434C106C4C3575672485E2CEC"];
+      identityFile = "/var/lib/sops-nix/key.txt";
+      defaultDir = ../../config;
+    };
+
     home-manager.sharedModules = [
       inputs.sops-nix.homeManagerModules.sops
     ];

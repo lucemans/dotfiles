@@ -5,8 +5,6 @@ kettle_forge_oidc_client_secret: ENC[AES256_GCM,data:/c89TLyG5px+X0XO1M8eMoC7EXa
 kettle_forge_github_token: ENC[AES256_GCM,data:o8nT/bPl0f79/ihsUFC3vTXPDfFAunjyhbPgu/+A83cr8hLk+pLSLjPWNeKRaayfzlBPnRNDDDCgTpohqXPmzk/BL55b4QNW4PmE84HpiRQyaqXF/iZlyZimATfQ,iv:1C3y7nHbfMAyBuNIxRJl4yuYGuq8fP7NLS1j61PR3js=,tag:0H1fr5skKqENjB0A8ejAqw==,type:str]
 kettle_plan_env_config: ENC[AES256_GCM,data:GzYD/EwwdwklLL5JqEqF4Sqv8/pkeUxrwyA5Qf32lfwRV8CN4d1IApUaZFJt,iv:Gt6JvcWyT3ntIgSZ+yrs2J/8h3rz5VqRu+r37r31wBE=,tag:N0OB2fNQsOTpzjcShQZ4lA==,type:str]
 kettle_runner_key: ENC[AES256_GCM,data:Mt7TnVFWlTu/Nuz2oW56VXoR6lX60C1BIzbAKpKDsS4CRNaCEMkDUy/I46By,iv:E6f0MOr1OwfuJMpuWucrZsLxOuE7p6Va9OSGMyU4Vs8=,tag:LubsGV77WaN1DM0iyeehyQ==,type:str]
-v3x_agent_token: ENC[AES256_GCM,data:LFQq0HHW3hfzL+Q8+zk=,iv:rR3zN6ITyuFUuc12+PdOrNGv01KzLD/WoH3XwE82WwQ=,tag:fxAHewyD5xiKLzB+mtLHnw==,type:str]
-v3x_inference_token: ENC[AES256_GCM,data:WSwoiq+KWc0nR3l2gUchhNrpB95Q8w1/BQ==,iv:QBTsZYTSaH2iP7EVmUm0iAgMvd23wLLVslJp7oWh1q4=,tag:i+3FIrDREdOGE6mzQ8jJlg==,type:str]
 kettle_runner_launcher_token: ENC[AES256_GCM,data:NeW/zwzKCZL1xDua1q/vroK/kfanm/XJmh6NlRrzrC9WLLEu9VkZ3tNfFNc1vZcAKuc2Ccxgdyo=,iv:ATRgJaMRmydSjX63bMwgXj7s5mSHliWwJglLEdJIRak=,tag:F69+Au0TiFL2xWg3Q3/UEw==,type:str]
 sops:
     age:
@@ -28,8 +26,8 @@ sops:
             rUuNeZLrjZWU1XujWysSVoRAlRdMvLvGfune4boDSvQbXP0/1sjsqQ==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1qxt3zd9233z647ua2kwz37y09tressmcr6vyd4q9pfga3xnggclqeqq8fl
-    lastmodified: "2026-10-26T13:23:05Z"
-    mac: ENC[AES256_GCM,data:TO710FyK+0oES+Rosz27o6LXPtEvfflXywKZvPMIUlwKH4ydnSJ8dMnQPBu5e7HTjZyOxOtYJPiRFs2V/893rte2VwSRVNQTZzbb9R4v5C4O7+WR9YySFE5q0rhnjeSk+pJa11MxdoOUMrjYmuFi6PEQQe2O5q5YVmm3Nxf5c8g=,iv:06qZW7cWSuoP2NDma0lMzVZIcePiGijHtLrRgzdJWaw=,tag:NmKBCB1UPXE/ShMQeS6O7g==,type:str]
+    lastmodified: "2026-11-26T14:35:23Z"
+    mac: ENC[AES256_GCM,data:aVsrHHSEwjhmjx48dpL6qf22gx/RirzRUlXZDHeIfM0KAoXRx4esrmZQWPKR76loTUPQsF98zyM8SMNGpOMv2BVRggNxZYKX/CZlx0RGq6lBzaZmYHkhpjltl8PHEx+E47R95ByOGn63mR/8wHzdacdaxGgN07Tcl5SQP8UoawU=,iv:yTnVw03RYhLFhRptlYFvim0hbXpc8co9AcuGY7iue3E=,tag:05O50aSOvIZfq3tvbOv+Zw==,type:str]
     pgp:
         - created_at: "2026-10-25T21:52:25Z"
           enc: |-

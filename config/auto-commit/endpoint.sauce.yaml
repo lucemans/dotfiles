@@ -1,0 +1,21 @@
+sauce: 1
+name: auto-commit/endpoint
+commitment: sv8nWpSl2/1V98TRt1yXj1bDMzATGbgcLZl/7Q+AoGE
+facts: 5OhGK/f6lCbbRhvhRY3k9uWy0zuC9DS4YuUWtCrOb1beob/Pwc/I/k6YOWVBvDJ739BX+bUo10fXsrFsLh7/1+q1oT4zT8Nz2PG59Wf0avMkXAeJunZULBcVZw5L5zVlPGJ5eDLObsssPrsiP7OOXtHjkKsdRjj9ovjYF/mLbEKv4lwxbgNCTISWqXu9YUKJS7e/weL+cQUtxWPqESk67oYx+ElsRRqNYBLy7HhhcI7J1V/D41ju+/1D4HgfscEJkHIsU6IngtPmUqpIjKgo7mdegm+3j509moFkTSFEV0s8ZRC7w3twdyP/jNJQuh7D6rsNs6q6AgQHwlyY6vDI56aAHoBy1KrglyLGz/MsA7U
+value: ahvaLx/gg4KnB3Lr271E0xKwqknALgagT7SpUiKJsTAWS2u7cZkn5tpBrDFNxAcdWF6KQFZvBJIadVQPgy7SWdHD+JIaEl9JKElhB8/NVpOVd3ACdrU3IxsJtQjF1g5iixm68NhInjwYw1BPNc/ZPOfbb9X0zJr0yU0oc8QzAzTZHjAS8lZDJMelBXYmQWllA/uuge8bmlp9RkH59h8BtcGcgeTGWIvgHj95DtVcM3E55FDCbMzQVc/z9AvoNKQqLsdek8QJ2ipi8BdpTk0jmQlj2P9nX/Of5Ik59kTOHFcuzoeTjkCw5qEPxEV62ZdL0U1yrB6oxAwP+mHpm7J0NSVFwIW+Ekqmo3xEey7LNA4
+keys:
+  - for: admin
+    age: age138hwuu082j7xx6vy3u88nw8kjmdjky4sz4gxx9jtpe8gsmwjqdcqp3ddw8
+    wrap:
+      - X25519 GDgGaqVzr6IPXZXMS///oaXIbt94CdKaMZdxqbbhFDo aMqqM3MfWDDYVM8gjSu3+zD55vlKXtTuMfd+poP7FvY
+  - for: admin
+    pgp: 716C1889C8EBE5C434C106C4C3575672485E2CEC
+    wrap: hF4Dw1dWckheLOwSAQdAHS7fwsm3+Cf6jKCxzQ7hXZLJJ3kEgk00cjcP9h+jKBUw/+gZL9XyRyCx1Z3XSc7AE7E4UGeIx2LmDSHMyZg0zZMvmGMc4k5XnbxC16KeQtqf0jkB31O74eLFib7mYql0tI6SWMf/xt8TJJIcbJBU8czIOA51oCKeetZb7Wyh94OeuxQZFK0WUEFC6BQ
+  - for: v3x-fighter
+    age: age138hwuu082j7xx6vy3u88nw8kjmdjky4sz4gxx9jtpe8gsmwjqdcqp3ddw8
+    wrap:
+      - X25519 IigYVBdqD5ObcxCSX/PerZFky1wfVcELlkCIZHlyNU4 d3jedTPkzwZRWHt9MZvgLHY+z6mrCIB6pVJ95P9g9d0
+  - for: v3x-patch
+    age: age12saqcupqmdachjcysjf3kqmnr256zjv6hpfc0c4kyzupe3kmeuxqq9v5n8
+    wrap:
+      - X25519 n8Sa5CBa1l2FNc+ZKIg7tBk2IBfgOSapgVCCSA6jdWA fTl6yIQ5mSe7457x6Qb7blNHBAoBFRxUxsTepH8MIFg
