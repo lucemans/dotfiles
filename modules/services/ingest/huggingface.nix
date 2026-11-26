@@ -115,6 +115,7 @@ _: {
         name = "huggingface";
         title = "Hugging Face";
         kinds = ["huggingface"];
+        media = false;
       }
     ];
   };

@@ -72,6 +72,7 @@ _: {
           name = "news";
           title = "News";
           sources = ["hacker-news" "twir" "nos" "nu" "ethereum-blog" "slop-computer" "hackaday"];
+          media = false;
         }
       ];
     };

@@ -19,6 +19,7 @@ _: {
         name = "hog";
         title = "Hog Finds";
         kinds = ["trufflehog"];
+        media = false;
       }
     ];
   };

@@ -45,6 +45,7 @@ _: {
           name = "security";
           title = "Security";
           sources = ["cisa-kev" "zero-wire" "nixos-announce" "nixos-lifecycle" "postgresql-lifecycle" "linux-lifecycle"];
+          media = false;
         }
       ];
     };

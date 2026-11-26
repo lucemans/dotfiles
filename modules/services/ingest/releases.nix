@@ -92,6 +92,7 @@ _: {
           name = "selfhosted";
           title = "Self-hosted";
           kinds = ["github-releases" "home-assistant"];
+          media = false;
         }
       ];
     };
