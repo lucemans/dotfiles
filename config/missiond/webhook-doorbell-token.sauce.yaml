@@ -1,0 +1,17 @@
+sauce: 1
+name: missiond/webhook-doorbell-token
+commitment: 4VSHUbFA6lvCLBaXvtrGDQUSvZq/KG2hZaR2vzApb1E
+facts: 2IKTfSUCqtV4DKXZpWszudgQ+mvbyH/fHZ6ukivxuR8Uv3sw9Zr+QdgV+qJJpkvLA8qADuE3Z2Q8gxBTAu2tVhUrDrl1tbs74MN33A8HPBAEHARtYeoKsD2LEpzDfZ109tfEk7NThGP5PfmphLyC5xoIBVu1nCqeFaMtF6WJYDIdbvwe3BJPdHdNVfzRQvr+noTpoPreyNtxtXhKYViC4Tw6PkElOiCk4VHcz1roXSTIHIaHfAIOhh6bVGqzvDunNy7wysOis4rtc4Py9eiI46rCt/AFkIYPPpny3MA8WgQdRshZzAL84ooCIHEWv3PXJWm9CqrcQ6jKzWKncChlq3qzxHchKHSEmKVqZ8+GgJY
+value: C+Lzspzdug2iSK100LSSogI2SsqqcT/nah8lfrzW+IZGrXEYsUbLdWTlfn4xF8mW4dxiCJ/t1vGI3mo5+Ere2Tbt/jD03E0r6AUnR92GDZM/FY0prnRHeFaOjVtV2iW6hhjpieV2CF26wubAJ89158uoZ/gOVBBdYNPjN9bYQbpNZJwvfGjrdb0txiyaOCKGKCpxNAv311yccKs9KV9/iyYuPH6aa56gf22idFBgbWFeQ8HompwtEB2nVdfy4mujLdxceitJxPq49uahp8y9copJ9+xYf2ockMQ+DAOsz/3OQu+7do9ufX9MhpOmzHGQZeOsVKGvc+hQON73nu1Y9r3rCZhk67euYIztOfzHc3s
+keys:
+  - for: admin
+    age: age138hwuu082j7xx6vy3u88nw8kjmdjky4sz4gxx9jtpe8gsmwjqdcqp3ddw8
+    wrap:
+      - X25519 ZkcG0+4yRPdWM++kUcQupmbUJZUxYlR+q07vl1CKPWM CiilTbn66uf86VfDUo223lvMK4fPbGE2FyZCN06UvWw
+  - for: admin
+    pgp: 716C1889C8EBE5C434C106C4C3575672485E2CEC
+    wrap: hF4Dw1dWckheLOwSAQdAg+2DYYaRjGXb51jWV5USZpHK9YgNT4dxw2R/lw/s00owU8UF39z3bkr/mi2rg3qbTeyGSJ6zM2AFFQFLyNUceqp7opOLi1nPtMXSfv854dme0jkB6gplj9zzuvRllLpA94pEgGm8TeFsZ6S3vgK+q9ArYufEqmnGE4XxmCTOud0DqsNJ/FZ2+NqXO5A
+  - for: v3x-mission
+    age: age1qsfltp6cflrem8mzjfkavd3kadz822wcehzpsusky65zmzmcxvvsu94j7r
+    wrap:
+      - X25519 tSmT7T+X7WAANdh3m7xppTrbGdiawrIYEA/FLss7+Tg eN3rMjwhRzfRrq/Z1GT2AR+pmOupvkbj1wNWLYxmkwk

@@ -1,0 +1,17 @@
+sauce: 1
+name: launchpi/discord-token
+commitment: a6hVVclzetczfeGVlg6lMxRoPPD3QmGHSN2Zvh5pyBg
+facts: 09qS5II8nCIedT8P1PPylKu3ojFHRxNnlnuZAzznuR/hOOandvRFENVtNO3zy/o+FZTPiqbWsCrlCoFetUb65LjccMZTNlefEIidwxq6E1dHg5JZWUBifdnMP8RJYVRwR9Gvp+Fur+SWd767XthpfLwFcMi9z8tlDhS/GoWU2DYUp6kWn7r/WnyyNShy1mX9bwYILv1JBPB44Pk1Of2ww1PfFJkmADjY9s909icCXA5Fx2O2WW9a0/x1hCp9nGTF5bRcylFAGp4mZGJ/wHvqyajkL5ddi6ryI2+dWsSnJgykko3rb7X+vPXvuaBwsQSLHmBRe+CXxI1kRDuyzp+FRtc8H9I5v6scvwuTbm+MxkE
+value: VjfRmA4KwPA9FXrN1raPwwjblbBV1kr9JnzrOJduqUVG8ECNv8gHRzF4hixyy+7SD89g/z2MrFO76aDNjZ5O0/hgwEKqrlDs9FCUaYnY14IAex6rpNwa5YMTFty5QWVgU0SV3X6g2r7MW3g/eci9NdgyWjC/Dj1JwUdkoWxzoY+A99oQafQtndfhu5FYqPzNmq9YLvIxt0IWQpsMXneunDk0C0hA+NW65RP1ICG0/xFZRZlAX32AD2Zp22HH2M1nZYLVkJMKqtiLfwJ1hPaLf7vDSPkR9fE+xyJvJB352lIzVtUEdy1ShDeayXnlAWkqyYP13/OZsqRTmhJf5DatIDQ5UdCYgLiR4MjTrOvuuyo
+keys:
+  - for: admin
+    age: age138hwuu082j7xx6vy3u88nw8kjmdjky4sz4gxx9jtpe8gsmwjqdcqp3ddw8
+    wrap:
+      - X25519 oUjluBUNctUOrIJLGQ6+1YTUSzmhc/+hUtwHdPog5gU RC66c7j688C54+ZiPWVxFk1ilppWnDf9M7Ka18tsMv4
+  - for: admin
+    pgp: 716C1889C8EBE5C434C106C4C3575672485E2CEC
+    wrap: hF4Dw1dWckheLOwSAQdAEvbVo+D8s3dlHr0TYUL8e8OTf7Vj4ifyrsZJygxKs0IwqccZZFKVWoWD+ARKOCdVj3Dk8PM0Lm2pWeVh0IXWvlC80AekUFd/5hWHqjSw+ELb0jkBd+npqG6bV0B9vQ1sA9qrFVL7DRPTBeOYHFtlNg7Yz/qg8WPzm6LCdEw708KcO/crJSqkTKiaPg0
+  - for: v3x-mission
+    age: age1qsfltp6cflrem8mzjfkavd3kadz822wcehzpsusky65zmzmcxvvsu94j7r
+    wrap:
+      - X25519 P6adj+WDfN3gZxPYVP82JJECr7VSguBijdcd03H6FhE dSRe1bLEf7pBs8JyQgWA3GfiPuT8sXaPM5zcGkffm2k

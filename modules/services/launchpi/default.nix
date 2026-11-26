@@ -4,24 +4,23 @@
       inputs.launchpi.nixosModules.default
     ];
 
-    sops = {
-      secrets = {
-        launchpi_discord_token = {
-          owner = "launchpi";
-          group = "launchpi";
-          mode = "0400";
-        };
-        launchpi_hass_token = {
-          owner = "launchpi";
-          group = "launchpi";
-          mode = "0400";
-        };
-        launchpi_missiond_admin_key = {
-          owner = "launchpi";
-          group = "launchpi";
-          mode = "0400";
-        };
+    sauce = let
+      launchpi = {
+        owner = "launchpi";
+        group = "launchpi";
+        mode = "0400";
       };
+    in {
+      secrets = {
+        "launchpi/discord-token" = launchpi;
+        "launchpi/hass-token" = launchpi // {note = "A Home Assistant long-lived token.";};
+      };
+
+      templates.launchpi-missiond-admin-key =
+        launchpi
+        // {
+          content = config.sauce.placeholder."missiond/admin-key";
+        };
     };
 
     services.launchpi = {
@@ -66,14 +65,14 @@
               channel_id = "855458625220378665";
               guild_id = "819404956259057714";
               max_members = 6;
-              token.file = config.sops.secrets.launchpi_discord_token.path;
+              token.file = config.sauce.secrets."launchpi/discord-token".path;
             };
           };
           "hass.default" = {
             enabled = true;
             config = {
               url = "https://hass.v3x.sh";
-              token.file = config.sops.secrets.launchpi_hass_token.path;
+              token.file = config.sauce.secrets."launchpi/hass-token".path;
             };
           };
           "prometheus.default" = {
@@ -90,7 +89,7 @@
             display_name = "V3X Mission";
             config = {
               url = "http://0.0.0.0:3000";
-              key.file = config.sops.secrets.launchpi_missiond_admin_key.path;
+              key.file = config.sauce.templates.launchpi-missiond-admin-key.path;
             };
           };
         };

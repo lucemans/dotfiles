@@ -52,16 +52,11 @@ in {
     networking.networkmanager.enable = true;
     time.timeZone = "Europe/Amsterdam";
 
-    sops = {
-      age.keyFile = "/home/luc/.config/sops/age/keys.txt";
-      defaultSopsFile = ../../config/mission.sops.yaml;
-    };
-
     sauce = {
       recipient = "age1qsfltp6cflrem8mzjfkavd3kadz822wcehzpsusky65zmzmcxvvsu94j7r";
       adminRecipients.age = ["age138hwuu082j7xx6vy3u88nw8kjmdjky4sz4gxx9jtpe8gsmwjqdcqp3ddw8"];
       adminRecipients.pgp = ["716C1889C8EBE5C434C106C4C3575672485E2CEC"];
-      identityFile = "/home/luc/.config/sops/age/keys.txt";
+      identityFile = "/var/lib/sops-nix/key.txt";
       defaultDir = ../../config;
     };
 

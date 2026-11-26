@@ -6,35 +6,28 @@
   }: {
     imports = [inputs.missiond.nixosModules.default];
 
-    sops.secrets = {
-      missiond_admin_key = {
+    sauce.secrets = let
+      luc = {
         owner = "luc";
         mode = "0400";
       };
-      rtsp_front_door = {
-        owner = "luc";
-        mode = "0400";
-      };
-      missiond_ics_ef = {
-        owner = "luc";
-        mode = "0400";
-      };
-      missiond_ics_ef_protocol = {
-        owner = "luc";
-        mode = "0400";
-      };
-      missiond_ics_v3x = {
-        owner = "luc";
-        mode = "0400";
-      };
-      missiond_ics_personal = {
-        owner = "luc";
-        mode = "0400";
-      };
-      missiond_webhook_doorbell_token = {
-        owner = "luc";
-        mode = "0400";
-      };
+      generated =
+        luc
+        // {
+          generator = {
+            encoding = "base64url";
+            min = 64;
+            max = 128;
+          };
+        };
+    in {
+      "missiond/admin-key" = generated;
+      "missiond/webhook-doorbell-token" = generated;
+      "missiond/rtsp-front-door" = luc;
+      "missiond/ics-ef" = luc;
+      "missiond/ics-ef-protocol" = luc;
+      "missiond/ics-v3x" = luc;
+      "missiond/ics-personal" = luc;
     };
 
     services.missiond = {
@@ -42,7 +35,7 @@
       user = "luc";
       host = "0.0.0.0";
       openFirewall = false;
-      adminKeyFile = config.sops.secrets.missiond_admin_key.path;
+      adminKeyFile = config.sauce.secrets."missiond/admin-key".path;
 
       extraPackages = [
         config.programs.niri.package
@@ -90,7 +83,7 @@
           };
 
           front-door = {
-            rtsp.file = config.sops.secrets.rtsp_front_door.path;
+            rtsp.file = config.sauce.secrets."missiond/rtsp-front-door".path;
             stinger = "doorbell";
           };
         };
@@ -106,7 +99,7 @@
           };
 
           webhooks.doorbell = {
-            token.file = config.sops.secrets.missiond_webhook_doorbell_token.path;
+            token.file = config.sauce.secrets."missiond/webhook-doorbell-token".path;
             title = "Someone is at the door";
             level = "warning";
             mode = "takeover";
@@ -123,25 +116,25 @@
         calendars = {
           ef = {
             name = "EF";
-            url.file = config.sops.secrets.missiond_ics_ef.path;
+            url.file = config.sauce.secrets."missiond/ics-ef".path;
             window = "12h";
             leads = ["5m" "0s"];
           };
           ef_protocol = {
             name = "EF Protocol";
-            url.file = config.sops.secrets.missiond_ics_ef_protocol.path;
+            url.file = config.sauce.secrets."missiond/ics-ef-protocol".path;
             window = "12h";
             leads = ["5m" "0s"];
           };
           v3x = {
             name = "V3X";
-            url.file = config.sops.secrets.missiond_ics_v3x.path;
+            url.file = config.sauce.secrets."missiond/ics-v3x".path;
             window = "12h";
             leads = ["5m" "0s"];
           };
           personal = {
             name = "Personal";
-            url.file = config.sops.secrets.missiond_ics_personal.path;
+            url.file = config.sauce.secrets."missiond/ics-personal".path;
             window = "12h";
             leads = ["5m" "0s"];
           };

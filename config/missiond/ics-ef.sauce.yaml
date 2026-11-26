@@ -1,0 +1,17 @@
+sauce: 1
+name: missiond/ics-ef
+commitment: YAlSG0aWkx9t6z8M19iG66zEuqA1Lh7mvuv9+CFTSks
+facts: 6SrV+3/9A04wljkNFqzoVpFXv4qI0SGFBKEfttw1VpTd9SIvDAfOdT9r9ojK2ZE6GbtHd2P7nbg0BMG1noyUyjn7LGlQy0HDfUgNlBh5ivGZjBeWs/C4xiitcpRIBe3vy7yfOx2wZNODQTzah1xcxDGzF8YWO8KxAqQs9i4zGGR1zeHHmyRFciF/3pzpARVo36yOyhySmFLOcCvFx4eesWPdt+4XbKXZCSjDZjc+c+K7FvEaBoGm0/jDpKe2gYAe0xqUHVod01h0PFiUzxfgb4oFRsVcX331p9lvgtYTV3cci5Z0nHYkTmWozq2d1budkCinE6ndtQ/8ruXAiQoxTBd60Z4VksyiySLv6BeECYs
+value: bt/eZxiLuJbKxuBv8drcePYi6VjRmTRUFhNXqz3khp+MVXfUgh5257nKIPxS+PZ1cqKKKTepAzyTcEmdFc+OfQQa1PgusjEaoDhVTq1PJKENfbDdbAiXYJUip4QGr8bZ9tgG6/eMCAvrGcStJh1o4vocIsBNyrwtZiWZ5vQ0jc99JoC4/BGPtBAuehrNPgCMOSWGQ1qSY8XayMAOT0t3HGptOWFGJ1MVs3sX4OgcOPu25aSj50tDaxM+YfeAlXNCTbU82SsQuIthNeYAINhWOU2Tb4bNnCjhQziJdLnqjv86ANPHqGc4WSxmlGbaMsGOLgOu2NIqG9JrOio5EQFyIP6q2z3Lw8/fiQfCc7KODzg
+keys:
+  - for: admin
+    age: age138hwuu082j7xx6vy3u88nw8kjmdjky4sz4gxx9jtpe8gsmwjqdcqp3ddw8
+    wrap:
+      - X25519 Opu6NzypMwXQdIJJEelUW6m3S+mLCIZ9r6TtiW/Z1Q0 s69fYZzn2Znzx4vkzUw/wgN3N0f8qBFd2u2Gve+IyZY
+  - for: admin
+    pgp: 716C1889C8EBE5C434C106C4C3575672485E2CEC
+    wrap: hF4Dw1dWckheLOwSAQdAmzGjSC0xmdfp6pTUx/QFxzKxyILWbYth/UxUg7evBAgweBFsy8C7a3QeeeAPUuzLGqJ0CZxYPtqVzFS/EU9+ysDv39kUWw7pBlMfMqKmJ1nw0jkBF5nlP/0ySlDw1FLkFVnVrSmCz8yD1wFg+pDxQN1vxadt/USuNoJE1OwqyLO491kwg1J8s5qlvCs
+  - for: v3x-mission
+    age: age1qsfltp6cflrem8mzjfkavd3kadz822wcehzpsusky65zmzmcxvvsu94j7r
+    wrap:
+      - X25519 Jnf2l26PDDhIksEpXFnnOq20vrJRn0RBO7czNwkDbxs zpqn32x5Zdotu8s90j8fc2doaON8z3MOGpk43fieIIw
