@@ -4,21 +4,23 @@
       inputs.attic.nixosModules.atticd
     ];
 
-    sops.secrets.attic_server_token = {
+    sauce.secrets."attic/server-token" = {
+      maxLength = 16384;
+      note = "The RS256 private key of atticd, base64 encoded.";
       mode = "0400";
     };
 
-    sops.templates.atticd_env = {
+    sauce.templates.atticd_env = {
       mode = "0400";
       content = ''
-        ATTIC_SERVER_TOKEN_RS256_SECRET_BASE64=${config.sops.placeholder.attic_server_token}
+        ATTIC_SERVER_TOKEN_RS256_SECRET_BASE64=${config.sauce.placeholder."attic/server-token"}
       '';
     };
 
     services.atticd = {
       enable = true;
 
-      environmentFile = config.sops.templates.atticd_env.path;
+      environmentFile = config.sauce.templates.atticd_env.path;
 
       settings = {
         listen = "${config.v3x.address}:8082";

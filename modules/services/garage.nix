@@ -8,19 +8,40 @@
     garage = lib.getExe config.services.garage.package;
     bucket = "kaneo-uploads";
   in {
-    sops = {
+    sauce = {
       secrets = {
-        teapot_garage_rpc_secret.mode = "0400";
-        teapot_garage_kaneo_key_id.mode = "0400";
-        teapot_garage_kaneo_secret_key.mode = "0400";
+        "garage/rpc-secret" = {
+          generator = {
+            encoding = "hex";
+            bytes = 32;
+          };
+          mode = "0400";
+        };
+        "garage/kaneo-key-id" = {
+          once = {
+            encoding = "base64url";
+            min = 64;
+            max = 128;
+            prefix = "gk";
+          };
+          mode = "0400";
+        };
+        "garage/kaneo-secret-key" = {
+          once = {
+            encoding = "base64url";
+            min = 64;
+            max = 128;
+          };
+          mode = "0400";
+        };
       };
 
       templates.teapot_garage_env = {
         mode = "0400";
         content = ''
-          GARAGE_RPC_SECRET=${config.sops.placeholder.teapot_garage_rpc_secret}
-          GARAGE_DEFAULT_ACCESS_KEY=${config.sops.placeholder.teapot_garage_kaneo_key_id}
-          GARAGE_DEFAULT_SECRET_KEY=${config.sops.placeholder.teapot_garage_kaneo_secret_key}
+          GARAGE_RPC_SECRET=${config.sauce.placeholder."garage/rpc-secret"}
+          GARAGE_DEFAULT_ACCESS_KEY=${config.sauce.placeholder."garage/kaneo-key-id"}
+          GARAGE_DEFAULT_SECRET_KEY=${config.sauce.placeholder."garage/kaneo-secret-key"}
         '';
       };
     };
@@ -28,7 +49,7 @@
     services.garage = {
       enable = true;
       package = pkgs.garage_2;
-      environmentFile = config.sops.templates.teapot_garage_env.path;
+      environmentFile = config.sauce.templates.teapot_garage_env.path;
       extraEnvironment.GARAGE_DEFAULT_BUCKET = bucket;
 
       settings = {

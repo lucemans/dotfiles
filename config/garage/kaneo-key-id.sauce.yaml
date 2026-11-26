@@ -1,0 +1,17 @@
+sauce: 1
+name: garage/kaneo-key-id
+commitment: VDnobhopzFrcmSdD/LkdX4gXsWQQuPWidxFTe1L7Z08
+facts: fbi43dt7Uz/nbPDvHR5N3YMf5cszG14xzxxuj+eHEhHwOwAMNlvaD/RoAAp588U4ai0CrsmBSGbXUwSP2RpaR0pa0XydfA37ccvXqhsiXViV+KtkKq4RHtvQlcDWNjBt1sTY1GrgBLq909Cg9nIxc/oYq/+kiqIX94hNFWEgzO7Z/X+8ZYE9f5iGRfbylGtfLtq7qjwOA6TI3DstsjjYBR5nCg0VHHL0vK7Zx9YjxF10AFNwW14q0H41bRTlqu6KTp7moC/12ZFFJtic5MDa2dFVFSj+WeWholjdsem9KZQtYgfrm8CBa8EWzd5cuFP4o0A+/a+Bh78SnAkOHGd+qOogK9USMF/UG3ec/c9eiJ8
+value: 9lHy7ycHRF9IM+KmPlPh397rZCzRzfmn+gUQK5gfxwilGzleJ3+IG8EXd8xcpNq1CdjIKruECTlCbQkHvDfmm6y3dEnKMTW+xbbepwr/iS1bRx3OK8KzaiI4Enofi0IeCaAAFGlLXHEeDNgAgw7Ez6LSxbf+FLf3jRwMKL9B+n/Cp5nncze3uf2AEh0Wr1qgh2Tf6xbkr9depbfCBVtSEJRev928oRX2jh7KZX9JEC6/BdeJ/FxlnLPGbFvIWmUxWACpVERNYiPIZ5AmZGv6P0Np9NOB+i0Dr6KlhGva7O2p6/Of8HwSWPvUd0Wej2yi/BmH2C8G90CsHedCM0JJRGhj8eCbc81wl1tM1ZxmZvM
+keys:
+  - for: admin
+    age: age138hwuu082j7xx6vy3u88nw8kjmdjky4sz4gxx9jtpe8gsmwjqdcqp3ddw8
+    wrap:
+      - X25519 SkUr/exbS3sx6AmfT8I7TdO9p7ANg8fL0aV+BXKSyCs xnBkwWkb3KCVrVX3tbbSLTWzYvMCXbsWg23UkAtHC1I
+  - for: admin
+    pgp: 716C1889C8EBE5C434C106C4C3575672485E2CEC
+    wrap: hF4Dw1dWckheLOwSAQdAxf2LWVEU8261w47VxWRs05nVBfuh5pAbnAVMuH7xfEQw7UnpIHKR22gUNP4B3XO1x6HYKzmn+2066BzaMbpN/a72eXvIHEJBr0ltDqZGNre70jkBzWRMadLAOOcBPLD3yjZGJWSntcJ4FSTzvQ/9RWmJPVnHOqP2Sh3iyxhuCumJI0Y27G2lIWe5L94
+  - for: v3x-teapot
+    age: age17w63cmtlu9jvh7sr3ru6stn2mkjgcjfksnxcnsxj47akdc88gq6qytsv86
+    wrap:
+      - X25519 UIT6t02yCPbIU76mMZb5yL1I0yBmGZjIsJzzYZnt5VQ wBZrExv1TI37HWWy6/Rns+FHbQyDRmVqyW+Tbrmpz84

@@ -5,18 +5,23 @@ _: {
     lib,
     ...
   }: {
-    sops.secrets."searxng-secret-key" = {
+    sauce.secrets."searxng/secret-key" = {
+      generator = {
+        encoding = "base64url";
+        min = 64;
+        max = 128;
+      };
       owner = "searx";
       group = "searx";
       mode = "0400";
     };
 
-    sops.templates."searxng.env" = {
+    sauce.templates."searxng.env" = {
       owner = "searx";
       group = "searx";
       mode = "0400";
       content = ''
-        SEARXNG_SECRET=${config.sops.placeholder."searxng-secret-key"}
+        SEARXNG_SECRET=${config.sauce.placeholder."searxng/secret-key"}
       '';
     };
 
@@ -26,7 +31,7 @@ _: {
       redisCreateLocally = true;
       openFirewall = false;
 
-      environmentFile = config.sops.templates."searxng.env".path;
+      environmentFile = config.sauce.templates."searxng.env".path;
 
       settings = {
         general = {
@@ -72,7 +77,7 @@ _: {
         server = {
           bind_address = config.v3x.address;
           port = 8888;
-          secret_key = config.sops.secrets."searxng-secret-key".path;
+          secret_key = config.sauce.secrets."searxng/secret-key".path;
         };
         engines = lib.mapAttrsToList (name: value: {inherit name;} // value) {
           "duckduckgo".disabled = true;
