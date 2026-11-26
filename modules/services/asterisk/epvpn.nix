@@ -12,18 +12,18 @@
 in {
   _module.args = {inherit epvpn_nets;};
 
-  sops.secrets = {
-    asterisk_epvpn_extension = {
+  sauce.secrets = {
+    "asterisk/epvpn-extension" = {
       owner = "asterisk";
       group = "asterisk";
     };
-    asterisk_epvpn_password = {
+    "asterisk/epvpn-password" = {
       owner = "asterisk";
       group = "asterisk";
     };
   };
 
-  sops.templates.asterisk-epvpn = {
+  sauce.templates.asterisk-epvpn = {
     owner = "asterisk";
     group = "asterisk";
     mode = "0400";
@@ -31,16 +31,16 @@ in {
       [epvpn-auth]
       type=auth
       auth_type=userpass
-      username=${config.sops.placeholder.asterisk_epvpn_extension}
-      password=${config.sops.placeholder.asterisk_epvpn_password}
+      username=${config.sauce.placeholder."asterisk/epvpn-extension"}
+      password=${config.sauce.placeholder."asterisk/epvpn-password"}
 
       [epvpn-registration]
       type=registration
       transport=transport-tls
       outbound_auth=epvpn-auth
       server_uri=sip:${proxy}:5061
-      client_uri=sip:${config.sops.placeholder.asterisk_epvpn_extension}@${proxy}
-      contact_user=${config.sops.placeholder.asterisk_epvpn_extension}
+      client_uri=sip:${config.sauce.placeholder."asterisk/epvpn-extension"}@${proxy}
+      contact_user=${config.sauce.placeholder."asterisk/epvpn-extension"}
       expiration=120
       retry_interval=60
       forbidden_retry_interval=600
@@ -60,7 +60,7 @@ in {
       aors=epvpn-aor
       outbound_auth=epvpn-auth
       identify_by=ip
-      from_user=${config.sops.placeholder.asterisk_epvpn_extension}
+      from_user=${config.sauce.placeholder."asterisk/epvpn-extension"}
       from_domain=${proxy}
       deny=0.0.0.0/0
       ${lib.concatMapStringsSep "\n" (net: "permit=${net}") epvpn_nets}

@@ -16,19 +16,19 @@
 in {
   _module.args = {inherit signaling_nets;};
 
-  sops.secrets.sip_trunk_host = {
+  sauce.secrets."asterisk/trunk-host" = {
     owner = "asterisk";
     group = "asterisk";
   };
 
-  sops.templates.asterisk-pjsip = {
+  sauce.templates.asterisk-pjsip = {
     owner = "asterisk";
     group = "asterisk";
     mode = "0400";
     content = ''
       [trunk-aor]
       type=aor
-      contact=sip:${config.sops.placeholder.sip_trunk_host}:5061
+      contact=sip:${config.sauce.placeholder."asterisk/trunk-host"}:5061
       qualify_frequency=60
       qualify_timeout=5
 
@@ -38,7 +38,7 @@ in {
       context=from-trunk
       aors=trunk-aor
       identify_by=ip
-      from_domain=${config.sops.placeholder.sip_trunk_host}
+      from_domain=${config.sauce.placeholder."asterisk/trunk-host"}
       disallow=all
       allow=ulaw
       allow=alaw

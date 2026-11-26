@@ -16,18 +16,22 @@
     ${lib.concatMapStringsSep "\n" (net: "permit=${net}") phone_sources}
   '';
 in {
-  sops.secrets = {
-    asterisk_p1_password = {
+  sauce.secrets = let
+    phone = {
+      generator = {
+        encoding = "base64url";
+        min = 64;
+        max = 128;
+      };
       owner = "asterisk";
       group = "asterisk";
     };
-    asterisk_p2_password = {
-      owner = "asterisk";
-      group = "asterisk";
-    };
+  in {
+    "asterisk/p1-password" = phone;
+    "asterisk/p2-password" = phone;
   };
 
-  sops.templates.asterisk-auth = {
+  sauce.templates.asterisk-auth = {
     owner = "asterisk";
     group = "asterisk";
     mode = "0440";
@@ -36,12 +40,12 @@ in {
       type = auth
       auth_type = userpass
       username = 1001
-      password = ${config.sops.placeholder.asterisk_p1_password}
+      password = ${config.sauce.placeholder."asterisk/p1-password"}
       [1002-auth]
       type = auth
       auth_type = userpass
       username = 1002
-      password = ${config.sops.placeholder.asterisk_p2_password}
+      password = ${config.sauce.placeholder."asterisk/p2-password"}
     '';
   };
 
@@ -66,8 +70,8 @@ in {
     protocol=udp
     bind=0.0.0.0:5060
 
-    #include "${config.sops.templates.asterisk-pjsip.path}"
-    #include "${config.sops.templates.asterisk-epvpn.path}"
+    #include "${config.sauce.templates.asterisk-pjsip.path}"
+    #include "${config.sauce.templates.asterisk-epvpn.path}"
 
     [1001]
     type=aor
@@ -113,6 +117,6 @@ in {
     rtp_timeout=60
     rtp_timeout_hold=300
 
-    #include "${config.sops.templates.asterisk-auth.path}"
+    #include "${config.sauce.templates.asterisk-auth.path}"
   '';
 }

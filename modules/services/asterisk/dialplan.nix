@@ -22,35 +22,31 @@
 
   allowedPatterns = dutchPatterns ++ lib.concatMap foreignPatterns allowedForeignPrefixes;
 in {
-  sops.secrets = {
-    asterisk_p0_number = {
+  sauce.secrets = let
+    number = {
       owner = "asterisk";
       group = "asterisk";
     };
-    asterisk_p1_number = {
-      owner = "asterisk";
-      group = "asterisk";
-    };
-    asterisk_p2_number = {
-      owner = "asterisk";
-      group = "asterisk";
-    };
+  in {
+    "asterisk/p0-number" = number;
+    "asterisk/p1-number" = number;
+    "asterisk/p2-number" = number;
   };
 
-  sops.templates.asterisk-numbers = {
+  sauce.templates.asterisk-numbers = {
     owner = "asterisk";
     group = "asterisk";
     mode = "0400";
     content = ''
       [globals]
-      P0_NUMBER=${config.sops.placeholder.asterisk_p0_number}
-      P1_NUMBER=${config.sops.placeholder.asterisk_p1_number}
-      P2_NUMBER=${config.sops.placeholder.asterisk_p2_number}
+      P0_NUMBER=${config.sauce.placeholder."asterisk/p0-number"}
+      P1_NUMBER=${config.sauce.placeholder."asterisk/p1-number"}
+      P2_NUMBER=${config.sauce.placeholder."asterisk/p2-number"}
     '';
   };
 
   services.asterisk.confFiles."extensions.conf" = ''
-    #include "${config.sops.templates.asterisk-numbers.path}"
+    #include "${config.sauce.templates.asterisk-numbers.path}"
 
     [from-trunk]
     exten => _+X.,1,NoOp(Incoming ''${EXTEN} from ''${CALLERID(num)})
