@@ -3,16 +3,18 @@
   pkgs,
   ...
 }: {
-  sops.secrets = {
-    asterisk_ntfy_url = {
+  sauce.read = ["ntfy/asterisk/token"];
+
+  sauce.secrets = {
+    "asterisk/ntfy-url" = {
       owner = "asterisk";
       group = "asterisk";
     };
-    asterisk_ntfy_token = {
+    "ntfy/asterisk/token" = {
       owner = "asterisk";
       group = "asterisk";
     };
-    asterisk_ntfy_topic = {
+    "asterisk/ntfy-topic" = {
       owner = "asterisk";
       group = "asterisk";
     };
@@ -27,9 +29,9 @@
     caller="''${1:-unknown}"
     recording="''${2:-}"
 
-    read -r url < ${config.sops.secrets.asterisk_ntfy_url.path} || :
-    read -r token < ${config.sops.secrets.asterisk_ntfy_token.path} || :
-    read -r topic < ${config.sops.secrets.asterisk_ntfy_topic.path} || :
+    read -r url < ${config.sauce.secrets."asterisk/ntfy-url".path} || :
+    read -r token < ${config.sauce.secrets."ntfy/asterisk/token".path} || :
+    read -r topic < ${config.sauce.secrets."asterisk/ntfy-topic".path} || :
 
     if [ -s "$recording" ]; then
       set -- -H "Title: Voicemail from $caller" \

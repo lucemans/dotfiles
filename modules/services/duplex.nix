@@ -7,6 +7,10 @@ in {
 
     sauce.secrets = {
       "duplex/server-key" = {
+        once = {
+          encoding = "raw";
+          bytes = 32;
+        };
         note = "encryption key";
       };
       "duplex/telegram-app" = {

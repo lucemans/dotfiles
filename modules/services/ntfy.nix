@@ -13,15 +13,24 @@ in {
     lib,
     ...
   }: let
-    inherit (config.sops) placeholder;
+    inherit (config.sauce) placeholder;
     publisherNames = lib.attrNames publishers;
     userNames = [reader] ++ publisherNames;
 
-    hash = name: "ntfy_hash_${name}";
-    token = name: "ntfy_token_${name}";
+    hash = name: "ntfy/${name}/hash";
+    token = name: "ntfy/${name}/token";
   in {
-    sops = {
-      secrets = lib.genAttrs (map hash userNames ++ map token publisherNames) (_: {});
+    sauce = {
+      secrets =
+        lib.genAttrs (map hash userNames) (_: {note = "bcrypt hash";})
+        // lib.genAttrs (map token publisherNames) (_: {
+          generator = {
+            encoding = "base64url";
+            min = 32;
+            max = 32;
+            prefix = "tk_";
+          };
+        });
 
       templates.ntfy-env = {
         restartUnits = ["ntfy-sh.service"];
@@ -36,7 +45,7 @@ in {
 
     services.ntfy-sh = {
       enable = true;
-      environmentFile = config.sops.templates.ntfy-env.path;
+      environmentFile = config.sauce.templates.ntfy-env.path;
       settings = {
         base-url = "https://${services.ntfy.name}";
         listen-http = "${config.v3x.address}:2586";
