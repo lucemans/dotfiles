@@ -5,9 +5,14 @@ in {
   flake.nixosModules.duplex = {config, ...}: {
     imports = [inputs.duplex.nixosModules.default];
 
-    sops.secrets = {
-      duplex_server_key = {};
-      duplex_telegram_app.restartUnits = ["duplex-server.service"];
+    sauce.secrets = {
+      "duplex/server-key" = {
+        note = "encryption key";
+      };
+      "duplex/telegram-app" = {
+        note = "api_id & api_hash";
+        restartUnits = ["duplex-server.service"];
+      };
     };
 
     v3x.backup.paths = ["/var/lib/duplex-server"];
@@ -16,8 +21,8 @@ in {
       enable = true;
       listen = "${config.v3x.address}:8472";
       trustedProxies = [hosts.${hub}.address];
-      serverKeyFile = config.sops.secrets.duplex_server_key.path;
-      telegram.appFile = config.sops.secrets.duplex_telegram_app.path;
+      serverKeyFile = config.sauce.secrets."duplex/server-key".path;
+      telegram.appFile = config.sauce.secrets."duplex/telegram-app".path;
       alsoOffer = ["signal"];
     };
 

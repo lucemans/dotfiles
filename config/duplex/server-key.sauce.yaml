@@ -1,0 +1,17 @@
+sauce: 1
+name: duplex/server-key
+commitment: 9MEMwTT1/3nJ7BN/DBJbD4YmuCJvBEAQkG6YvH3LKkw
+facts: 0/9pC8B9ciJe9ExfJ+E4YhsvCFHlgSITuoLtJDljd2vCrRZA6A2ZnLJ6rc8UJGjAff7I28hBsxg4+uj2bt8o2/IHECXaSUTzqOSqdDY9/Q760B5j+UyvWmUkCfevrpnur5DGx6RcNydV5g6nb/WoFY/VlX+ZZVBWJLAQ+SuMwPX52w1r3mlvb52iER3wSpnEhjq4xo4balxgnFTlNagSn55qn7qA8V8jGuSVGTGllpr9ximK7ibYoHNYxNX4ecFAdv4oxCeNQI62Kjpi1Ven+Vtv8Sq9b5Tsh217sU3spVw1NLYy3fDYkBFbtq4q/Lcl36UlqJnw8IgpvjRLDOy5B/BepO092hGNCRe7bbPEz74
+value: 3/tQ/4qsvqgJYS061Wd+ybcw410jjpxkyUBa0eK0tn8okWSUS5PrC1Quei3NTMpjeb75It4uQZdOUhLXkVs9vuC4mnl6s6UU+hOvrG1TEEsYbaz0qA9GCjKzVDqjFJ9TpYzvRyqmcdTPEOqsCpHW4+pV5dB8UcJ7bRUynwORcbVBsenafptaFOyM8lWH0mmXbhErThPzOLSN5Bd32ddV0DgjVBqNo3tHTG65wl0cxjftdB+/aArhPVijkTgTx3K0oTf9cBIkD5Mhj2X7RQejipi2OBAXnxYOt9S5GNq9rl1OpUwhtUDhIwWJjIgDZrA1Wgv25nEJSv371AEKauP+BqI4YHjqEuptdBrscBmHrfE
+keys:
+  - for: admin
+    age: age138hwuu082j7xx6vy3u88nw8kjmdjky4sz4gxx9jtpe8gsmwjqdcqp3ddw8
+    wrap:
+      - X25519 t7Tjt0xyO0C3Oer/EUAu8mg8YbFvr158jNSAjlwm1G8 i6MS9JV5PnpIK+O2rqaZxbnWjbnuOCEe4EpgKqcfQy0
+  - for: admin
+    pgp: 716C1889C8EBE5C434C106C4C3575672485E2CEC
+    wrap: hF4Dw1dWckheLOwSAQdANu8MwKGexsXxotMmwl2ps4+1lw0BjFqDmsWvujcoxTYwQkvmR5GaAq1a5XGqOdqXbkyg3sE01YfwZIrMXNWo8RKdUjZTK9Wji3uq9rFUlLEJ0jkBh4sk0Am2SY1wMSbEkdDXfrhwzrobFLWGJfKjjiOYYg15x12M1aPp0NChKnvTzxbpf6nUdi5x9Ws
+  - for: v3x-watch
+    age: age1n7jujacv5qkqnsp45pl69wppun0j5exntvzg9nk5q88unal70ynq60wm9u
+    wrap:
+      - X25519 73pknhSCwsZ/wbXTxfn5SMjq3pgbehEgqDRidAeC9Hc PbNN+qDYrSs9ayTyVwUavrECnCUtTaKlAWWayYTNQnw

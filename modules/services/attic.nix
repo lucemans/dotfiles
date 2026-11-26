@@ -5,7 +5,6 @@
     ];
 
     sauce.secrets."attic/server-token" = {
-      maxLength = 16384;
       note = "The RS256 private key of atticd, base64 encoded.";
       mode = "0400";
     };
