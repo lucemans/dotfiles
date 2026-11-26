@@ -18,6 +18,7 @@ _: {
       self.nixosModules.ntfy
       self.nixosModules.duplex
       self.nixosModules.dmn
+      self.nixosModules.radicale
       self.nixosModules.backup
     ];
 
@@ -115,6 +116,12 @@ _: {
             parent.mode = "0700";
           }
           "/var/lib/postfix"
+          {
+            directory = "/var/lib/radicale";
+            user = "radicale";
+            group = "radicale";
+            mode = "0750";
+          }
           {
             directory = "/var/lib/redis-rspamd";
             user = "redis-rspamd";

@@ -24,6 +24,7 @@
     ./duplex.nix
     ./dmn.nix
     ./music-assistant.nix
+    ./radicale.nix
     ./mail
   ];
 }

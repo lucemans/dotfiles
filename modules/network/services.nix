@@ -112,6 +112,13 @@ in {
       upstream = "${hosts.v3x-watch.address}:8222";
       access = [];
     };
+    dav = {
+      name = "dav.${zone}";
+      title = "Contacts";
+      icon = "radicale";
+      upstream = "${hosts.v3x-watch.address}:5232";
+      access = [];
+    };
     agent = {
       name = "agent.${zone}";
       title = "Inference Proxy";
@@ -305,7 +312,7 @@ in {
     }
     {
       title = "Infrastructure";
-      services = ["auth" "bit" "cache" "files"];
+      services = ["auth" "bit" "dav" "cache" "files"];
     }
   ];
 }
