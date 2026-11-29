@@ -27,12 +27,18 @@ Make it happen. Make it good.
 Write it maintainable.
 
 **verify** check your work.
-Write 1 test, clean up 3.
+"Write 1 test, clean up or remove 3" (not literal advice).
+Be mindful of the test suite, improve existing tests over introducing new ones.
+
+**self-review** be ahead of the peer-reviewer.
+Review your own work, use /review catch reasons for instant-rejection (comments, rule breaks, etc) early & work them out at this stage.
 
 **record** before and afters, animations, experience changes.
 State assertion diff that this change makes, show evidence.
 State impact, blast-radius, and potentially affected or related work.
 State deferred work any why.
+
+**checkpoint**
 
 **rebase** observe other open prs, where does this slot in?
 Rebase a-top of related or overlapping work, merge trains, or trunks.
@@ -40,6 +46,8 @@ Staying up-to-date strategically is crucial and reduces unecessary "rebase again
 
 **review** a peer agent reviews your work.
 Handle feedback, make appropriate changes, stay in scope.
+
+**return to checkpoint** if the last revision has not been re-reviewed, or the branch has gone stale.
 
 **maintainer review** maintainer reviews completed work
 If all looks good, diff is as expected, and conditions are met work is merged.
