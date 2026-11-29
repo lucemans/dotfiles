@@ -393,16 +393,16 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1795539328,
-        "narHash": "sha256-Uo+WS6jfJOG9Ai+RehQssrcxdbQatWdfPSbZdQsmatg=",
-        "ref": "refs/tags/v0.0.5",
-        "rev": "36e4d749b97d5a4f4aa400ae727493a2197fff02",
-        "revCount": 238,
+        "lastModified": 1795967171,
+        "narHash": "sha256-8/Mlwjz6DScIwmakpERFaRk1dNHQ/ZLVwl5tTFVAEEo=",
+        "ref": "refs/tags/v0.0.6",
+        "rev": "bd4d0c78ca2201409f68c746f21c08a8c6b74351",
+        "revCount": 268,
         "type": "git",
         "url": "ssh://git@100.127.0.11:2222/v3xlabs/duplex.git"
       },
       "original": {
-        "ref": "refs/tags/v0.0.5",
+        "ref": "refs/tags/v0.0.6",
         "type": "git",
         "url": "ssh://git@100.127.0.11:2222/v3xlabs/duplex.git"
       }

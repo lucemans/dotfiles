@@ -27,7 +27,7 @@ in {
       trustedProxies = [hosts.${hub}.address];
       serverKeyFile = config.sauce.secrets."duplex/server-key".path;
       telegram.appFile = config.sauce.secrets."duplex/telegram-app".path;
-      alsoOffer = ["signal"];
+      alsoOffer = ["signal" "whatsapp"];
     };
 
     systemd.services.duplex-server = {
