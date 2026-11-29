@@ -3,5 +3,6 @@
 
   outputs = _: {
     nixosModules.pirateship = {};
+    lib.mediabusModels = {};
   };
 }

@@ -371,11 +371,11 @@
     },
     "dotfiles-private": {
       "locked": {
-        "lastModified": 1795050509,
-        "narHash": "sha256-z9dXZlU3lZYVrxcjboGlfq4/WgD+Tczxz8X+YoaNaoY=",
+        "lastModified": 1795925240,
+        "narHash": "sha256-1Dv8vWbOUXynEF0nTxdk7ljv5YQ3Nq1Q1ZPjWLdEWFw=",
         "ref": "refs/heads/master",
-        "rev": "dc3fda25da21f82f5313e4f1543d0106068df6f3",
-        "revCount": 12,
+        "rev": "60b870374b932eb7adc1e0a6aac2305a42c4eb01",
+        "revCount": 13,
         "type": "git",
         "url": "ssh://git@100.127.0.11:2222/lucemans/dotfiles-private.git"
       },
