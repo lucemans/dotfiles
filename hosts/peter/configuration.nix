@@ -65,7 +65,12 @@
       isNormalUser = true;
       description = "Peter Hissink";
       extraGroups = ["networkmanager" "wheel"];
-      packages = [pkgs.kdePackages.kate];
+      packages = with pkgs; [
+        kdePackages.kate
+        libreoffice-qt
+        hunspellDicts.nl_NL
+        hunspellDicts.en_US
+      ];
     };
 
     home-manager = {
