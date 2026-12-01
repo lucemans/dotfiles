@@ -80,5 +80,9 @@ in {
       publicKey = "RzPKF2SxsBa5r6AiGoRO/RhT0jrifdeawSwSKtGxWyQ=";
       address = "100.127.10.25";
     };
+    v3x-peter = {
+      publicKey = "i4upDF4Qtb9jEnNH+pr9gju+7WJytTjxQGDiVNmevDY=";
+      address = "100.127.10.26";
+    };
   };
 }

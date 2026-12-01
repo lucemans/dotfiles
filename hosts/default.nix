@@ -4,6 +4,7 @@
     ./mediabus
     ./mission
     ./patch
+    ./peter
     ./teapot
     ./pink
     ./point

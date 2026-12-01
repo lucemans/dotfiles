@@ -1,0 +1,89 @@
+{inputs, ...}: {
+  flake.nixosModules.peter = {
+    self,
+    config,
+    lib,
+    pkgs,
+    ...
+  }: {
+    imports = [
+      inputs.home-manager.nixosModules.home-manager
+      self.nixosModules.peripheral
+      self.nixosModules.wireguard
+      self.nixosModules.dns
+    ];
+
+    boot.loader = {
+      systemd-boot.enable = true;
+      efi.canTouchEfiVariables = true;
+    };
+
+    networking.hostName = "v3x-peter";
+    networking.networkmanager.enable = true;
+
+    time.timeZone = "Europe/Amsterdam";
+
+    i18n.defaultLocale = "en_US.UTF-8";
+    i18n.extraLocaleSettings = lib.genAttrs [
+      "LC_ADDRESS"
+      "LC_IDENTIFICATION"
+      "LC_MEASUREMENT"
+      "LC_MONETARY"
+      "LC_NAME"
+      "LC_NUMERIC"
+      "LC_PAPER"
+      "LC_TELEPHONE"
+      "LC_TIME"
+    ] (_: "nl_NL.UTF-8");
+
+    services.xserver = {
+      enable = true;
+      xkb = {
+        layout = "nl";
+        variant = "us";
+      };
+    };
+    console.keyMap = "nl";
+
+    services.desktopManager.plasma6.enable = true;
+    services.displayManager.sddm.enable = true;
+
+    services.pulseaudio.enable = false;
+    security.rtkit.enable = true;
+    services.pipewire = {
+      enable = true;
+      alsa.enable = true;
+      alsa.support32Bit = true;
+      pulse.enable = true;
+    };
+
+    services.printing.enable = true;
+
+    programs.firefox.enable = true;
+
+    users.users.peter = {
+      isNormalUser = true;
+      description = "Peter Hissink";
+      extraGroups = ["networkmanager" "wheel"];
+      packages = [pkgs.kdePackages.kate];
+    };
+
+    home-manager = {
+      useGlobalPkgs = true;
+      useUserPackages = true;
+      backupFileExtension = "backup";
+      users.peter = {
+        imports = [self.homeModules.chromium];
+        home.stateVersion = config.system.stateVersion;
+        xdg.mimeApps.enable = true;
+        v3x.chromium.extensions = [
+          "ublockOrigin"
+          "sponsorblock"
+          "iStillDontCareAboutCookies"
+        ];
+      };
+    };
+
+    system.stateVersion = "26.05";
+  };
+}
