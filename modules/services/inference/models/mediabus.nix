@@ -975,8 +975,10 @@
         Type = "exec";
         RemainAfterExit = true;
         CacheDirectory = "llama-models-fetch";
+        IPAccounting = true;
         ExecStart = lib.getExe (import ../engine/model-fetch.nix {
             inherit lib pkgs;
+            systemd = config.systemd.package;
             tokenFile = config.sauce.secrets."huggingface/token".path;
           }
           modelFiles);
