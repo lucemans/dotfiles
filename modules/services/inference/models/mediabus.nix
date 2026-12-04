@@ -1063,8 +1063,12 @@
       inherit pkgs clones;
       dir = modelsDir;
     };
+    ben3 = import ../image/ben3.nix {
+      inherit pkgs;
+      dir = modelsDir;
+    };
 
-    modelFiles = served.files ++ [fish.file qwen3Tts.file haru.file] ++ zonos.files;
+    modelFiles = served.files ++ [fish.file qwen3Tts.file haru.file] ++ ben3.files ++ zonos.files;
   in {
     sauce.secrets."huggingface/token".note = "A read-only fine-grained Hugging Face token with access to the gated repos of llama-models-fetch.";
 
@@ -1126,6 +1130,7 @@
             "fish-drama3" = fish.swap;
             "qwen3-tts" = qwen3Tts.swap;
             "haru-4b" = haru.swap;
+            "ben3" = ben3.swap;
           }
           // zonos.swap;
 
@@ -1165,6 +1170,7 @@
             "suggester"
             "whisper-large-v3-turbo"
             "qwen3-tts"
+            "ben3"
           ];
         };
 

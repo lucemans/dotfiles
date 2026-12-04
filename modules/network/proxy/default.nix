@@ -100,6 +100,11 @@ in {
               rewrite * /upstream/haru-4b/v1/models
               reverse_proxy ${services.llamaMediabus.upstream}
             }''
+        ''
+          handle /v1/images/background-removal {
+              rewrite * /upstream/ben3/v1/images/background-removal
+              reverse_proxy ${services.llamaMediabus.upstream}
+            }''
         "reverse_proxy /v1/* ${svc.upstream}"
         "root * ${sites.${key}}"
         "try_files {path} /index.html"
