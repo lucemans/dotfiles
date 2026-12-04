@@ -23,6 +23,16 @@ let
       };
       patches = [];
     };
+    "v1.1.1" = {
+      version = "1.1.1";
+      src = {
+        owner = "ggml-org";
+        repo = "llama.cpp";
+        tag = "v1.1.1";
+        hash = "sha256-TbaztJwADE4M3BsdAQ/tz44UuzHWDRU6uWZWInzjgLw=";
+      };
+      patches = [];
+    };
   };
 in
   {

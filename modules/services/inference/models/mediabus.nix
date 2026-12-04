@@ -43,6 +43,39 @@
           ttl = 900;
           concurrencyLimit = 2;
         };
+        "qwen4-35b-a3b" = {
+          litellm.model_info = {
+            input_cost_per_token = 0.0000002;
+            mode = "chat";
+            output_cost_per_token = 0.0000002;
+          };
+          llama-cpp = "v1.1.1";
+          weights = {
+            repo = "unsloth/Qwen4-35B-A3B-GGUF";
+            rev = "85a51187d937d87d799be9a10fa30732ee31432c";
+            files = {
+              "UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf" = "c70ce391c1a6bb464837e52c5c5648292cb48b7ab38fb01b2238ed0676b97cb8";
+              "UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf" = "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4";
+            };
+          };
+          args = [
+            "--split-mode layer"
+            "--ctx-size 98304"
+            "--flash-attn on"
+            "--cache-type-k q4_0"
+            "--cache-type-v q4_0"
+            "--jinja"
+            "--temp 1.0"
+            "--top-p 0.95"
+            "--top-k 20"
+            "--min-p 0.0"
+            "--presence-penalty 0.0"
+            "--repeat-penalty 1.0"
+            "--parallel 1"
+          ];
+          ttl = 900;
+          concurrencyLimit = 2;
+        };
         "qwen3-8b-dflash" = {
           weights = {
             repo = "ggml-org/Qwen3-8B-GGUF";
@@ -1023,6 +1056,7 @@
             [
               "fish-drama3"
               "qwen3.6-35b-a3b"
+              "qwen4-35b-a3b"
               "flint-1"
               "flint-1.1"
               "nanbeige4.3-33b"
