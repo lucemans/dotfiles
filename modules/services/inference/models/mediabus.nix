@@ -369,6 +369,11 @@
             "--ubatch-size 2048"
           ];
         };
+        "clipstral".litellm.model_info = {
+          input_cost_per_token = 0.00000005;
+          mode = "embedding";
+          output_cost_per_token = 0.00000005;
+        };
         "zeta-2.1" = {
           litellm.model_info = {
             input_cost_per_token = 0.00000002;
@@ -1067,8 +1072,12 @@
       inherit pkgs;
       dir = modelsDir;
     };
+    clipstral = import ../embedding/clipstral.nix {
+      inherit pkgs;
+      dir = modelsDir;
+    };
 
-    modelFiles = served.files ++ [fish.file qwen3Tts.file haru.file] ++ ben3.files ++ zonos.files;
+    modelFiles = served.files ++ [fish.file qwen3Tts.file haru.file] ++ ben3.files ++ zonos.files ++ clipstral.files;
   in {
     sauce.secrets."huggingface/token".note = "A read-only fine-grained Hugging Face token with access to the gated repos of llama-models-fetch.";
 
@@ -1131,6 +1140,7 @@
             "qwen3-tts" = qwen3Tts.swap;
             "haru-4b" = haru.swap;
             "ben3" = ben3.swap;
+            "clipstral" = clipstral.swap;
           }
           // zonos.swap;
 
@@ -1171,6 +1181,7 @@
             "whisper-large-v3-turbo"
             "qwen3-tts"
             "ben3"
+            "clipstral"
           ];
         };
 
