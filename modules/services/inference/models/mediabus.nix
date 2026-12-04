@@ -720,7 +720,37 @@
             files."Mainline_Support/Inkling-2-Mini-UD-Q4_K_XL.gguf_file" = "e64276656f072e9b2197a61723667cbdb71da66a716ffd966e572c21088f3cd3";
           };
           args = [
+            "--gpu-layers all"
             "--split-mode layer"
+            "--ctx-size 65536"
+            "--flash-attn on"
+            "--jinja"
+            "--parallel 1"
+            "--temp 1.0"
+            "--top-p 1.0"
+            "--top-k 0"
+            "--min-p 0"
+            "--no-webui"
+          ];
+          ttl = 900;
+          concurrencyLimit = 2;
+        };
+        "inkling-2-mini-gsq" = {
+          litellm.model_info = {
+            input_cost_per_token = 0.0000002;
+            mode = "chat";
+            output_cost_per_token = 0.0000002;
+          };
+          llama-cpp = "b12611";
+          weights = {
+            repo = "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF";
+            rev = "f0da1097633dd7c2f5733e4077cff861be122245";
+            files."Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf" = "8a3515374c3cd9b65a1677b17e805bb1e32df8e98756e5f0d2fe1837d62aa4cb";
+          };
+          args = [
+            "--gpu-layers all"
+            "--split-mode none"
+            "--main-gpu 0"
             "--ctx-size 65536"
             "--flash-attn on"
             "--jinja"
@@ -748,7 +778,8 @@
             gated = true;
           };
           args = [
-            "--split-mode layer"
+            "--gpu-layers all"
+            "--split-mode none"
             "--ctx-size 65536"
             "--flash-attn on"
             "--jinja"
@@ -756,6 +787,37 @@
             "--temp 1.0"
             "--top-p 1.0"
             "--top-k 0"
+            "--min-p 0"
+            "--no-webui"
+          ];
+          ttl = 900;
+          concurrencyLimit = 2;
+        };
+        "orcacyber-nano-1.0" = {
+          litellm.model_info = {
+            input_cost_per_token = 0.0000002;
+            mode = "chat";
+            output_cost_per_token = 0.0000002;
+          };
+          weights = {
+            repo = "orcarouter/OrcaCyber-Nano-1.0";
+            rev = "ca34079a45aac40475cd1b1fcd3e68797f2b094f";
+            files."OrcaCyber-Nano-1.0-AI-Defense-Mix-13G.gguf" = "6d383a195b96d5a77c186f9ff8b71ab2356c7ea6e0b446992244371b8c75a21b";
+            gated = true;
+          };
+          args = [
+            "--gpu-layers all"
+            "--split-mode none"
+            "--main-gpu 0"
+            "--ctx-size 32768"
+            "--cache-type-k q8_0"
+            "--cache-type-v q8_0"
+            "--flash-attn on"
+            "--jinja"
+            "--parallel 1"
+            "--temp 1.0"
+            "--top-p 0.95"
+            "--top-k 20"
             "--min-p 0"
             "--no-webui"
           ];
@@ -939,7 +1001,9 @@
               "arete-27b"
               "nex-n2.5-mini"
               "inkling-2-mini"
+              "inkling-2-mini-gsq"
               "inkling-2-mini-abliterated"
+              "orcacyber-nano-1.0"
               "haru-4b"
             ]
             ++ builtins.attrNames inputs.dotfiles-private.lib.mediabusModels;
