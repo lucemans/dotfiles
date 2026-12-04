@@ -286,7 +286,7 @@ in
 
       # The three downloaders run as background jobs, so the stall rule can stop each with
       # its whole process group. hf gets an environment of its own: no inherited HF_*
-      # setting, only the Hub, and the token only for a gated file.
+      # setting, only the Hub, and the token when there is one.
       start_hf() {
         local dest=$1 token=$2 stage
         stage=$(work_of "$dest")
@@ -425,13 +425,11 @@ in
           fi
           rm -f "$dest.part"
         fi
-        if [ "$gated" = 1 ]; then
-          read -r token 2> /dev/null < ${lib.escapeShellArg tokenFile} || :
-          if [ -z "$token" ]; then
-            echo "skipped $label: gated without token in ${tokenFile}" >&2
-            record "$dest" "skipped: no token"
-            return 2
-          fi
+        read -r token 2> /dev/null < ${lib.escapeShellArg tokenFile} || :
+        if [ "$gated" = 1 ] && [ -z "$token" ]; then
+          echo "skipped $label: gated without token in ${tokenFile}" >&2
+          record "$dest" "skipped: no token"
+          return 2
         fi
         if held; then
           record "$dest" "failed: $limited"
@@ -445,8 +443,8 @@ in
 
         # The one place that picks the downloader, from $dest.job, which names the one that
         # holds the data of the last attempt. aria2 and curl continue. hf cannot resume, so
-        # a record of hf means it was cut off and aria2 starts the file clean. No record: hf.
-        tool=hf
+        # a record of hf means it was cut off and aria2 starts the file clean. No record: aria2.
+        tool=aria2
         case "$(cat "$dest.job" 2> /dev/null)" in
           aria2)
             tool=aria2
@@ -461,11 +459,6 @@ in
             how=afterhf
             ;;
         esac
-        # hf gets the token only when the Hub named no host but its own origin for it.
-        if [ "$tool" = hf ] && [ "$gated" = 1 ] && [ "$hf_ok" = 0 ]; then
-          echo "hf is not used for $label: the Hub named a host other than $hub for the token" >&2
-          tool=aria2
-        fi
         trail=""
         while [ -n "$tool" ]; do
           put "$dest.job" "$tool" || return 1
@@ -499,8 +492,8 @@ in
           # a refusal or a rate limit ends the file, anything else goes on with a fresh
           # signed url.
           case "$tool" in
-            hf) v=aria2 ;;
-            aria2) v=curl ;;
+            aria2) v=hf ;;
+            hf) v=curl ;;
             *) v="" ;;
           esac
           if [ -n "$v" ]; then put "$dest.job" "$v" || return 1; fi
@@ -517,6 +510,11 @@ in
             continue
           fi
           again=0
+          # hf gets the token only when the Hub named no host but its own origin for it.
+          if [ "$v" = hf ] && [ -n "$token" ] && [ "$hf_ok" = 0 ]; then
+            echo "hf is not used for $label: the Hub named a host other than $hub for the token" >&2
+            v=curl
+          fi
           if [ -n "$v" ]; then echo "$tool $reason, falling back to $v" >&2; fi
           tool=$v how=fresh
         done
