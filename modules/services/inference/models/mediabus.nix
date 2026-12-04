@@ -49,7 +49,6 @@
             mode = "chat";
             output_cost_per_token = 0.0000002;
           };
-          llama-cpp = "v1.1.1";
           weights = {
             repo = "unsloth/Qwen4-35B-A3B-GGUF";
             rev = "85a51187d937d87d799be9a10fa30732ee31432c";
@@ -424,7 +423,7 @@
             "--flash-attn on"
             "--jinja"
             "--parallel 1"
-            "--no-webui"
+            "--no-ui"
           ];
           ttl = 900;
           concurrencyLimit = 2;
@@ -447,7 +446,7 @@
             "--flash-attn on"
             "--jinja"
             "--parallel 1"
-            "--no-webui"
+            "--no-ui"
             "--temp 1.0"
             "--top-p 0.95"
             "--top-k 20"
@@ -476,7 +475,7 @@
             "--cache-type-v q8_0"
             "--jinja"
             "--parallel 1"
-            "--no-webui"
+            "--no-ui"
           ];
           ttl = 900;
           concurrencyLimit = 2;
@@ -502,7 +501,7 @@
             "--cache-type-v q4_0"
             "--jinja"
             "--parallel 1"
-            "--no-webui"
+            "--no-ui"
           ];
           ttl = 900;
           concurrencyLimit = 2;
@@ -527,7 +526,7 @@
             "--flash-attn on"
             "--jinja"
             "--parallel 4"
-            "--no-webui"
+            "--no-ui"
           ];
           ttl = 3600;
           concurrencyLimit = 8;
@@ -559,7 +558,7 @@
             "--top-k 20"
             "--min-p 0"
             "--presence-penalty 1.5"
-            "--no-webui"
+            "--no-ui"
           ];
           ttl = 3600;
           concurrencyLimit = 2;
@@ -587,7 +586,7 @@
             "--top-k 50"
             "--repeat-penalty 1.1"
             "--parallel 4"
-            "--no-webui"
+            "--no-ui"
           ];
           ttl = 3600;
           concurrencyLimit = 8;
@@ -616,7 +615,7 @@
             "--repeat-penalty 1.1"
             "--grammar-file ${./grammars/title.gbnf}"
             "--parallel 2"
-            "--no-webui"
+            "--no-ui"
           ];
           ttl = 0;
           concurrencyLimit = 4;
@@ -644,7 +643,7 @@
             "--temp 0.3"
             "--grammar-file ${./grammars/summary.gbnf}"
             "--parallel 2"
-            "--no-webui"
+            "--no-ui"
           ];
           ttl = 0;
           concurrencyLimit = 4;
@@ -673,7 +672,7 @@
             "--repeat-penalty 1.1"
             "--grammar-file ${./grammars/suggest.gbnf}"
             "--parallel 2"
-            "--no-webui"
+            "--no-ui"
           ];
           ttl = 0;
           concurrencyLimit = 4;
@@ -714,7 +713,7 @@
             "--min-p 0"
             "--repeat-penalty 1.0"
             "--n-predict 2048"
-            "--no-webui"
+            "--no-ui"
           ];
           ttl = 900;
           concurrencyLimit = 2;
@@ -740,7 +739,7 @@
             "--top-p 0.95"
             "--top-k 20"
             "--min-p 0"
-            "--no-webui"
+            "--no-ui"
           ];
           ttl = 900;
           concurrencyLimit = 2;
@@ -751,7 +750,6 @@
             mode = "chat";
             output_cost_per_token = 0.0000002;
           };
-          llama-cpp = "b12611";
           weights = {
             repo = "unsloth/Inkling-2-Mini-GGUF";
             rev = "ae9327c5fbc7333116ba32eee78bb5d2bbefae4f";
@@ -767,7 +765,7 @@
             "--top-p 1.0"
             "--top-k 0"
             "--min-p 0"
-            "--no-webui"
+            "--no-ui"
           ];
           ttl = 900;
           concurrencyLimit = 2;
@@ -778,7 +776,6 @@
             mode = "chat";
             output_cost_per_token = 0.0000002;
           };
-          llama-cpp = "b12611";
           weights = {
             repo = "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF";
             rev = "f0da1097633dd7c2f5733e4077cff861be122245";
@@ -797,7 +794,7 @@
             "--top-p 1.0"
             "--top-k 0"
             "--min-p 0"
-            "--no-webui"
+            "--no-ui"
           ];
           ttl = 900;
           concurrencyLimit = 2;
@@ -808,7 +805,6 @@
             mode = "chat";
             output_cost_per_token = 0.0000002;
           };
-          llama-cpp = "b12611";
           weights = {
             repo = "orcarouter/Inkling-2-Mini-abliterated-GGUF";
             rev = "20b83559fef0b641145603d089210269ae721a74";
@@ -828,7 +824,7 @@
             "--top-p 1.0"
             "--top-k 0"
             "--min-p 0"
-            "--no-webui"
+            "--no-ui"
           ];
           ttl = 900;
           concurrencyLimit = 2;
@@ -859,7 +855,7 @@
             "--top-p 0.95"
             "--top-k 20"
             "--min-p 0"
-            "--no-webui"
+            "--no-ui"
           ];
           ttl = 900;
           concurrencyLimit = 2;

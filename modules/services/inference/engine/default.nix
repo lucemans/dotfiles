@@ -48,7 +48,7 @@
     server =
       if m.server or null == "whisper"
       then lib.getExe' (pkgs.whisper-cpp.override {cudaSupport = true;}) "whisper-server"
-      else llama-cpp.builds.${m.llama-cpp or llama-cpp.default}.server;
+      else llama-cpp.server;
     cmd = lib.concatStringsSep " " (
       [server "--port" "\${PORT}" "--model" (pathOf m.weights)]
       ++ lib.optionals (alias != null) ["--alias" alias]
@@ -56,7 +56,7 @@
       ++ m.args or []
     );
   in
-    removeAttrs m ["weights" "fileArgs" "args" "llama-cpp" "server" "alias" "litellm"] // {inherit cmd;};
+    removeAttrs m ["weights" "fileArgs" "args" "server" "alias" "litellm"] // {inherit cmd;};
 
   hosted = lib.filterAttrs (_: m: m ? weights) models;
 in {

@@ -19,7 +19,7 @@
           "--top-k 20"
           "--min-p 0.0"
           "--parallel 1"
-          "--no-webui"
+          "--no-ui"
         ];
         ttl = 900;
         concurrencyLimit = 10;
@@ -42,7 +42,7 @@
           "--ubatch-size 8192"
           "--flash-attn on"
           "--parallel 1"
-          "--no-webui"
+          "--no-ui"
         ];
         ttl = 900;
         concurrencyLimit = 32;
@@ -64,7 +64,7 @@
           "--batch-size 8192"
           "--ubatch-size 8192"
           "--parallel 1"
-          "--no-webui"
+          "--no-ui"
         ];
       };
 
@@ -84,7 +84,7 @@
           "--flash-attn on"
           "--jinja"
           "--parallel 2"
-          "--no-webui"
+          "--no-ui"
         ];
         ttl = 600;
         concurrencyLimit = 4;
