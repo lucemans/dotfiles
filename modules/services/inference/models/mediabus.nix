@@ -785,7 +785,9 @@
           args = [
             "--gpu-layers all"
             "--split-mode none"
+            "--main-gpu 0"
             "--ctx-size 65536"
+            "--ubatch-size 128"
             "--flash-attn on"
             "--jinja"
             "--parallel 1"
@@ -975,6 +977,7 @@
         Type = "exec";
         RemainAfterExit = true;
         CacheDirectory = "llama-models-fetch";
+        CacheDirectoryMode = "0700";
         IPAccounting = true;
         ExecStart = lib.getExe (import ../engine/model-fetch.nix {
             inherit lib pkgs;

@@ -21,8 +21,7 @@ in
           ;;
       esac
 
-      declare -A previous
-      frame="" st="" busy=0 running=0 dt=1 last=0 ingress=-1
+      frame="" st="" running=0
 
       human() {
         numfmt --to=iec-i --suffix=B "$1"
@@ -39,44 +38,53 @@ in
         echo "[''${done_cells// /#}''${empty_cells// /-}]"
       }
 
+      # The downloader that holds the data of a file: the record, or what is on disk when an
+      # older run left no record.
+      held_by() {
+        local tool
+        tool=$(cat "$1.job" 2> /dev/null || :)
+        if [ -z "$tool" ]; then
+          if [ -e "$1.part.aria2" ]; then
+            tool=aria2
+          elif [ -e "$1.curl" ]; then
+            tool=curl
+          elif [ -d "$(dirname "$1")/.fetch-$(basename "$1")" ]; then
+            tool=hf
+          fi
+        fi
+        echo "$tool"
+      }
+
       state() {
-        local dest=$1 want=$2 now total pct speed seconds stage base
+        local dest=$1 want=$2 now total speed tool pct seconds word seen
         if [ -d "$(dirname "$dest")" ] && [ ! -x "$(dirname "$dest")" ]; then
           st="unreadable, run as root"
         elif [ -f "$dest" ] && [ "$(cat "$dest.ok" 2>/dev/null)" = "$want" ]; then
           st="ok $(human "$(stat -c %s "$dest")")"
         elif [ -f "$dest" ]; then
           st="present, hash not checked yet"
-        elif [ -d "$(dirname "$dest")/.fetch-$(basename "$dest")" ] && [ "$running" = 0 ]; then
-          st="interrupted, restarts from zero"
-        elif [ -d "$(dirname "$dest")/.fetch-$(basename "$dest")" ]; then
-          busy=1
-          stage=$(dirname "$dest")/.fetch-$(basename "$dest")
-          base=$(cat "$stage/ingress" 2>/dev/null || echo "")
-          total=$(cat "$stage/size" 2>/dev/null || echo 0)
-          if [ -z "$base" ]; then
-            st="downloading, starting"
-          elif [ "$base" -lt 0 ] || [ "$ingress" -lt 0 ]; then
-            st="downloading, received bytes unavailable (IP accounting is off)"
-          else
-            now=$((ingress - base))
-            if [ "$now" -lt 0 ]; then now=0; fi
-            if [ "$total" -gt 0 ] && [ "$now" -gt "$total" ]; then now=$total; fi
-            if [ "$total" -gt 0 ]; then
-              pct=$((now * 100 / total))
-              st="downloading $(bar "$pct") $(printf '%3d' "$pct")%  $(human "$now") received of $(human "$total")"
-              if [ "$watch" = 1 ] && [ "''${previous[$dest]:-$now}" -lt "$now" ]; then
-                speed=$(((now - previous[$dest]) / dt))
-                seconds=$(((total - now) / (speed > 0 ? speed : 1)))
-                st+="  $(human "$speed")/s  ETA $(printf '%d:%02d:%02d' $((seconds / 3600)) $((seconds % 3600 / 60)) $((seconds % 60)))"
-              fi
-            else
-              st="downloading $(human "$now") received"
-            fi
-            previous[$dest]=$now
+        elif [ "$running" = 1 ] && [ -f "$dest.progress" ]; then
+          read -r now total speed tool < "$dest.progress" || :
+          speed=''${speed:-0}
+          pct=$((now * 100 / ''${total:-1}))
+          word=""
+          if [ "$tool" = hf ]; then word="written "; fi
+          st="downloading with ''${tool:-?} $(bar "$pct") $(printf '%3d' "$pct")%  $word$(human "$now") of $(human "''${total:-0}")"
+          if [ "$speed" -gt 0 ]; then
+            seconds=$(((total - now) / speed))
+            st+="  $(human "$speed")/s  ETA $(printf '%d:%02d:%02d' $((seconds / 3600)) $((seconds % 3600 / 60)) $((seconds % 60)))"
           fi
         elif [ -s "$dest.state" ]; then
           read -r st < "$dest.state" || :
+        elif tool=$(held_by "$dest"); [ -n "$tool" ]; then
+          if [ "$tool" = hf ]; then
+            st="interrupted, restarts from zero with aria2"
+          else
+            now=0 total=0 seen=""
+            if [ -f "$dest.progress" ]; then read -r now total _ seen < "$dest.progress" || :; elif [ -f "$dest.last" ]; then read -r now total _ seen < "$dest.last" || :; fi
+            st="interrupted, continues with $tool"
+            if [ "''${total:-0}" -gt 0 ] && [ "$seen" = "$tool" ]; then st="interrupted, resumes at $((now * 100 / total))% with $tool"; fi
+          fi
         elif [ "$running" = 1 ]; then
           st="waiting"
         else
@@ -91,18 +99,13 @@ in
 
       render() {
         local active=unknown sub=unknown key value
-        ingress=-1
-        frame="" busy=0
-        dt=$((SECONDS - last))
-        if [ "$dt" -lt 1 ]; then dt=1; fi
-        last=$SECONDS
+        frame=""
         while IFS='=' read -r key value; do
           case "$key" in
             ActiveState) active=$value ;;
             SubState) sub=$value ;;
-            IPIngressBytes) ingress=-1; if [[ "$value" =~ ^[0-9]{1,18}$ ]]; then ingress=$value; fi ;;
           esac
-        done < <(systemctl show llama-models-fetch.service --property=ActiveState,SubState,IPIngressBytes 2>/dev/null || :)
+        done < <(systemctl show llama-models-fetch.service --property=ActiveState,SubState 2>/dev/null || :)
         running=0
         if [ "$sub" = running ] || { [ "$active" = activating ] && [ "$sub" != auto-restart ]; }; then running=1; fi
         emit "llama-models-fetch.service: $active ($sub)"
@@ -132,7 +135,7 @@ in
       while true; do
         render
         printf '%s%s%s' "$home" "''${frame//$'\n'/$eol$'\n'}" "$rest"
-        if [ "$running" = 0 ] && [ "$busy" = 0 ]; then exit 0; fi
+        if [ "$running" = 0 ]; then exit 0; fi
         sleep "$interval"
       done
     '';
