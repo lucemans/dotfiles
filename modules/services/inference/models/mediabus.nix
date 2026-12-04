@@ -302,6 +302,33 @@
           ttl = 3600;
           concurrencyLimit = 8;
         };
+        "minicpm5-15b-a2.5b" = {
+          litellm.model_info = {
+            input_cost_per_token = 0.00000005;
+            mode = "chat";
+            output_cost_per_token = 0.00000005;
+          };
+          weights = {
+            repo = "openbmb/MiniCPM5-15B-A2.5B-GGUF";
+            rev = "9f0e57b2c67d789c4d746ea10090653fa37886c9";
+            files."MiniCPM5-15B-A2.5B-Q4_K_M.gguf" = "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523";
+          };
+          args = [
+            "--gpu-layers all"
+            "--split-mode none"
+            "--main-gpu 0"
+            "--ctx-size 65536"
+            "--flash-attn on"
+            "--jinja"
+            "--parallel 4"
+            "--temp 1.0"
+            "--top-p 0.95"
+            "--min-p 0"
+            "--no-ui"
+          ];
+          ttl = 3600;
+          concurrencyLimit = 8;
+        };
         "nex-n2.5-mini-uncensored" = {
           litellm.model_info = {
             input_cost_per_token = 0.0000001;
@@ -1122,6 +1149,7 @@
               "inkling-2-mini-abliterated"
               "caveling-2-mini"
               "orcacyber-nano-1.0"
+              "minicpm5-15b-a2.5b"
               "haru-4b"
             ]
             ++ builtins.attrNames inputs.dotfiles-private.lib.mediabusModels;
