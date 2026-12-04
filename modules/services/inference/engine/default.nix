@@ -48,7 +48,7 @@
     server =
       if m.server or null == "whisper"
       then lib.getExe' (pkgs.whisper-cpp.override {cudaSupport = true;}) "whisper-server"
-      else llama-cpp.server;
+      else llama-cpp.servers.${m.server or "default"};
     cmd = lib.concatStringsSep " " (
       [server "--port" "\${PORT}" "--model" (pathOf m.weights)]
       ++ lib.optionals (alias != null) ["--alias" alias]

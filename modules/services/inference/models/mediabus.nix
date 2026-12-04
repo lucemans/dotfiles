@@ -507,6 +507,34 @@
           concurrencyLimit = 2;
         };
 
+        "unlimited-svg" = {
+          litellm.model_info = {
+            input_cost_per_token = 0.0000002;
+            mode = "chat";
+            output_cost_per_token = 0.0000002;
+          };
+          server = "unlimited-svg";
+          weights = {
+            repo = "Xylolabs/Unlimited-SVG-GGUF";
+            rev = "8c07179d6640d0fbd4c38e603d65e4a99ca2d3a2";
+            files."Unlimited-SVG-Q8_0.gguf" = "a47f8708d3c2c3a1f66a028143d87d03d3a0a518e0c79516fe7ed31e66553843";
+          };
+          fileArgs."--mmproj".files."mmproj-Unlimited-SVG-BF16.gguf" = "b2dbddb377e0da59512e471fa47851b0da8a4e684be088a2079146b2527831d8";
+          args = [
+            "--ctx-size 32768"
+            "--flash-attn off"
+            "--jinja"
+            "--parallel 1"
+            "--no-ui"
+            "--temp 0"
+            "--top-p 1.0"
+            "--top-k 0"
+            "--min-p 0"
+          ];
+          ttl = 900;
+          concurrencyLimit = 2;
+        };
+
         "spark-x2.6-4b" = {
           litellm.model_info = {
             input_cost_per_token = 0.00000005;
@@ -1086,6 +1114,7 @@
               "flint-1.1"
               "nanbeige4.3-33b"
               "sage-a1.5"
+              "unlimited-svg"
               "arete-27b"
               "nex-n2.5-mini"
               "inkling-2-mini"
