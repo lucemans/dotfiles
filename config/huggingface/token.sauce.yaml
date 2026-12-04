@@ -1,0 +1,17 @@
+sauce: 1
+name: huggingface/token
+commitment: +PnJyzvSfYnlLjYnR2CtfAr2IWD8+ALLVMEFMjFf1BQ
+facts: Fl2XNTjnVnS7oi+jN5ooasbVSuKX8HwllR/Rsd1gs1dhXbGUSFCyJ4hNjZj4N8zTyrHZ/YNb5B3nNiLTFlgHH7VXFFJwtscYwzvR9JoAYQcFpR6CExcbjSIHhLcmaEVVOCUA86/Sff8trDCQT010eANkUkn/KyW+CVOBa0G+FYfALGPhdLc+WqyY2yDA05DdzCQ1j1/hExJad3XQd1vfSLSsS63BDT+c4SDry7fcffHgsVrvq7yt7bnB1u2jcO4rfLCrbpKNeDuBQoIlq6b6OSfC+S71XgNE9bFVGYSegmehNWGDXZ8UlIPHA+26NewE6fM93KDycd2pO7WHh2tRVgwfYOM7/74ocAPnjRNooW8
+value: 6MDKTGx3YvjMEIJ59mgjsLcvl5HBXw2Fs/WuJfgVKnjGPPf25WGZd4WWTsYo7siQnZ/qIsm+zWIxMs182/T1XEfiL/t1AQXimLyKIj3pEXVm0CLU1nc1zaWkJIqgc8k8dPI1Q9gEfD1NzlDDzOIAGnkqOUMDQ9WxKakdR0s0cY+dnHmp4KzSewsFbWpSuzi5IPhph+KZ0wuVtERa2PfiMMus5xkFT08vx0zLcfXheCzS+0pMxw7qS/M2Cf+EvvNCSkuSuDSIdj4FY6u2Z6Gjxp+9rxch6anc+F6yCTYJPRSUR8URZsEDfKa3cykab+yYDvo+Ime4Rk/j+4pahb73Fh1hKSKt2LUYnn+Tn3tU2fM
+keys:
+  - for: admin
+    age: age138hwuu082j7xx6vy3u88nw8kjmdjky4sz4gxx9jtpe8gsmwjqdcqp3ddw8
+    wrap:
+      - X25519 5goauipSLYlfDJHe7g+srnjtpDVkZBBEdaYjiYik+1c vjfRsHBB2FZqxFmoqdCp2hpB0NxuNAzRYXkNSZlCc+g
+  - for: admin
+    pgp: 716C1889C8EBE5C434C106C4C3575672485E2CEC
+    wrap: hF4Dw1dWckheLOwSAQdASXmI/cYvTIWYEi+0F27v1WbXoazXD3qBKKCl+n+D9iIwxKDuG9/u4YvSOZ/Hc9YJ0K8hmt78IO89nYYuswd5VXPKUu9pOOQDSlPHnEFvRFth0jkB3Mgf0rlSmeN0h6nTWiY8G3qeW7IZ+XAPKdaSgqmrxi/44k9QXNvY8SbbZTbEpTcFtGI+B1S3XTQ
+  - for: v3x-mediabus
+    age: age1qxt3zd9233z647ua2kwz37y09tressmcr6vyd4q9pfga3xnggclqeqq8fl
+    wrap:
+      - X25519 ff+HYT28PSJQBLUALoVPHoshiRUCKlyJeN878LbSeGM ESfS4ttb9FYVm4xdE6w3ajZ/+5mgkom8/4L9YRWiLzE

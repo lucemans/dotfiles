@@ -893,6 +893,7 @@
   };
 
   flake.nixosModules.mediabusInference = {
+    config,
     lib,
     pkgs,
     ...
@@ -942,7 +943,20 @@
       inherit pkgs clones;
       dir = modelsDir;
     };
+
+    modelFiles = served.files ++ [fish.file qwen3Tts.file haru.file] ++ zonos.files;
   in {
+    sauce.secrets."huggingface/token".note = "A read-only fine-grained Hugging Face token with access to the gated repos of llama-models-fetch.";
+
+    environment.systemPackages = [
+      (import ../engine/model-status.nix {
+          inherit lib pkgs;
+          systemd = config.systemd.package;
+          dir = modelsDir;
+        }
+        modelFiles)
+    ];
+
     systemd.tmpfiles.rules = [
       "d ${modelsDir} 0755 root root -"
     ];
@@ -955,7 +969,11 @@
       serviceConfig = {
         Type = "exec";
         RemainAfterExit = true;
-        ExecStart = lib.getExe (import ../engine/model-fetch.nix {inherit lib pkgs;} (served.files ++ [fish.file qwen3Tts.file haru.file] ++ zonos.files));
+        ExecStart = lib.getExe (import ../engine/model-fetch.nix {
+            inherit lib pkgs;
+            tokenFile = config.sauce.secrets."huggingface/token".path;
+          }
+          modelFiles);
         Restart = "on-failure";
         RestartSec = "5min";
       };
