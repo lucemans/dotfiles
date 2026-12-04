@@ -397,6 +397,33 @@
           concurrencyLimit = 2;
         };
 
+        "flint-1.1" = {
+          litellm.model_info = {
+            input_cost_per_token = 0.0000002;
+            mode = "chat";
+            output_cost_per_token = 0.0000002;
+          };
+          weights = {
+            repo = "ggml-org/Flint-v1.1-GGUF";
+            rev = "1b02bc87634fcb7d93250afdd9f4303f7aa118c8";
+            files."Flint-v1.1-Q4_K_M.gguf" = "fc382a81e3be5b848eb2d38e90037ee334ec3f7ffcaaffef2988f858ca09c637";
+          };
+          args = [
+            "--split-mode layer"
+            "--ctx-size 65536"
+            "--flash-attn on"
+            "--jinja"
+            "--parallel 1"
+            "--no-webui"
+            "--temp 1.0"
+            "--top-p 0.95"
+            "--top-k 20"
+            "--min-p 0"
+          ];
+          ttl = 900;
+          concurrencyLimit = 2;
+        };
+
         "nanbeige4.3-33b" = {
           litellm.model_info = {
             input_cost_per_token = 0.0000002;
@@ -906,6 +933,7 @@
               "fish-drama3"
               "qwen3.6-35b-a3b"
               "flint-1"
+              "flint-1.1"
               "nanbeige4.3-33b"
               "sage-a1.5"
               "arete-27b"
