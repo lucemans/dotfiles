@@ -521,6 +521,11 @@
             "--flash-attn on"
             "--jinja"
             "--parallel 1"
+            "--temp 1.0"
+            "--top-p 0.95"
+            "--top-k 20"
+            "--min-p 0"
+            "--presence-penalty 1.5"
             "--no-webui"
           ];
           ttl = 3600;
@@ -720,7 +725,6 @@
             files."Mainline_Support/Inkling-2-Mini-UD-Q4_K_XL.gguf_file" = "e64276656f072e9b2197a61723667cbdb71da66a716ffd966e572c21088f3cd3";
           };
           args = [
-            "--gpu-layers all"
             "--split-mode layer"
             "--ctx-size 65536"
             "--flash-attn on"
@@ -752,6 +756,7 @@
             "--split-mode none"
             "--main-gpu 0"
             "--ctx-size 65536"
+            "--ubatch-size 128"
             "--flash-attn on"
             "--jinja"
             "--parallel 1"
@@ -969,6 +974,7 @@
       serviceConfig = {
         Type = "exec";
         RemainAfterExit = true;
+        CacheDirectory = "llama-models-fetch";
         ExecStart = lib.getExe (import ../engine/model-fetch.nix {
             inherit lib pkgs;
             tokenFile = config.sauce.secrets."huggingface/token".path;

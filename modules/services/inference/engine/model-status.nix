@@ -40,17 +40,23 @@ in
       }
 
       state() {
-        local dest=$1 want=$2 gated=$3 now total pct speed seconds
+        local dest=$1 want=$2 gated=$3 now total pct speed seconds stage part
         if [ -d "$(dirname "$dest")" ] && [ ! -x "$(dirname "$dest")" ]; then
           st="unreadable, run as root"
         elif [ -f "$dest" ] && [ "$(cat "$dest.ok" 2>/dev/null)" = "$want" ]; then
           st="ok $(human "$(stat -c %s "$dest")")"
         elif [ -f "$dest" ]; then
           st="present, hash not checked yet"
-        elif [ -f "$dest.part" ]; then
+        elif [ -d "$(dirname "$dest")/.fetch-$(basename "$dest")" ] && [ "$running" = 0 ]; then
+          st="interrupted, restarts from zero"
+        elif [ -d "$(dirname "$dest")/.fetch-$(basename "$dest")" ]; then
           busy=1
-          now=$(stat -c %s "$dest.part")
-          total=$(cat "$dest.size" 2>/dev/null || echo 0)
+          stage=$(dirname "$dest")/.fetch-$(basename "$dest")
+          now=0
+          for part in "$stage"/.cache/huggingface/download/*.incomplete; do
+            if [ -f "$part" ]; then now=$((now + $(stat -c %s "$part" 2>/dev/null || echo 0))); fi
+          done
+          total=$(cat "$stage/size" 2>/dev/null || echo 0)
           if [ "$total" -gt 0 ]; then
             pct=$((now * 100 / total))
             st="downloading $(bar "$pct") $(printf '%3d' "$pct")%  $(human "$now") of $(human "$total")"
