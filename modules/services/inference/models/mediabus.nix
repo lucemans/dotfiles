@@ -829,6 +829,35 @@
           ttl = 900;
           concurrencyLimit = 2;
         };
+        "caveling-2-mini" = {
+          litellm.model_info = {
+            input_cost_per_token = 0.0000002;
+            mode = "chat";
+            output_cost_per_token = 0.0000002;
+          };
+          weights = {
+            repo = "caveman-so/caveling-2-mini-GSQ-RCO-GGUF";
+            rev = "d1621548225e7fd32680500ac15d0c9b153a2658";
+            files."Caveling-2-Mini-GSQ-RCO-IQ3_XXS.gguf" = "daa664001cb0f92a70fdf0b53e3caef3a4c2ff9c0cea741de9b31a4a5a1a2238";
+          };
+          args = [
+            "--gpu-layers all"
+            "--split-mode none"
+            "--main-gpu 0"
+            "--ctx-size 65536"
+            "--ubatch-size 128"
+            "--flash-attn on"
+            "--jinja"
+            "--parallel 1"
+            "--temp 1.0"
+            "--top-p 1.0"
+            "--top-k 0"
+            "--min-p 0"
+            "--no-ui"
+          ];
+          ttl = 900;
+          concurrencyLimit = 2;
+        };
         "orcacyber-nano-1.0" = {
           litellm.model_info = {
             input_cost_per_token = 0.0000002;
@@ -1062,6 +1091,7 @@
               "inkling-2-mini"
               "inkling-2-mini-gsq"
               "inkling-2-mini-abliterated"
+              "caveling-2-mini"
               "orcacyber-nano-1.0"
               "haru-4b"
             ]
