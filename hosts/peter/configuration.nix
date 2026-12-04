@@ -48,6 +48,27 @@
     services.desktopManager.plasma6.enable = true;
     services.displayManager.sddm.enable = true;
 
+    systemd.user.targets.plasma-workspace = {
+      overrideStrategy = "asDropin";
+      wants = ["app-org.kde.krdpserver.service"];
+    };
+
+    systemd.user.services.krdp-connect-notice = {
+      wantedBy = ["plasma-workspace.target"];
+      path = [pkgs.systemd pkgs.libnotify];
+      serviceConfig.Restart = "always";
+      script = ''
+        journalctl --user --unit app-org.kde.krdpserver.service --follow --lines 0 --output cat |
+          while read -r line; do
+            case $line in
+              *"New client connected:"*)
+                notify-send --app-name "Remote help" --icon preferences-system-network-remote --expire-time 0 "Luc is connected to this computer"
+                ;;
+            esac
+          done
+      '';
+    };
+
     services.pulseaudio.enable = false;
     security.rtkit.enable = true;
     services.pipewire = {

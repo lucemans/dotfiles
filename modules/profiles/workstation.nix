@@ -113,6 +113,7 @@
     environment.systemPackages = with pkgs; [
       kdePackages.dolphin
       kdePackages.kate
+      kdePackages.krdc
       pkgs.pinentry-qt
       inputs.attic.packages.${pkgs.stdenv.hostPlatform.system}.attic
     ];
