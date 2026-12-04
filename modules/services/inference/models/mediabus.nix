@@ -473,6 +473,33 @@
           concurrencyLimit = 8;
         };
 
+        "dr-tulu2-4b" = {
+          litellm.model_info = {
+            input_cost_per_token = 0.00000005;
+            mode = "chat";
+            output_cost_per_token = 0.00000005;
+          };
+          weights = {
+            repo = "bartowski/allenai_DR-Tulu2-4B-GGUF";
+            rev = "71847f39f71b2c9efa2eb76676c599f008e8fd22";
+            files."allenai_DR-Tulu2-4B-Q8_0.gguf" = "13720f2010b4ff1f4f113a5a76d94caf8dc8e2416a816591c60f5fe71da8d97b";
+          };
+          args = [
+            "--gpu-layers all"
+            "--split-mode none"
+            "--main-gpu 0"
+            "--ctx-size 131072"
+            "--cache-type-k q8_0"
+            "--cache-type-v q8_0"
+            "--flash-attn on"
+            "--jinja"
+            "--parallel 1"
+            "--no-webui"
+          ];
+          ttl = 3600;
+          concurrencyLimit = 2;
+        };
+
         "lfm3-1.7b" = {
           litellm.model_info = {
             input_cost_per_token = 0.00000005;
