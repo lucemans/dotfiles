@@ -97,7 +97,7 @@ _: {
       backend = "docker";
 
       containers.cliproxy = {
-        image = "eceasy/cli-proxy-api:v8.1.2";
+        image = "eceasy/cli-proxy-api:v8.1.15";
 
         extraOptions = ["--network=host"];
 

@@ -15,11 +15,15 @@ in
       hub_host=''${hub#*://}
       hub_host=''${hub_host%%:*}
       interval=30
+      # A tool that moved fewer bytes than stall_floor over stall_window is dead. The same size
+      # is the least a partial file must hold to be kept, and the least a run must move to not
+      # count as failed.
       stall_floor=1048576
       stall_window=180
+      fail_limit=3
       url_ok='^[A-Za-z0-9._~:/?#@!$&()*+,;=%-]+$'
       ok=0 failed=0 skipped=0
-      size=0 target="" lk="" retry="" reason="" trail="" http=0 stalled="" limited="" hf_ok=1 cooldown=0
+      size=0 target="" lk="" retry="" reason="" trail="" http=0 stalled="" limited="" hf_ok=1 cooldown=0 run_moved=0 kept=""
       hf_bin=$(command -v hf)
 
       # The cache directory holds the tool logs, which can hold signed urls.
@@ -47,7 +51,7 @@ in
 
       drop_work() {
         rm -rf "$(work_of "$1")"
-        rm -f "$1.part" "$1.part.aria2" "$1.curl" "$1.progress" "$1.last"
+        rm -f "$1.part" "$1.part.aria2" "$1.curl" "$1.progress" "$1.last" "$1.fails"
       }
 
       # Takes the downloader of an interrupted file from what is on disk when no record was
@@ -64,6 +68,21 @@ in
             put "$1.job" hf || :
           fi
         fi
+      }
+
+      # Sets kept to the tool that holds a partial file of at least stall_floor bytes, aria2 or
+      # curl, and to nothing if there is none. Less than that is not worth keeping.
+      find_partial() {
+        local bytes
+        kept=""
+        if [ -e "$1.part.aria2" ]; then
+          bytes=$(stat -c %s "$1.part" 2> /dev/null || echo 0)
+          kept=aria2
+        else
+          bytes=$(stat -c %s "$1.curl" 2> /dev/null || echo 0)
+          kept=curl
+        fi
+        if [ "$bytes" -lt "$stall_floor" ]; then kept=""; fi
       }
 
       ingress() {
@@ -162,6 +181,14 @@ in
         return 1
       }
 
+      no_hf() {
+        if [ -n "$token" ] && [ "$hf_ok" = 0 ]; then
+          echo "hf is not used for $label: the Hub named a host other than $hub for the token" >&2
+        else
+          return 1
+        fi
+      }
+
       verdict() {
         local dest=$1 gated=$2 repo=$3 label=$4
         case "$lk" in
@@ -169,8 +196,6 @@ in
             if [ "$gated" = 1 ]; then
               echo "skipped $label: the Hub refused access, the token is invalid or the account has not accepted the terms of $repo" >&2
               record "$dest" "skipped: access refused, accept the terms of $repo or check the token"
-              drop_work "$dest"
-              rm -f "$dest.job"
               return 2
             fi
             echo "failed $label: HTTP 401 or 403" >&2
@@ -220,20 +245,21 @@ in
         if [[ "$text" =~ Waiting\ ([0-9]+) ]]; then retry=''${BASH_REMATCH[1]}; fi
       }
 
-      # The one stall rule, for all three downloaders: the figure of the downloader itself
-      # grew less than stall_floor on average over the last stall_window. hf crawls at the end
-      # of a file instead of failing, and writes in steps, so for hf the unit must also have
-      # received less than that, and the bytes written must have stood almost still. Where
-      # the window has no usable byte counter (missing or reset samples), only the second
-      # condition counts.
+      # The one stall rule, for all three downloaders: a tool is dead, and dropped, when its
+      # own figure moved less than stall_floor bytes over the last stall_window. A download
+      # that is slow but moves is never dropped. hf writes in steps, so for hf the unit must
+      # also have received less than that. Where the window has no usable byte counter
+      # (missing or reset samples), only the bytes written count.
       supervise() {
-        local pid=$1 dest=$2 label=$3 tool=$4 shown=$SECONDS now done_bytes net speed=0 prev=-1 prev_net=-1 net_bad=-1 head=0 n=0 span rate line
+        local pid=$1 dest=$2 label=$3 tool=$4 shown=$SECONDS now done_bytes net speed=0 prev=-1 prev_net=-1 net_bad=-1 head=0 n=0 span moved line first_seen=-1 last_seen=0
         local -a at have got
         stalled=""
         while kill -0 "$pid" 2> /dev/null; do
           sleep 2
           now=$SECONDS
           done_bytes=$(measure "$dest" "$tool")
+          if [ "$first_seen" -lt 0 ] && [ "$done_bytes" -gt 0 ]; then first_seen=$done_bytes; fi
+          last_seen=$done_bytes
           net=-1
           if [ "$tool" = hf ]; then
             net=$(ingress)
@@ -260,14 +286,14 @@ in
           while [ $((head + 1)) -lt "$n" ] && [ $((now - at[head + 1])) -ge "$stall_window" ]; do head=$((head + 1)); done
           span=$((now - at[head]))
           if [ "$span" -ge "$stall_window" ]; then
-            rate=$(((done_bytes - have[head]) / span))
-            if [ "$tool" != hf ]; then
-              if [ "$rate" -lt "$stall_floor" ]; then stalled="stalled ($((rate / 1024)) KiB/s over $((stall_window / 60)) min)"; fi
-            elif [ $((done_bytes - have[head])) -lt "$stall_floor" ]; then
-              if [ "$net_bad" -ge "$head" ]; then
+            moved=$((done_bytes - have[head]))
+            if [ "$moved" -lt "$stall_floor" ]; then
+              if [ "$tool" != hf ]; then
+                stalled="stalled ($((moved / 1024)) KiB in $((stall_window / 60)) min)"
+              elif [ "$net_bad" -ge "$head" ]; then
                 stalled="stalled (no bytes written over $((stall_window / 60)) min, no usable byte counter)"
-              elif [ $(((net - got[head]) / span)) -lt "$stall_floor" ]; then
-                stalled="stalled ($(((net - got[head]) / span / 1024)) KiB/s received, $((rate / 1024)) KiB/s written over $((stall_window / 60)) min)"
+              elif [ $((net - got[head])) -lt "$stall_floor" ]; then
+                stalled="stalled ($(((net - got[head]) / 1024)) KiB received, $((moved / 1024)) KiB written over $((stall_window / 60)) min)"
               fi
             fi
           fi
@@ -282,6 +308,7 @@ in
             break
           fi
         done
+        if [ "$last_seen" -gt "$first_seen" ] && [ "$first_seen" -ge 0 ]; then run_moved=$((run_moved + last_seen - first_seen)); fi
       }
 
       # The three downloaders run as background jobs, so the stall rule can stop each with
@@ -392,7 +419,7 @@ in
 
       fetch() {
         local path=$1 repo=$2 rev=$3 file=$4 dest=$5 want=$6 gated=$7 label=$2/$4
-        local token="" got tool how=fresh again=0 rc v
+        local token="" got tool how=fresh again=0 rc v ran=0 fails
         if [ -f "$dest" ] && [ "$(cat "$dest.ok" 2> /dev/null)" = "$want" ]; then return 0; fi
         mkdir -p "$(dirname "$dest")" || return 1
         if [ -d "$dest" ]; then
@@ -441,28 +468,32 @@ in
         verdict "$dest" "$gated" "$repo" "$label" || rc=$?
         if [ "$rc" -ne 0 ]; then return "$rc"; fi
 
-        # The one place that picks the downloader, from $dest.job, which names the one that
-        # holds the data of the last attempt. aria2 and curl continue. hf cannot resume, so
-        # a record of hf means it was cut off and aria2 starts the file clean. No record: aria2.
+        # The one place that picks the downloader. A partial file that holds data is only
+        # continued by the tool that wrote it, aria2 or curl. After fail_limit failed runs in
+        # a row it is dropped, and the file starts clean with the next tool. hf cannot resume,
+        # so a record of hf in $dest.job means it was cut off and aria2 starts the file clean.
+        find_partial "$dest"
+        fails=$(cat "$dest.fails" 2> /dev/null || echo 0)
+        case "$fails" in "" | *[!0-9]*) fails=0 ;; esac
+        run_moved=0
         tool=aria2
-        case "$(cat "$dest.job" 2> /dev/null)" in
-          aria2)
-            tool=aria2
-            if [ -e "$dest.part.aria2" ]; then how=resume; fi
-            ;;
-          curl)
-            tool=curl
-            if [ -e "$dest.curl" ]; then how=resume; fi
-            ;;
-          hf)
-            tool=aria2
-            how=afterhf
-            ;;
-        esac
+        if [ -n "$kept" ] && [ "$fails" -ge "$fail_limit" ]; then
+          echo "dropping the $kept partial file of $label after $fails failed runs in a row" >&2
+          fails=0
+          if [ "$kept" = aria2 ]; then tool=hf; fi
+          drop_work "$dest"
+          kept=""
+        elif [ -n "$kept" ]; then
+          tool=$kept how=resume
+        elif [ "$(cat "$dest.job" 2> /dev/null)" = hf ]; then
+          how=afterhf
+        fi
+        if [ "$tool" = hf ] && no_hf; then tool=curl; fi
         trail=""
         while [ -n "$tool" ]; do
           put "$dest.job" "$tool" || return 1
           if [ "$how" != resume ] && [ "$again" = 0 ]; then drop_work "$dest"; fi
+          ran=0
           if [ "$tool" != hf ] && [ "$lk" != ok ] && ! { [ "$lk" = direct ] && [ "$gated" = 0 ]; }; then
             reason="failed (no signed url, the lookup said $lk)"
             http=0
@@ -476,6 +507,7 @@ in
               echo "downloading $label with $tool ($(sized))"
             fi
             rc=0
+            ran=1
             download_with "$tool" "$dest" "$label" "$token" || rc=$?
           fi
           if [ "$rc" -eq 0 ]; then break; fi
@@ -496,6 +528,9 @@ in
             hf) v=curl ;;
             *) v="" ;;
           esac
+          # A partial file that holds data is never left to another tool.
+          find_partial "$dest"
+          if [ -n "$kept" ]; then v=""; fi
           if [ -n "$v" ]; then put "$dest.job" "$v" || return 1; fi
           lookup "$path" "$token"
           rc=0
@@ -511,10 +546,7 @@ in
           fi
           again=0
           # hf gets the token only when the Hub named no host but its own origin for it.
-          if [ "$v" = hf ] && [ -n "$token" ] && [ "$hf_ok" = 0 ]; then
-            echo "hf is not used for $label: the Hub named a host other than $hub for the token" >&2
-            v=curl
-          fi
+          if [ "$v" = hf ] && no_hf; then v=curl; fi
           if [ -n "$v" ]; then echo "$tool $reason, falling back to $v" >&2; fi
           tool=$v how=fresh
         done
@@ -525,6 +557,12 @@ in
         echo "failed $label: ''${trail%; }" >&2
         record "$dest" "failed: ''${trail%; }"
         if [ ! -e "$dest.part.aria2" ] && [ ! -e "$dest.curl" ]; then rm -f "$dest.job"; fi
+        find_partial "$dest"
+        if [ -z "$kept" ]; then
+          rm -f "$dest.fails"
+        elif [ "$ran" = 1 ] && { [ "$lk" = ok ] || [ "$lk" = direct ]; }; then
+          if [ "$run_moved" -lt "$stall_floor" ]; then put "$dest.fails" $((fails + 1)) || :; else rm -f "$dest.fails"; fi
+        fi
         return 1
       }
 

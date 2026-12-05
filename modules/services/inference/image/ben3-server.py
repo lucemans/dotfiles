@@ -5,6 +5,7 @@ import threading
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
+from typing import Any
 
 import uvicorn
 from fastapi import FastAPI, HTTPException, Request, UploadFile
@@ -16,6 +17,24 @@ MAX_BODY_BYTES = 20 * 1024 * 1024
 MAX_PIXELS = 36_000_000
 FORMATS = ["PNG", "JPEG", "WEBP"]
 UNREADABLE = (OSError, SyntaxError, ValueError, EOFError)
+CHECKPOINT_LAYERS = "encoder.layer."
+NESTED_LAYERS = "encoder.model.layer."
+
+
+def nest_encoder_layers(checkpoint: dict[str, Any]) -> dict[str, Any]:
+    return {
+        NESTED_LAYERS + key.removeprefix(CHECKPOINT_LAYERS) if key.startswith(CHECKPOINT_LAYERS) else key: value
+        for key, value in checkpoint.items()
+    }
+
+
+def load_nested_encoder(segmentation: type) -> type:
+    # transformers 5.4 moved the layers of DINOv3ViTModel under .model, ben3.pth keeps them at encoder.layer.
+    class NestedEncoder(segmentation):
+        def load_state_dict(self, state_dict: dict[str, Any], strict: bool = True, assign: bool = False) -> Any:
+            return super().load_state_dict(nest_encoder_layers(state_dict), strict, assign)
+
+    return NestedEncoder
 
 
 class Engine:
@@ -25,6 +44,7 @@ class Engine:
             raise RuntimeError(f"cannot load ben3.py from {model_dir}")
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
+        module.DPTSegmentation = load_nested_encoder(module.DPTSegmentation)
         self.model = module.BEN3(str(model_dir / "ben3.pth"), device="cuda")
         self.lock = threading.Lock()
 
