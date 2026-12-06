@@ -994,6 +994,60 @@
           ttl = 3600;
           concurrencyLimit = 3;
         };
+        "nemotron-3.5-bolt-e2b" = {
+          litellm.model_info = {
+            input_cost_per_token = 0.00000005;
+            mode = "chat";
+            output_cost_per_token = 0.00000005;
+            supports_reasoning = true;
+          };
+          weights = {
+            repo = "nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB";
+            rev = "2d9e14bfc11f514814d65fd3c1f7126ded6cc524";
+            files."Nemotron-3.5-Bolt-E2B-Q4_K_M.gguf" = "ca72b685d193c997f7a118aa00d95bf82b6ca69de7b91e540b4b602ac570c014";
+          };
+          args = [
+            "--gpu-layers all"
+            "--split-mode none"
+            "--main-gpu 0"
+            "--ctx-size 65536"
+            "--flash-attn on"
+            "--jinja"
+            "--parallel 1"
+            "--temp 1.0"
+            "--top-p 0.95"
+            "--no-ui"
+          ];
+          ttl = 3600;
+          concurrencyLimit = 2;
+        };
+        "nemotron-3.5-bolt-e4b" = {
+          litellm.model_info = {
+            input_cost_per_token = 0.00000005;
+            mode = "chat";
+            output_cost_per_token = 0.00000005;
+            supports_reasoning = true;
+          };
+          weights = {
+            repo = "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB";
+            rev = "f42033d1f1cbbb6c01610ee05d33644e7a611f49";
+            files."Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf" = "813360d24b7a366bd376f6ad479d4064d33c00568a9ca69eee514832f31f6514";
+          };
+          args = [
+            "--gpu-layers all"
+            "--split-mode none"
+            "--main-gpu 0"
+            "--ctx-size 65536"
+            "--flash-attn on"
+            "--jinja"
+            "--parallel 1"
+            "--temp 1.0"
+            "--top-p 0.95"
+            "--no-ui"
+          ];
+          ttl = 3600;
+          concurrencyLimit = 2;
+        };
         "whisper-large-v3-turbo" = {
           litellm.model_info = {
             input_cost_per_second = 0.00001;
@@ -1179,6 +1233,8 @@
               "caveling-2-mini"
               "orcacyber-nano-1.0"
               "minicpm5-15b-a2.5b"
+              "nemotron-3.5-bolt-e2b"
+              "nemotron-3.5-bolt-e4b"
               "haru-4b"
             ]
             ++ builtins.attrNames inputs.dotfiles-private.lib.mediabusModels;
