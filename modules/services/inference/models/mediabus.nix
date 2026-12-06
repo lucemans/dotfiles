@@ -11,6 +11,7 @@
             input_cost_per_token = 0.0000002;
             mode = "chat";
             output_cost_per_token = 0.0000002;
+            supports_reasoning = true;
           };
           weights = {
             repo = "unsloth/Qwen3.6-35B-A3B-GGUF";
@@ -48,6 +49,7 @@
             input_cost_per_token = 0.0000002;
             mode = "chat";
             output_cost_per_token = 0.0000002;
+            supports_reasoning = true;
           };
           weights = {
             repo = "unsloth/Qwen4-35B-A3B-GGUF";
@@ -59,7 +61,7 @@
           };
           args = [
             "--split-mode layer"
-            "--ctx-size 98304"
+            "--ctx-size 262144"
             "--flash-attn on"
             "--cache-type-k q4_0"
             "--cache-type-v q4_0"
@@ -287,6 +289,7 @@
             input_cost_per_token = 0.00000005;
             mode = "chat";
             output_cost_per_token = 0.00000005;
+            supports_reasoning = true;
           };
           weights = {
             repo = "bartowski/MiniCPM5-2B-GGUF";
@@ -307,6 +310,7 @@
             input_cost_per_token = 0.00000005;
             mode = "chat";
             output_cost_per_token = 0.00000005;
+            supports_reasoning = true;
           };
           weights = {
             repo = "openbmb/MiniCPM5-15B-A2.5B-GGUF";
@@ -443,6 +447,7 @@
             input_cost_per_token = 0.0000002;
             mode = "chat";
             output_cost_per_token = 0.0000002;
+            supports_reasoning = true;
           };
           weights = {
             repo = "ggml-org/Flint-GGUF";
@@ -466,6 +471,7 @@
             input_cost_per_token = 0.0000002;
             mode = "chat";
             output_cost_per_token = 0.0000002;
+            supports_reasoning = true;
           };
           weights = {
             repo = "ggml-org/Flint-v1.1-GGUF";
@@ -493,6 +499,7 @@
             input_cost_per_token = 0.0000002;
             mode = "chat";
             output_cost_per_token = 0.0000002;
+            supports_reasoning = true;
           };
           weights = {
             repo = "bartowski/Nanbeige_Nanbeige4.3-33B-GGUF";
@@ -597,6 +604,7 @@
             input_cost_per_token = 0.00000005;
             mode = "chat";
             output_cost_per_token = 0.00000005;
+            supports_reasoning = true;
           };
           weights = {
             repo = "bartowski/allenai_DR-Tulu2-4B-GGUF";
@@ -809,6 +817,7 @@
             input_cost_per_token = 0.0000002;
             mode = "chat";
             output_cost_per_token = 0.0000002;
+            supports_reasoning = true;
           };
           weights = {
             repo = "unsloth/Inkling-2-Mini-GGUF";
@@ -835,6 +844,7 @@
             input_cost_per_token = 0.0000002;
             mode = "chat";
             output_cost_per_token = 0.0000002;
+            supports_reasoning = true;
           };
           weights = {
             repo = "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF";
@@ -864,6 +874,7 @@
             input_cost_per_token = 0.0000002;
             mode = "chat";
             output_cost_per_token = 0.0000002;
+            supports_reasoning = true;
           };
           weights = {
             repo = "orcarouter/Inkling-2-Mini-abliterated-GGUF";
@@ -894,6 +905,7 @@
             input_cost_per_token = 0.0000002;
             mode = "chat";
             output_cost_per_token = 0.0000002;
+            supports_reasoning = true;
           };
           weights = {
             repo = "caveman-so/caveling-2-mini-GSQ-RCO-GGUF";
@@ -923,6 +935,7 @@
             input_cost_per_token = 0.0000002;
             mode = "chat";
             output_cost_per_token = 0.0000002;
+            supports_reasoning = true;
           };
           weights = {
             repo = "orcarouter/OrcaCyber-Nano-1.0";
@@ -954,6 +967,7 @@
             input_cost_per_token = 0.0000002;
             mode = "chat";
             output_cost_per_token = 0.0000002;
+            supports_reasoning = true;
           };
           weights = {
             repo = "prism-ml/Ternary-Bonsai-2.5-27B-GGUF";
