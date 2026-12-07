@@ -408,16 +408,16 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1795989122,
-        "narHash": "sha256-aXrR8HeY2Cee+GbMWN1BwsF17wMjnBqIAtpQIjNrEos=",
-        "ref": "refs/tags/v0.0.8",
-        "rev": "22bb84c9478f6287b5464688659542045c187062",
-        "revCount": 277,
+        "lastModified": 1796685489,
+        "narHash": "sha256-wUplKRuAqme5nNtDGlPYVHSpS9HnD/KOhfpoPzvWdPU=",
+        "ref": "refs/tags/v0.0.9",
+        "rev": "7833f4b56496a43a21ed5ea53f7320fc4864595a",
+        "revCount": 288,
         "type": "git",
         "url": "ssh://git@100.127.0.11:2222/v3xlabs/duplex.git"
       },
       "original": {
-        "ref": "refs/tags/v0.0.8",
+        "ref": "refs/tags/v0.0.9",
         "type": "git",
         "url": "ssh://git@100.127.0.11:2222/v3xlabs/duplex.git"
       }
@@ -955,16 +955,16 @@
         "rust-overlay": "rust-overlay_5"
       },
       "locked": {
-        "lastModified": 1796652038,
-        "narHash": "sha256-uZoOJGW3lC/1RBMs0QXE1Ve8fpBxNdwNNSr2wOsBXVQ=",
-        "ref": "refs/tags/v0.1.0",
-        "rev": "f5917001b7c2f16504bc20914fd853c60c2b227e",
-        "revCount": 162,
+        "lastModified": 1796686871,
+        "narHash": "sha256-sGyWkjq5YgBbcQ9tdMWZ8+LzXVKvK0ke4e3aRHnZLRk=",
+        "ref": "refs/tags/v0.1.2",
+        "rev": "1a3dc12b189bec6c115d5a8afec31178d1468633",
+        "revCount": 170,
         "type": "git",
         "url": "ssh://git@100.127.0.11:2222/v3xlabs/kettle-butler.git"
       },
       "original": {
-        "ref": "refs/tags/v0.1.0",
+        "ref": "refs/tags/v0.1.2",
         "type": "git",
         "url": "ssh://git@100.127.0.11:2222/v3xlabs/kettle-butler.git"
       }
@@ -1677,11 +1677,11 @@
         "nixpkgs": "nixpkgs_9"
       },
       "locked": {
-        "lastModified": 1796666818,
-        "narHash": "sha256-QFDKL+X+RTADAKAeLtchl8dOLLJVaJ7GSoheX1iqK9E=",
+        "lastModified": 1796684102,
+        "narHash": "sha256-rAV4/j5gjxuyH44qlcaN5nQHiv51SuZjBYS+/w1ukxw=",
         "ref": "refs/heads/master",
-        "rev": "91cf2364f541c2cabbbe5357c746f08ebac9dcee",
-        "revCount": 13,
+        "rev": "aa087a74961821551ea94960353ddf1a54818134",
+        "revCount": 18,
         "type": "git",
         "url": "ssh://git@100.127.0.11:2222/v3xlabs/playground.git"
       },
