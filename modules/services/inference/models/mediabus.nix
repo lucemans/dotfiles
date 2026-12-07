@@ -77,6 +77,36 @@
           ttl = 900;
           concurrencyLimit = 2;
         };
+        "qwen4-35b-a3b-obliterated" = {
+          litellm.model_info = {
+            input_cost_per_token = 0.0000002;
+            mode = "chat";
+            output_cost_per_token = 0.0000002;
+            supports_reasoning = true;
+          };
+          weights = {
+            repo = "OBLITERATUS/Qwen4-35B-A3B-OBLITERATED";
+            rev = "f0e908ccd78b6138c1282bf95c45c3750c72a148";
+            files."gguf/Qwen4-35B-A3B-OBLITERATED-Q4_K_M.gguf" = "e5af2a09952a692de0b534f4bbc9569f5a60efb4cf0928aa0d745f43c01081fa";
+          };
+          args = [
+            "--split-mode layer"
+            "--ctx-size 262144"
+            "--flash-attn on"
+            "--cache-type-k q4_0"
+            "--cache-type-v q4_0"
+            "--jinja"
+            "--temp 0.7"
+            "--top-p 0.95"
+            "--top-k 0"
+            "--min-p 0.08"
+            "--presence-penalty 0.0"
+            "--repeat-penalty 1.0"
+            "--parallel 1"
+          ];
+          ttl = 900;
+          concurrencyLimit = 2;
+        };
         "qwen3-8b-dflash" = {
           weights = {
             repo = "ggml-org/Qwen3-8B-GGUF";
@@ -1297,6 +1327,7 @@
               "fish-drama3"
               "qwen3.6-35b-a3b"
               "qwen4-35b-a3b"
+              "qwen4-35b-a3b-obliterated"
               "flint-1"
               "flint-1.1"
               "nanbeige4.3-33b"
