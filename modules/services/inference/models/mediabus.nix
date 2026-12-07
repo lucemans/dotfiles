@@ -595,7 +595,7 @@
             "--jinja"
             "--parallel 1"
             "--no-ui"
-            "--temp 0"
+            "--temp 0.5"
             "--top-p 1.0"
             "--top-k 0"
             "--min-p 0"
