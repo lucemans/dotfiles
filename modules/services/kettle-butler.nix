@@ -20,6 +20,14 @@ in {
             min = 40;
             max = 64;
           };
+          "kettle-butler/voice-hook-key" = {
+            once = {
+              encoding = "hex";
+              bytes = 32;
+            };
+            note = "The signing secret the Pebble Index 01 app uses for https://${services.butler.name}/hooks/voice.";
+            restartUnits = ["kettle-butler.service"];
+          };
           "kettle-butler/ingestarr-token" = {
             note = "An ingestarr api token, made on the API tokens page of ${services.ingestarr.name}.";
             restartUnits = ["kettle-butler-ingestarr.service"];
@@ -60,12 +68,18 @@ in {
             reasoning_budget = 512;
           };
         };
+
+        hooks.voice = {
+          adapter = "voice";
+          secret_file = "/run/credentials/kettle-butler.service/voice-hook-key";
+        };
       };
 
       secrets = {
         store-key = config.sauce.secrets."kettle-butler/store-key".path;
         oidc-client-secret = config.sauce.secrets."sso/kettle-butler".path;
         inference-v3x = config.sauce.secrets."kettle-butler/inference-token".path;
+        voice-hook-key = config.sauce.secrets."kettle-butler/voice-hook-key".path;
       };
 
       integrations = {
