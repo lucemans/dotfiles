@@ -1048,6 +1048,83 @@
           ttl = 3600;
           concurrencyLimit = 2;
         };
+        "thinkingcap-gemma-4-26b-a4b" = {
+          litellm.model_info = {
+            input_cost_per_token = 0.0000002;
+            mode = "chat";
+            output_cost_per_token = 0.0000002;
+            supports_reasoning = true;
+          };
+          weights = {
+            repo = "bottlecapai/ThinkingCap-gemma-4-26B-A4B-it-GGUF";
+            rev = "bb52b322579d218a9931261d6c9cd7403d80eb96";
+            files."ThinkingCap-gemma-4-26B-A4B-it-Q4_K_M.gguf" = "a8886c823fdc09694db766ba0e86eaf75e2a54ae676071ef73630868cc94c77b";
+          };
+          args = [
+            "--split-mode layer"
+            "--ctx-size 65536"
+            "--flash-attn on"
+            "--jinja"
+            "--parallel 1"
+            "--no-ui"
+            "--temp 1.0"
+            "--top-p 0.95"
+            "--top-k 64"
+          ];
+          ttl = 900;
+          concurrencyLimit = 2;
+        };
+        "gemma-4-26b-a4b" = {
+          litellm.model_info = {
+            input_cost_per_token = 0.0000002;
+            mode = "chat";
+            output_cost_per_token = 0.0000002;
+            supports_reasoning = true;
+          };
+          weights = {
+            repo = "unsloth/gemma-4-26B-A4B-it-GGUF";
+            rev = "c099eb48e663fd284577b04978a94ffccb261841";
+            files."gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf" = "ef728c8e0c337fd1067b947af006e38a9ef2419e56feced4fd29b4bf0636e30c";
+          };
+          args = [
+            "--split-mode layer"
+            "--ctx-size 65536"
+            "--flash-attn on"
+            "--jinja"
+            "--parallel 1"
+            "--no-ui"
+            "--temp 1.0"
+            "--top-p 0.95"
+            "--top-k 64"
+          ];
+          ttl = 900;
+          concurrencyLimit = 2;
+        };
+        "nemotron-3.5-lightning-30b-a3b" = {
+          litellm.model_info = {
+            input_cost_per_token = 0.0000002;
+            mode = "chat";
+            output_cost_per_token = 0.0000002;
+            supports_reasoning = true;
+          };
+          weights = {
+            repo = "unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF";
+            rev = "f2d3fe3694501008786e81e5f20360cbf715496a";
+            files."NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q4_K_M.gguf" = "edcb5d4650796ed2fb412498de6f83b585862312c747ddb74f0ea04b22206181";
+          };
+          args = [
+            "--split-mode layer"
+            "--ctx-size 65536"
+            "--flash-attn on"
+            "--jinja"
+            "--parallel 1"
+            "--no-ui"
+            "--temp 1.0"
+            "--top-p 0.95"
+          ];
+          ttl = 900;
+          concurrencyLimit = 2;
+        };
         "whisper-large-v3-turbo" = {
           litellm.model_info = {
             input_cost_per_second = 0.00001;
@@ -1235,6 +1312,9 @@
               "minicpm5-15b-a2.5b"
               "nemotron-3.5-bolt-e2b"
               "nemotron-3.5-bolt-e4b"
+              "thinkingcap-gemma-4-26b-a4b"
+              "gemma-4-26b-a4b"
+              "nemotron-3.5-lightning-30b-a3b"
               "haru-4b"
             ]
             ++ builtins.attrNames inputs.dotfiles-private.lib.mediabusModels;
