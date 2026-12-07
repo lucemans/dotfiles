@@ -206,6 +206,13 @@ in {
       upstream = "${hosts.v3x-watch.address}:3200";
       access = [];
     };
+    butler = {
+      name = "butler.${zone}";
+      title = "Butler";
+      icon = "bin";
+      upstream = "${hosts.v3x-watch.address}:3300";
+      access = [];
+    };
     shelf = {
       name = "shelf.${zone}";
       title = "Shelf";
@@ -296,7 +303,7 @@ in {
     }
     {
       title = "Tools";
-      services = ["code" "forge" "chat" "duplex" "dmn" "usage" "agent" "inference" "playground" "llamaTeapot" "llamaMediabus"];
+      services = ["code" "forge" "chat" "duplex" "dmn" "butler" "usage" "agent" "inference" "playground" "llamaTeapot" "llamaMediabus"];
     }
     {
       title = "Media";

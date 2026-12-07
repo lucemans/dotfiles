@@ -19,6 +19,7 @@ _: {
       self.nixosModules.duplex
       self.nixosModules.dmn
       self.nixosModules.radicale
+      self.nixosModules.kettleButler
       self.nixosModules.backup
     ];
 
@@ -93,6 +94,14 @@ _: {
           "/var/lib/nixos"
           {
             directory = "/var/lib/private/ingestarr";
+            user = "-";
+            group = "-";
+            mode = "0700";
+            configureParent = true;
+            parent.mode = "0700";
+          }
+          {
+            directory = "/var/lib/private/kettle-butler";
             user = "-";
             group = "-";
             mode = "0700";

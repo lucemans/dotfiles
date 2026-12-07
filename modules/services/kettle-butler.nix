@@ -1,0 +1,98 @@
+{inputs, ...}: let
+  inherit (import ../network/services.nix) services;
+in {
+  flake.nixosModules.kettleButler = {
+    config,
+    lib,
+    ...
+  }: {
+    imports = [inputs.kettle-butler.nixosModules.default];
+
+    sauce = let
+      feeds = map (feed: "missiond/ics-${feed.name}") config.services.kettle-butler.integrations.caldav.subscriptions;
+    in {
+      read = ["sso/kettle-butler"] ++ feeds;
+
+      secrets =
+        {
+          "kettle-butler/store-key".once = {
+            encoding = "alphanum";
+            min = 40;
+            max = 64;
+          };
+          "kettle-butler/ingestarr-token" = {
+            note = "An ingestarr api token, made on the API tokens page of ${services.ingestarr.name}.";
+            restartUnits = ["kettle-butler-ingestarr.service"];
+          };
+          "kettle-butler/inference-token" = {
+            note = "A LiteLLM key that Luc makes for kettle-butler on ${services.inference.name}, so its spend is tracked on its own. Set it with `sauce set`.";
+            restartUnits = ["kettle-butler.service"];
+          };
+          "sso/kettle-butler".restartUnits = ["kettle-butler.service"];
+        }
+        // lib.genAttrs feeds (_: {restartUnits = ["kettle-butler-caldav.service"];});
+    };
+
+    v3x.backup.paths = ["/var/lib/private/kettle-butler"];
+
+    services.kettle-butler = {
+      enable = true;
+
+      settings = {
+        daemon = {
+          bind = "${config.v3x.address}:3300";
+          allowed_hosts = [services.butler.name];
+        };
+
+        auth.oidc = {
+          issuer = "https://${services.auth.name}/oauth2/openid/kettle-butler";
+          client_id = "kettle-butler";
+          base_url = "https://${services.butler.name}";
+          allowed_groups = ["kettle_butler_users@${services.auth.name}"];
+        };
+
+        inference = {
+          backends.v3x.url = "https://${services.inference.name}";
+          roles.main = {
+            backend = "v3x";
+            model = "v3x-m/gemma-4-26b-a4b";
+            thinking = true;
+            reasoning_budget = 512;
+          };
+        };
+      };
+
+      secrets = {
+        store-key = config.sauce.secrets."kettle-butler/store-key".path;
+        oidc-client-secret = config.sauce.secrets."sso/kettle-butler".path;
+        inference-v3x = config.sauce.secrets."kettle-butler/inference-token".path;
+      };
+
+      integrations = {
+        ingestarr = {
+          enable = true;
+          url = "http://${config.services.ingestarr.host}:${toString config.services.ingestarr.port}";
+          tokenFile = config.sauce.secrets."kettle-butler/ingestarr-token".path;
+        };
+
+        caldav = let
+          calendars = ["ef" "ef-protocol" "v3x" "personal"];
+        in {
+          enable = true;
+          subscriptions =
+            map (name: {
+              inherit name;
+              urlFile = config.sauce.secrets."missiond/ics-${name}".path;
+            })
+            calendars;
+        };
+      };
+    };
+
+    systemd.services.kettle-butler = {
+      after = ["wireguard-wg0.service"];
+      wants = ["wireguard-wg0.service"];
+      unitConfig.RequiresMountsFor = ["/var/lib/private/kettle-butler"];
+    };
+  };
+}

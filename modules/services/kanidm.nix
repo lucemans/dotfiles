@@ -37,6 +37,7 @@ in {
 
         groups.librechat_users = {};
         groups.freshrss_users = {};
+        groups.kettle_butler_users = {};
         extraJsonFile = config.sauce.secrets."kanidm/people".path;
 
         groups.f0 = {};
@@ -51,7 +52,7 @@ in {
         persons.luc = {
           displayName = "Luc";
           mailAddresses = ["luc@v3x.email"];
-          groups = ["librechat_users" "freshrss_users" "litellm_users" "kettle_forge_users" "ingestarr_users"];
+          groups = ["librechat_users" "freshrss_users" "litellm_users" "kettle_forge_users" "ingestarr_users" "kettle_butler_users"];
         };
 
         systems.oauth2.librechat = {
@@ -98,6 +99,15 @@ in {
           preferShortUsername = true;
           scopeMaps.ingestarr_users = ["openid" "profile" "groups"];
         };
+
+        systems.oauth2.kettle-butler = {
+          displayName = services.butler.title;
+          originUrl = "https://${services.butler.name}/auth/callback";
+          originLanding = "https://${services.butler.name}";
+          basicSecretFile = config.sauce.secrets."sso/kettle-butler".path;
+          preferShortUsername = true;
+          scopeMaps.kettle_butler_users = ["openid" "profile" "groups"];
+        };
       };
     };
 
@@ -113,6 +123,15 @@ in {
       // {
         "kanidm/people" = {
           maxLength = 1020;
+          owner = "kanidm";
+          restartUnits = ["kanidm.service"];
+        };
+        "sso/kettle-butler" = {
+          generator = {
+            encoding = "base64url";
+            min = 64;
+            max = 128;
+          };
           owner = "kanidm";
           restartUnits = ["kanidm.service"];
         };

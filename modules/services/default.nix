@@ -23,6 +23,7 @@
     ./ntfy.nix
     ./duplex.nix
     ./dmn.nix
+    ./kettle-butler.nix
     ./music-assistant.nix
     ./radicale.nix
     ./mail
