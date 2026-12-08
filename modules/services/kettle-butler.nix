@@ -32,6 +32,10 @@ in {
             note = "An ingestarr api token, made on the API tokens page of ${services.ingestarr.name}.";
             restartUnits = ["kettle-butler-ingestarr.service"];
           };
+          "kettle-butler/hass-token" = {
+            note = "A long-lived access token from the Home Assistant profile page.";
+            restartUnits = ["kettle-butler-hass.service"];
+          };
           "kettle-butler/inference-token" = {
             note = "A LiteLLM key that Luc makes for kettle-butler on ${services.inference.name}, so its spend is tracked on its own. Set it with `sauce set`.";
             restartUnits = ["kettle-butler.service"];
@@ -67,6 +71,11 @@ in {
             thinking = true;
             reasoning_budget = 512;
           };
+          roles.small = {
+            backend = "v3x";
+            model = "v3x-m/nemotron-3.5-bolt-e4b";
+            thinking = false;
+          };
         };
 
         hooks.voice = {
@@ -87,6 +96,13 @@ in {
           enable = true;
           url = "http://${config.services.ingestarr.host}:${toString config.services.ingestarr.port}";
           tokenFile = config.sauce.secrets."kettle-butler/ingestarr-token".path;
+        };
+
+        hass = {
+          enable = true;
+          url = "https://${services.home.name}";
+          tokenFile = config.sauce.secrets."kettle-butler/hass-token".path;
+          allow.domains = ["sensor" "binary_sensor" "climate" "light" "switch" "person" "weather"];
         };
 
         caldav = let
