@@ -681,89 +681,6 @@
           ttl = 3600;
           concurrencyLimit = 8;
         };
-        "titlegen" = {
-          litellm.model_info = {
-            input_cost_per_token = 0.00000005;
-            mode = "chat";
-            output_cost_per_token = 0.00000005;
-          };
-          weights = {
-            repo = "unsloth/Qwen3-4B-Instruct-2507-GGUF";
-            rev = "a06e946bb6b655725eafa393f4a9745d460374c9";
-            files."Qwen3-4B-Instruct-2507-Q4_K_M.gguf" = "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597";
-          };
-          args = [
-            "--gpu-layers all"
-            "--split-mode none"
-            "--main-gpu 1"
-            "--ctx-size 16384"
-            "--flash-attn on"
-            "--jinja"
-            "--temp 0.1"
-            "--top-k 50"
-            "--repeat-penalty 1.1"
-            "--grammar-file ${./grammars/title.gbnf}"
-            "--parallel 2"
-            "--no-ui"
-          ];
-          ttl = 0;
-          concurrencyLimit = 4;
-        };
-        "summarizer" = {
-          litellm.model_info = {
-            input_cost_per_token = 0.00000005;
-            mode = "chat";
-            output_cost_per_token = 0.00000005;
-          };
-          weights = {
-            repo = "LiquidAI/LFM3-1.7B-GGUF";
-            rev = "bad5729bba61d076fff20d2548e62526665af215";
-            files."LFM3-1.7B-Q8_0.gguf" = "8f6b24182258205e9e01e21f1f24a1f208c1e8115578825d202ce39976af20b6";
-          };
-          args = [
-            "--gpu-layers all"
-            "--split-mode none"
-            "--main-gpu 1"
-            "--ctx-size 32768"
-            "--flash-attn on"
-            "--jinja"
-            "--reasoning off"
-            "--temp 0.3"
-            "--grammar-file ${./grammars/summary.gbnf}"
-            "--parallel 2"
-            "--no-ui"
-          ];
-          ttl = 0;
-          concurrencyLimit = 4;
-        };
-        "suggester" = {
-          litellm.model_info = {
-            input_cost_per_token = 0.00000005;
-            mode = "chat";
-            output_cost_per_token = 0.00000005;
-          };
-          weights = {
-            repo = "unsloth/Qwen3-4B-Instruct-2507-GGUF";
-            rev = "a06e946bb6b655725eafa393f4a9745d460374c9";
-            files."Qwen3-4B-Instruct-2507-Q4_K_M.gguf" = "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597";
-          };
-          args = [
-            "--gpu-layers all"
-            "--split-mode none"
-            "--main-gpu 1"
-            "--ctx-size 8192"
-            "--flash-attn on"
-            "--jinja"
-            "--temp 0.8"
-            "--top-k 50"
-            "--repeat-penalty 1.1"
-            "--grammar-file ${./grammars/suggest.gbnf}"
-            "--parallel 2"
-            "--no-ui"
-          ];
-          ttl = 0;
-          concurrencyLimit = 4;
-        };
         "humanizer-12b" = {
           litellm.model_info = {
             input_cost_per_token = 0.0000002;
@@ -1176,6 +1093,117 @@
           input_cost_per_character = 0.000005;
           mode = "audio_speech";
         };
+
+        "nemotron-3.5-bolt-e2b-mini" = {
+          litellm.model_info = {
+            input_cost_per_token = 0.00000005;
+            mode = "chat";
+            output_cost_per_token = 0.00000005;
+            supports_reasoning = true;
+          };
+          weights = {
+            repo = "nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB";
+            rev = "2d9e14bfc11f514814d65fd3c1f7126ded6cc524";
+            files."Nemotron-3.5-Bolt-E2B-Q4_K_M.gguf" = "ca72b685d193c997f7a118aa00d95bf82b6ca69de7b91e540b4b602ac570c014";
+          };
+          args = [
+            "--gpu-layers all"
+            "--split-mode none"
+            "--main-gpu 0"
+            "--ctx-size 32768"
+            "--flash-attn on"
+            "--jinja"
+            "--parallel 1"
+            "--temp 1.0"
+            "--top-p 0.95"
+            "--no-ui"
+          ];
+          ttl = 3600;
+          concurrencyLimit = 2;
+        };
+        "titlegen" = {
+          litellm.model_info = {
+            input_cost_per_token = 0.00000005;
+            mode = "chat";
+            output_cost_per_token = 0.00000005;
+          };
+          weights = {
+            repo = "unsloth/Qwen3-4B-Instruct-2507-GGUF";
+            rev = "a06e946bb6b655725eafa393f4a9745d460374c9";
+            files."Qwen3-4B-Instruct-2507-Q4_K_M.gguf" = "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597";
+          };
+          args = [
+            "--gpu-layers all"
+            "--split-mode none"
+            "--main-gpu 1"
+            "--ctx-size 16384"
+            "--flash-attn on"
+            "--jinja"
+            "--temp 0.1"
+            "--top-k 50"
+            "--repeat-penalty 1.1"
+            "--grammar-file ${./grammars/title.gbnf}"
+            "--parallel 2"
+            "--no-ui"
+          ];
+          ttl = 0;
+          concurrencyLimit = 4;
+        };
+        "summarizer" = {
+          litellm.model_info = {
+            input_cost_per_token = 0.00000005;
+            mode = "chat";
+            output_cost_per_token = 0.00000005;
+          };
+          weights = {
+            repo = "LiquidAI/LFM3-1.7B-GGUF";
+            rev = "bad5729bba61d076fff20d2548e62526665af215";
+            files."LFM3-1.7B-Q8_0.gguf" = "8f6b24182258205e9e01e21f1f24a1f208c1e8115578825d202ce39976af20b6";
+          };
+          args = [
+            "--gpu-layers all"
+            "--split-mode none"
+            "--main-gpu 1"
+            "--ctx-size 32768"
+            "--flash-attn on"
+            "--jinja"
+            "--reasoning off"
+            "--temp 0.3"
+            "--grammar-file ${./grammars/summary.gbnf}"
+            "--parallel 2"
+            "--no-ui"
+          ];
+          ttl = 0;
+          concurrencyLimit = 4;
+        };
+        "suggester" = {
+          litellm.model_info = {
+            input_cost_per_token = 0.00000005;
+            mode = "chat";
+            output_cost_per_token = 0.00000005;
+          };
+          weights = {
+            repo = "unsloth/Qwen3-4B-Instruct-2507-GGUF";
+            rev = "a06e946bb6b655725eafa393f4a9745d460374c9";
+            files."Qwen3-4B-Instruct-2507-Q4_K_M.gguf" = "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597";
+          };
+          args = [
+            "--gpu-layers all"
+            "--split-mode none"
+            "--main-gpu 1"
+            "--ctx-size 8192"
+            "--flash-attn on"
+            "--jinja"
+            "--temp 0.8"
+            "--top-k 50"
+            "--repeat-penalty 1.1"
+            "--grammar-file ${./grammars/suggest.gbnf}"
+            "--parallel 2"
+            "--no-ui"
+          ];
+          ttl = 0;
+          concurrencyLimit = 4;
+        };
       }
       // inputs.dotfiles-private.lib.mediabusModels;
   };
@@ -1329,13 +1357,23 @@
               "caveling-2-mini"
               "orcacyber-nano-1.0"
               "minicpm5-15b-a2.5b"
+              "nemotron-3.5-bolt-e4b"
               "nemotron-3.5-bolt-e2b"
-              "thinkingcap-gemma-4-26b-a4b"
-              "gemma-4-26b-a4b"
               "nemotron-3.5-lightning-30b-a3b"
+              "gemma-4-26b-a4b"
+              "thinkingcap-gemma-4-26b-a4b"
               "haru-4b"
             ]
             ++ builtins.attrNames inputs.dotfiles-private.lib.mediabusModels;
+        };
+
+        groups.mini = {
+          true = false;
+          exclusive = false;
+          persistent = true;
+          members = [
+            "nemotron-3.5-bolt-e2b-mini"
+          ];
         };
 
         groups.smol = {
@@ -1346,7 +1384,6 @@
             "titlegen"
             "summarizer"
             "suggester"
-            "nemotron-3.5-bolt-e4b"
           ];
         };
 

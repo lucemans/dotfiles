@@ -1,6 +1,6 @@
 ---
 name: visualize
-description: Used when showing data, decisions, or findings 
+description: Used when showing data, decisions, or findings
 ---
 
 # Visualize to the User
