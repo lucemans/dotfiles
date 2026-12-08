@@ -30,6 +30,8 @@
         uvicorn
       ]);
 in {
+  inherit python;
+
   files =
     lib.mapAttrsToList (file: sha256: {
       inherit repo rev file sha256;

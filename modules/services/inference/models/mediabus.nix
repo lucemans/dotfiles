@@ -1297,12 +1297,17 @@
       inherit pkgs;
       dir = modelsDir;
     };
+    mirage = import ../image/mirage.nix {
+      inherit pkgs;
+      inherit (ben3) python;
+      dir = modelsDir;
+    };
     clipstral = import ../embedding/clipstral.nix {
       inherit pkgs;
       dir = modelsDir;
     };
 
-    modelFiles = served.files ++ [fish.file qwen3Tts.file haru.file] ++ ben3.files ++ zonos.files ++ clipstral.files;
+    modelFiles = served.files ++ [fish.file qwen3Tts.file haru.file] ++ ben3.files ++ mirage.files ++ zonos.files ++ clipstral.files;
   in {
     sauce.secrets."huggingface/token".note = "A read-only fine-grained Hugging Face token with access to the gated repos of llama-models-fetch.";
 
@@ -1365,6 +1370,7 @@
             "qwen3-tts" = qwen3Tts.swap;
             "haru-4b" = haru.swap;
             "ben3" = ben3.swap;
+            "mirage" = mirage.swap;
             "clipstral" = clipstral.swap;
           }
           // zonos.swap;

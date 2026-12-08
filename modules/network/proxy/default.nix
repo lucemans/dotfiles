@@ -105,6 +105,11 @@ in {
               rewrite * /upstream/ben3/v1/images/background-removal
               reverse_proxy ${services.llamaMediabus.upstream}
             }''
+        ''
+          handle /v1/images/objects {
+              rewrite * /upstream/mirage/v1/images/objects
+              reverse_proxy ${services.llamaMediabus.upstream}
+            }''
         "reverse_proxy /v1/* ${svc.upstream}"
         "root * ${sites.${key}}"
         "try_files {path} /index.html"
