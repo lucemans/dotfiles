@@ -85,7 +85,7 @@
     duplex.url = "git+ssh://git@100.127.0.11:2222/v3xlabs/duplex.git?ref=refs/tags/v0.0.9";
     duplex.inputs.nixpkgs.follows = "nixpkgs";
     dmn.url = "git+ssh://git@100.127.0.11:2222/v3xlabs/dmn.git?ref=master";
-    kettle-butler.url = "git+ssh://git@100.127.0.11:2222/v3xlabs/kettle-butler.git?ref=refs/tags/v0.1.2";
+    kettle-butler.url = "git+ssh://git@100.127.0.11:2222/v3xlabs/kettle-butler.git?ref=refs/tags/v0.1.4";
     playground.url = "git+ssh://git@100.127.0.11:2222/v3xlabs/playground.git";
     secret-sauce.url = "git+ssh://git@100.127.0.11:2222/v3xlabs/secret-sauce.git";
     secret-sauce.inputs.nixpkgs.follows = "nixpkgs";
