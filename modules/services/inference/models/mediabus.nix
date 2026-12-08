@@ -471,7 +471,6 @@
           ];
           concurrencyLimit = 4;
         };
-
         "flint-1" = {
           litellm.model_info = {
             input_cost_per_token = 0.0000002;
@@ -495,7 +494,6 @@
           ttl = 900;
           concurrencyLimit = 2;
         };
-
         "flint-1.1" = {
           litellm.model_info = {
             input_cost_per_token = 0.0000002;
@@ -523,7 +521,6 @@
           ttl = 900;
           concurrencyLimit = 2;
         };
-
         "nanbeige4.3-33b" = {
           litellm.model_info = {
             input_cost_per_token = 0.0000002;
@@ -549,7 +546,6 @@
           ttl = 900;
           concurrencyLimit = 2;
         };
-
         "sage-a1.5" = {
           litellm.model_info = {
             input_cost_per_token = 0.0000002;
@@ -575,7 +571,6 @@
           ttl = 900;
           concurrencyLimit = 2;
         };
-
         "unlimited-svg" = {
           litellm.model_info = {
             input_cost_per_token = 0.0000002;
@@ -603,7 +598,6 @@
           ttl = 900;
           concurrencyLimit = 2;
         };
-
         "spark-x2.6-4b" = {
           litellm.model_info = {
             input_cost_per_token = 0.00000005;
@@ -628,7 +622,6 @@
           ttl = 3600;
           concurrencyLimit = 8;
         };
-
         "dr-tulu2-4b" = {
           litellm.model_info = {
             input_cost_per_token = 0.00000005;
@@ -661,7 +654,6 @@
           ttl = 3600;
           concurrencyLimit = 2;
         };
-
         "lfm3-1.7b" = {
           litellm.model_info = {
             input_cost_per_token = 0.00000005;
@@ -689,7 +681,6 @@
           ttl = 3600;
           concurrencyLimit = 8;
         };
-
         "titlegen" = {
           litellm.model_info = {
             input_cost_per_token = 0.00000005;
@@ -718,7 +709,6 @@
           ttl = 0;
           concurrencyLimit = 4;
         };
-
         "summarizer" = {
           litellm.model_info = {
             input_cost_per_token = 0.00000005;
@@ -746,7 +736,6 @@
           ttl = 0;
           concurrencyLimit = 4;
         };
-
         "suggester" = {
           litellm.model_info = {
             input_cost_per_token = 0.00000005;
@@ -775,7 +764,6 @@
           ttl = 0;
           concurrencyLimit = 4;
         };
-
         "humanizer-12b" = {
           litellm.model_info = {
             input_cost_per_token = 0.0000002;
@@ -1342,7 +1330,6 @@
               "orcacyber-nano-1.0"
               "minicpm5-15b-a2.5b"
               "nemotron-3.5-bolt-e2b"
-              "nemotron-3.5-bolt-e4b"
               "thinkingcap-gemma-4-26b-a4b"
               "gemma-4-26b-a4b"
               "nemotron-3.5-lightning-30b-a3b"
@@ -1359,10 +1346,7 @@
             "titlegen"
             "summarizer"
             "suggester"
-            "whisper-large-v3-turbo"
-            "qwen3-tts"
-            "ben3"
-            "clipstral"
+            "nemotron-3.5-bolt-e4b"
           ];
         };
 
