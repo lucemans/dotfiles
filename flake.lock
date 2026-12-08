@@ -955,16 +955,16 @@
         "rust-overlay": "rust-overlay_5"
       },
       "locked": {
-        "lastModified": 1796696447,
-        "narHash": "sha256-g74d+chTJCzQFKa78sEruksB4PNEq2fAXy0z2LvGrw0=",
-        "ref": "refs/tags/v0.1.4",
-        "rev": "71669cd17b63ea49ca94059095095d4750a3589b",
-        "revCount": 192,
+        "lastModified": 1796745826,
+        "narHash": "sha256-LPfPqwkS2QddH8iBl36e9AORogNuxCx4Ri+jMgrXoLE=",
+        "ref": "refs/tags/v0.1.5",
+        "rev": "509443061f3fc4f109e648df9e779741ab3166e8",
+        "revCount": 239,
         "type": "git",
         "url": "ssh://git@100.127.0.11:2222/v3xlabs/kettle-butler.git"
       },
       "original": {
-        "ref": "refs/tags/v0.1.4",
+        "ref": "refs/tags/v0.1.5",
         "type": "git",
         "url": "ssh://git@100.127.0.11:2222/v3xlabs/kettle-butler.git"
       }

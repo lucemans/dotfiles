@@ -4,6 +4,7 @@ in {
   flake.nixosModules.kettleButler = {
     config,
     lib,
+    pkgs,
     ...
   }: {
     imports = [inputs.kettle-butler.nixosModules.default];
@@ -50,6 +51,8 @@ in {
     services.kettle-butler = {
       enable = true;
 
+      browser = "${pkgs.playwright-driver.browsers-chromium}/chromium-${pkgs.playwright-driver.browsersJSON.chromium.revision}/chrome-linux64/chrome";
+
       settings = {
         daemon = {
           bind = "${config.v3x.address}:3300";
@@ -73,8 +76,8 @@ in {
           };
           roles.small = {
             backend = "v3x";
-            model = "v3x-m/nemotron-3.5-bolt-e4b";
-            thinking = false;
+            model = "v3x-m/nemotron-3.5-bolt-e2b-mini";
+            thinking = true;
           };
         };
 
@@ -115,6 +118,11 @@ in {
               urlFile = config.sauce.secrets."missiond/ics-${name}".path;
             })
             calendars;
+        };
+
+        searxng = {
+          enable = true;
+          url = "http://${services.search.upstream}";
         };
       };
     };
