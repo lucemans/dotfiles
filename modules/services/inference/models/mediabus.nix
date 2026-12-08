@@ -12,12 +12,14 @@
             mode = "chat";
             output_cost_per_token = 0.0000002;
             supports_reasoning = true;
+            supports_vision = true;
           };
           weights = {
             repo = "unsloth/Qwen3.6-35B-A3B-GGUF";
             rev = "a483e9e6cbd595906af30beda3187c2663a1118c";
             files."Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf" = "707a55a8a4397ecde44de0c499d3e68c1ad1d240d1da65826b4949d1043f4450";
           };
+          fileArgs."--mmproj".files."mmproj-F16.gguf" = "8971ee4f331ff0a4c609374f32984b3d4e6dc086c0aa35f1d637fad1829e887f";
           fileArgs."--model-draft" = {
             repo = "aminya/Qwen3.6-35B-A3B-DFlash2-GGUF";
             rev = "1e26e3499d865b9d2fc55e019d65b3f0e8ab6846";
@@ -50,6 +52,7 @@
             mode = "chat";
             output_cost_per_token = 0.0000002;
             supports_reasoning = true;
+            supports_vision = true;
           };
           weights = {
             repo = "unsloth/Qwen4-35B-A3B-GGUF";
@@ -59,6 +62,7 @@
               "UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf" = "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4";
             };
           };
+          fileArgs."--mmproj".files."mmproj-BF16.gguf" = "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e";
           args = [
             "--split-mode layer"
             "--ctx-size 262144"
@@ -239,12 +243,14 @@
             input_cost_per_token = 0.0000002;
             mode = "chat";
             output_cost_per_token = 0.0000002;
+            supports_vision = true;
           };
           weights = {
             repo = "meta-models/Muse-Glimmer-30B-GGUF";
             rev = "a0532f7263ee67f1e0a5f5c5fdcd50dd62fc9aa4";
             files."muse-glimmer-30B-kquant-17gb.gguf" = "7e9b74b7c8875e9e265695df9613bf6290f2392e479ce740495a129019c488d8";
           };
+          fileArgs."--mmproj".files."mmproj-kquant.gguf" = "f48b452316f9b213758e8659444029b961a24a07f99a1abb2a9f88b06f7c00c6";
           fileArgs."--spec-draft-model".files."dflash-kquant.gguf" = "27d9a805fa29b943cfb6ad4843367cd4eaaaf06bd452d8cc3e00a2cd18a677bc";
           args = [
             "--spec-draft-n-max 10"
@@ -270,12 +276,14 @@
             input_cost_per_token = 0.0000002;
             mode = "chat";
             output_cost_per_token = 0.0000002;
+            supports_vision = true;
           };
           weights = {
             repo = "unsloth/Qwen3.8-27B-GGUF";
             rev = "f1bfb127c64f7072bdd2cad55f258b9c8b2910fe";
             files."Qwen3.8-27B-UD-Q5_K_XL.gguf" = "176a6a3f034e9cdc447c10cd00329fc9b31002e6589b9295f2ad4f1eefe0f6ab";
           };
+          fileArgs."--mmproj".files."mmproj-F16.gguf" = "cbb841a9ee0636b2ec172f5bb8df2ea8dfeb01e90fe7c6126581d662a0b4e43e";
           fileArgs."--model-draft" = {
             repo = "unsloth/Qwen3.8-27B-GGUF";
             rev = "4ca720788d1e01f1bff70c033e0d0028fd02e502";
@@ -299,12 +307,14 @@
             input_cost_per_token = 0.0000001;
             mode = "chat";
             output_cost_per_token = 0.0000001;
+            supports_vision = true;
           };
           weights = {
             repo = "bartowski/nex-agi_Nex-N2.5-mini-GGUF";
             rev = "0048da1ad2ad33fdcf8b24bc12185cdebfe459d6";
             files."nex-agi_Nex-N2.5-mini-Q4_0.gguf" = "0fe15b40ff686e4389eeb9b193ca2dc4380e40039594d573a1335f738d72155b";
           };
+          fileArgs."--mmproj".files."mmproj-nex-agi_Nex-N2.5-mini-f16.gguf" = "58ee3a02f78f1666645989f83c342e74abab32afe16d21dac4dfade659c528fb";
           args = [
             "--parallel 4"
             "--ctx-size 32768"
@@ -368,6 +378,7 @@
             input_cost_per_token = 0.0000001;
             mode = "chat";
             output_cost_per_token = 0.0000001;
+            supports_vision = true;
           };
           weights = {
             repo = "orcarouter/Nex-N2.5-mini-Uncensored-GGUF";
@@ -375,6 +386,8 @@
             files."Nex-N2.5-mini-Uncensored-Q3_K_M.gguf" = "09b29439812458a2a4f0d0d61998ddd5ecba8eb49e7604793f420ee9b2cee3ec";
             gated = true;
           };
+          fileArgs."--mmproj".files."mmproj-Nex-N2.5-mini-Uncensored-F16.gguf" = "4dbb59feb35bad1e510f32f3789c17f0f3d1cafe66fc4bfd73d8fcc5edb6c144";
+          fileArgs."--mmproj".gated = true;
           args = [
             "--parallel 1"
             "--flash-attn on"
@@ -435,6 +448,7 @@
             input_cost_per_token = 0.0000002;
             mode = "chat";
             output_cost_per_token = 0.0000002;
+            supports_vision = true;
           };
           name = "Qwen3.8 Flash Next IQ4 XS";
           weights = {
@@ -446,6 +460,7 @@
               "UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00003-of-00003.gguf" = "d4634e6d84f0ebb0940be15c90d3790bf6464e3dea3a1cddc567dc0e83ad8833";
             };
           };
+          fileArgs."--mmproj".files."mmproj-F16.gguf" = "1f7b7f0b984cf065c604360c29c8098362ed61b290db0ff12c6f360bb1a8a980";
           alias = null;
           fileArgs."--model-draft" = {
             repo = "unsloth/Qwen3.8-Flash-Next-GGUF";
@@ -551,6 +566,7 @@
             input_cost_per_token = 0.0000002;
             mode = "chat";
             output_cost_per_token = 0.0000002;
+            supports_vision = true;
           };
           weights = {
             repo = "InternScience/Sage-A1.5-Q4_K_M-GGUF";
@@ -576,6 +592,7 @@
             input_cost_per_token = 0.0000002;
             mode = "chat";
             output_cost_per_token = 0.0000002;
+            supports_vision = true;
           };
           server = "unlimited-svg";
           weights = {
@@ -726,12 +743,14 @@
             input_cost_per_token = 0.0000002;
             mode = "chat";
             output_cost_per_token = 0.0000002;
+            supports_vision = true;
           };
           weights = {
             repo = "bartowski/NousResearch_Arete-27B-GGUF";
             rev = "9762c8502a79bd2b8634735d75f426b9febe092c";
             files."NousResearch_Arete-27B-Q4_K_M.gguf" = "6f186a1fe0c4f741acb3a35b5df96bc2fc7279651f48500246e56079418f091b";
           };
+          fileArgs."--mmproj".files."mmproj-NousResearch_Arete-27B-f16.gguf" = "0c9844f4193e2d25642dc62c5921aef23fd71855b8283cb2b2543a77934966f8";
           args = [
             "--split-mode layer"
             "--ctx-size 65536"
@@ -753,12 +772,14 @@
             mode = "chat";
             output_cost_per_token = 0.0000002;
             supports_reasoning = true;
+            supports_vision = true;
           };
           weights = {
             repo = "unsloth/Inkling-2-Mini-GGUF";
             rev = "ae9327c5fbc7333116ba32eee78bb5d2bbefae4f";
             files."Mainline_Support/Inkling-2-Mini-UD-Q4_K_XL.gguf_file" = "e64276656f072e9b2197a61723667cbdb71da66a716ffd966e572c21088f3cd3";
           };
+          fileArgs."--mmproj".files."mmproj-F16.gguf" = "3bff75ffeb2d6e0371ba7bd42e30d26a7d98aea681fa44b03b5a20891cfa2c5f";
           args = [
             "--split-mode layer"
             "--ctx-size 65536"
@@ -780,12 +801,14 @@
             mode = "chat";
             output_cost_per_token = 0.0000002;
             supports_reasoning = true;
+            supports_vision = true;
           };
           weights = {
             repo = "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF";
             rev = "f0da1097633dd7c2f5733e4077cff861be122245";
             files."Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf" = "8a3515374c3cd9b65a1677b17e805bb1e32df8e98756e5f0d2fe1837d62aa4cb";
           };
+          fileArgs."--mmproj".files."mmproj-Inkling-2-Mini-BF16.gguf" = "4f8608d079a581c585b502b456630d935066e2382c53aa4b2aef0a231505b4ba";
           args = [
             "--gpu-layers all"
             "--split-mode none"
@@ -841,12 +864,14 @@
             mode = "chat";
             output_cost_per_token = 0.0000002;
             supports_reasoning = true;
+            supports_vision = true;
           };
           weights = {
             repo = "caveman-so/caveling-2-mini-GSQ-RCO-GGUF";
             rev = "d1621548225e7fd32680500ac15d0c9b153a2658";
             files."Caveling-2-Mini-GSQ-RCO-IQ3_XXS.gguf" = "daa664001cb0f92a70fdf0b53e3caef3a4c2ff9c0cea741de9b31a4a5a1a2238";
           };
+          fileArgs."--mmproj".files."mmproj-Caveling-2-Mini-BF16.gguf" = "66b78a259f81b793719c96deb93e2ea2bf14f14624b42ec1f4ecefd51dc22c47";
           args = [
             "--gpu-layers all"
             "--split-mode none"
@@ -871,6 +896,7 @@
             mode = "chat";
             output_cost_per_token = 0.0000002;
             supports_reasoning = true;
+            supports_vision = true;
           };
           weights = {
             repo = "orcarouter/OrcaCyber-Nano-1.0";
@@ -878,6 +904,8 @@
             files."OrcaCyber-Nano-1.0-AI-Defense-Mix-13G.gguf" = "6d383a195b96d5a77c186f9ff8b71ab2356c7ea6e0b446992244371b8c75a21b";
             gated = true;
           };
+          fileArgs."--mmproj".files."mmproj-OrcaCyber-Nano-1.0-AI-Defense-F16.gguf" = "f854eb8f1e4fdd133a7375b9aa78792548e561f6d8b95da7660e91db56f85382";
+          fileArgs."--mmproj".gated = true;
           args = [
             "--gpu-layers all"
             "--split-mode none"
@@ -903,12 +931,14 @@
             mode = "chat";
             output_cost_per_token = 0.0000002;
             supports_reasoning = true;
+            supports_vision = true;
           };
           weights = {
             repo = "prism-ml/Ternary-Bonsai-2.5-27B-GGUF";
             rev = "28a7093cc25bc151cc2b284c5570f12ce343fdcf";
             files."Ternary-Bonsai-2.5-27B-Q2_0-mtp.gguf" = "b0f83de8481c3200c529aef5fb495dbfedf2a4a3f017f7a3ea0a69c67be1d306";
           };
+          fileArgs."--mmproj".files."Ternary-Bonsai-2.5-27B-mmproj-BF16.gguf" = "e287342d92332fa3577ed1d42e921dac9370c08da58ba9337fa450f6cc76cfd7";
           args = [
             "--n-gpu-layers 999"
             "--flash-attn on"
@@ -989,12 +1019,14 @@
             mode = "chat";
             output_cost_per_token = 0.0000002;
             supports_reasoning = true;
+            supports_vision = true;
           };
           weights = {
             repo = "bottlecapai/ThinkingCap-gemma-4-26B-A4B-it-GGUF";
             rev = "bb52b322579d218a9931261d6c9cd7403d80eb96";
             files."ThinkingCap-gemma-4-26B-A4B-it-Q4_K_M.gguf" = "a8886c823fdc09694db766ba0e86eaf75e2a54ae676071ef73630868cc94c77b";
           };
+          fileArgs."--mmproj".files."mmproj-ThinkingCap-gemma-4-26B-A4B-it-f16.gguf" = "4030b92de0d559d7a0cde19659761adc3d8454f06503adb8dac425acfd67c239";
           args = [
             "--split-mode layer"
             "--ctx-size 65536"
@@ -1015,12 +1047,14 @@
             mode = "chat";
             output_cost_per_token = 0.0000002;
             supports_reasoning = true;
+            supports_vision = true;
           };
           weights = {
             repo = "unsloth/gemma-4-26B-A4B-it-GGUF";
             rev = "c099eb48e663fd284577b04978a94ffccb261841";
             files."gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf" = "ef728c8e0c337fd1067b947af006e38a9ef2419e56feced4fd29b4bf0636e30c";
           };
+          fileArgs."--mmproj".files."mmproj-BF16.gguf" = "41926ed5f1403cf5add23b0684992805ea6f97253096132e769e65646b8cef9d";
           args = [
             "--split-mode layer"
             "--ctx-size 65536"
