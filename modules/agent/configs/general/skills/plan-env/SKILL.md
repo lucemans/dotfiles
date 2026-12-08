@@ -82,10 +82,11 @@ inside</span></span></summary>`. It holds that revision shortened to what still 
 and corrected where the work changed a fact. The revision list keeps the full text. The
 rail lists the top's sections first with no group
 label, then a `.history` group labelled with the same revision name. This script lets a
-rail link open the fold:
+rail link open the fold. Keep `type="module"`: the viewer's answer card script shares the
+page's top-level scope, so a classic script that declares `reveal` stops the answer cards.
 
 ```html
-<script>
+<script type="module">
 const reveal = () => {
   const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
   const fold = target && target.closest("details");
