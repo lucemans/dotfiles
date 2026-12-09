@@ -81,7 +81,7 @@ in {
             backend = "v3x";
             model = "v3x-m/gemma-4-26b-a4b";
             thinking = true;
-            reasoning_budget = 512;
+            reasoning_budget = 4096;
           };
           roles.small = {
             backend = "v3x";

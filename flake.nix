@@ -80,7 +80,7 @@
 
     kettle-forge.url = "git+ssh://git@100.127.0.11:2222/v3xlabs/kettle-forge.git";
     kettle-code.url = "git+ssh://git@100.127.0.11:2222/v3xlabs/kettle-code.git";
-    kettle-butler.url = "git+ssh://git@100.127.0.11:2222/v3xlabs/kettle-butler.git?ref=refs/tags/v0.1.7";
+    kettle-butler.url = "git+ssh://git@100.127.0.11:2222/v3xlabs/kettle-butler.git?ref=refs/tags/v0.1.11";
     ingestarr.url = "git+ssh://git@100.127.0.11:2222/v3xlabs/ingestarr.git";
     ingestarr.inputs.nixpkgs.follows = "nixpkgs";
     duplex.url = "git+ssh://git@100.127.0.11:2222/v3xlabs/duplex.git?ref=refs/tags/v0.0.9";
