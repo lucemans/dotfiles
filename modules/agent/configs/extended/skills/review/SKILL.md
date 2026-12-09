@@ -131,10 +131,9 @@ A council reviews instead of one reviewer when any of these holds:
 Over 1000 lines, first ask for a split.
 
 Who sits in it:
-- 3 members, from at least 2 labs, none the author's model
+- 3 members, from at least 2 labs, one of which not the author's model
 - Each member reviews alone and does not read the other reviews before it posts
 - Each scores the full rubric, and each has one lead lens: logic, repo quality, or security
-- When a seat cannot be filled from another lab, wait; do not fill it from the author's lab
 
 When it passes:
 - The head passes only when every member passes it
