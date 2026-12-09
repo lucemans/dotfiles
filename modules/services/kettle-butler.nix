@@ -21,6 +21,15 @@ in {
             min = 40;
             max = 64;
           };
+          "kettle-butler/calendar-token" = {
+            once = {
+              encoding = "alphanum";
+              min = 40;
+              max = 64;
+            };
+            note = "The token in https://${services.butler.name}/calendar/<token>/events.ics, the read-only feed of the butler calendar.";
+            restartUnits = ["kettle-butler.service"];
+          };
           "kettle-butler/voice-hook-key" = {
             once = {
               encoding = "hex";
@@ -35,7 +44,7 @@ in {
           };
           "kettle-butler/hass-token" = {
             note = "A long-lived access token from the Home Assistant profile page.";
-            restartUnits = ["kettle-butler-hass.service"];
+            restartUnits = ["kettle-butler.service"];
           };
           "kettle-butler/inference-token" = {
             note = "A LiteLLM key that Luc makes for kettle-butler on ${services.inference.name}, so its spend is tracked on its own. Set it with `sauce set`.";
@@ -43,7 +52,7 @@ in {
           };
           "sso/kettle-butler".restartUnits = ["kettle-butler.service"];
         }
-        // lib.genAttrs feeds (_: {restartUnits = ["kettle-butler-caldav.service"];});
+        // lib.genAttrs feeds (_: {restartUnits = ["kettle-butler.service"];});
     };
 
     v3x.backup.paths = ["/var/lib/private/kettle-butler"];
@@ -89,6 +98,7 @@ in {
 
       secrets = {
         store-key = config.sauce.secrets."kettle-butler/store-key".path;
+        calendar-token = config.sauce.secrets."kettle-butler/calendar-token".path;
         oidc-client-secret = config.sauce.secrets."sso/kettle-butler".path;
         inference-v3x = config.sauce.secrets."kettle-butler/inference-token".path;
         voice-hook-key = config.sauce.secrets."kettle-butler/voice-hook-key".path;

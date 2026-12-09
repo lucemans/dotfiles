@@ -1,10 +1,14 @@
-{inputs, ...}: {
+{inputs, ...}: let
+  inherit (import ../../network/services.nix) services;
+in {
   flake.nixosModules.missionDisplay = {
     config,
     pkgs,
     ...
   }: {
     imports = [inputs.missiond.nixosModules.default];
+
+    sauce.read = ["kettle-butler/calendar-token"];
 
     sauce.secrets = let
       luc = {
@@ -28,6 +32,11 @@
       "missiond/ics-ef-protocol" = luc;
       "missiond/ics-v3x" = luc;
       "missiond/ics-personal" = luc;
+    };
+
+    sauce.templates.missiond-ics-butler = {
+      owner = "luc";
+      content = "https://${services.butler.name}/calendar/${config.sauce.placeholder."kettle-butler/calendar-token"}/events.ics";
     };
 
     services.missiond = {
@@ -135,6 +144,12 @@
           personal = {
             name = "Personal";
             url.file = config.sauce.secrets."missiond/ics-personal".path;
+            window = "12h";
+            leads = ["5m" "0s"];
+          };
+          butler = {
+            name = "Butler";
+            url.file = config.sauce.templates.missiond-ics-butler.path;
             window = "12h";
             leads = ["5m" "0s"];
           };

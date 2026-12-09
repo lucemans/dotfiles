@@ -1,0 +1,21 @@
+sauce: 1
+name: kettle-butler/calendar-token
+commitment: uaS/KYFTyYAIbbVMMxI9TWigF9s1Y94xWsK48xBU8BY
+facts: uaw8IdWI9PEA4Ml1b5TvxtSkIUut59LHzguAVftimJX8Xj4xwx11f9dQYL2G17If7wXT/mkx7LqXikTxulZLWvAHAMoNcmzCq2e0yazt/nZumPYP24tVxzNM/5aheuuU3Btb/h40bwwvdbzBBLDIvlIz6dnHVIx7TUhPoSutPohJox+McabRy5/8Rn4iAoSEQ9LgW7qeDm0/+pCeV7sHTu7OiPKqV1A5JP2icymYge+OJOtaU9AQxl3nMhoewnBmLtQw3eFK4YQAo9cb5GCBVcYiTtkuH2VXQs82fjI1a8X0hfnQK+mdV9nes+A6IBlqdp06ySX8pPCQIFJ/8fg2N8HMa5v7KCTbEIQOdJshAg4
+value: corVTWQT9hylYaqRHiUEq+avKZ7VvWae7L14tNDGpGAJ4Nj99s25Hd6ag7XpS22vhJIDiiW91D4/oWm6aGPGfzDg/02+wlobGcH23rro4spgxz8EOGt7RWacl+SOqmSIdJA0nA8lvl3I8gxQIDx+0g5eMNj7oPEnIHgmympK2/Lr5TxcRB87Yklk+nS3/6y80cIV1rfdJaESSg9MvSCCpSBKoMdBBP8Ua7AZ0fkC7YxZ5RLDLirxJRK/Zc/pagcMsb21/TVCT019wsodh9mqYCCkM08Yy5pu+taSJG7wVFk3lEpLfCF1Xw4uOJLaRUTPhtxa8bXhEN0xexZkr0DIq5qNGak2z3LklORMfw4qPFU
+keys:
+  - for: admin
+    age: age138hwuu082j7xx6vy3u88nw8kjmdjky4sz4gxx9jtpe8gsmwjqdcqp3ddw8
+    wrap:
+      - X25519 EtwdiLrPJxsq3FEQcGRTZ+hN+2cytjuAXLjPVCsjhzA PCbrT6ceWKUklNLbS8+SVpb0UZ8w02pDCWTWriE+buI
+  - for: admin
+    pgp: 716C1889C8EBE5C434C106C4C3575672485E2CEC
+    wrap: hF4Dw1dWckheLOwSAQdAomCt2WkyAG4k4p11eMdWdMBhl2V+13LKlHwJkLv6ryEw7m0wr7llNmVXpzAMikvWSguXX0y/G2K78Z2IOMNDkkWpucEiV8IOmRliXfC7XelB0jkBwb0+6T+CF7cxDgdjM7DPVVXyezBGTNpoewUZcwxAL7gRY3KtrvcbSeo0pkgMtx8Zl68CKeWFp4s
+  - for: v3x-mission
+    age: age1qsfltp6cflrem8mzjfkavd3kadz822wcehzpsusky65zmzmcxvvsu94j7r
+    wrap:
+      - X25519 4ih3W6IHub5Hn9McUhyoDyJhc0Uc9QpFLngz+N/leDA KxI2RD/9nbUkF7axPAJCdfTlUHCTjcrCqJv76iW6RiE
+  - for: v3x-watch
+    age: age1n7jujacv5qkqnsp45pl69wppun0j5exntvzg9nk5q88unal70ynq60wm9u
+    wrap:
+      - X25519 tqFXtqWyb2SpngCgiEpQWwPS0lUoB2zULOUjBzXvoRA /+cUrxQp4Pha8mlEu0OmYYKVPKuP49SoIo0xq32UAbw
