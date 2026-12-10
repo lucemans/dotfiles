@@ -115,7 +115,8 @@ in {
           enable = true;
           url = "https://${services.home.name}";
           tokenFile = config.sauce.secrets."kettle-butler/hass-token".path;
-          allow.domains = ["sensor" "binary_sensor" "climate" "light" "switch" "person" "weather"];
+          allow.domains = ["sensor" "binary_sensor" "climate" "light" "switch" "person" "weather" "assist_satellite"];
+          write.domains = ["light" "assist_satellite" "media_player"];
         };
 
         caldav = let
