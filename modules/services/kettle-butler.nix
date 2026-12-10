@@ -88,6 +88,44 @@ in {
             model = "v3x-m/nemotron-3.5-bolt-e2b-mini";
             thinking = true;
           };
+          roles.stt = {
+            backend = "v3x";
+            model = "v3x-m/whisper-large-v3-turbo";
+          };
+          roles.embed = {
+            backend = "v3x";
+            model = "v3x-t/embeddinggemma-2";
+          };
+          roles.decision = {
+            backend = "v3x";
+            model = "clef-flash";
+          };
+          models = {
+            lightning = {
+              backend = "v3x";
+              model = "v3x-m/nemotron-3.5-lightning-30b-a3b";
+              thinking = true;
+              reasoning_budget = 2048;
+            };
+            qwen4 = {
+              backend = "v3x";
+              model = "v3x-m/qwen4-35b-a3b";
+              thinking = true;
+              reasoning_budget = 2048;
+            };
+            bolt-e4b = {
+              backend = "v3x";
+              model = "v3x-m/nemotron-3.5-bolt-e4b";
+              thinking = true;
+              reasoning_budget = 2048;
+            };
+            spark = {
+              backend = "v3x";
+              model = "v3x-t/spark-x2.6-4b";
+              thinking = true;
+              reasoning_budget = 2048;
+            };
+          };
         };
 
         hooks.voice = {
