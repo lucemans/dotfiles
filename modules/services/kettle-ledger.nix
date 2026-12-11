@@ -1,4 +1,6 @@
-{inputs, ...}: {
+{inputs, ...}: let
+  inherit (import ../network/services.nix) services;
+in {
   flake.nixosModules.kettleLedger = {
     config,
     pkgs,
@@ -9,7 +11,10 @@
     v3x.backup.paths = ["/var/lib/private/kettle-ledger"];
 
     sauce = {
+      read = ["sso/kettle-ledger"];
+
       secrets = {
+        "sso/kettle-ledger".restartUnits = ["kettle-ledger.service"];
         "kettle-ledger/paperless-url" = {
           note = "Paperless URL";
           restartUnits = ["kettle-ledger.service"];
@@ -42,6 +47,13 @@
       bind = "${config.v3x.address}:3400";
       baseCurrency = "EUR";
       environmentFile = config.sauce.templates.kettle-ledger-env.path;
+      publicUrl = "https://${services.ledger.name}";
+
+      auth.oidc = {
+        issuer = "https://${services.auth.name}/oauth2/openid/kettle-ledger";
+        clientSecretFile = config.sauce.secrets."sso/kettle-ledger".path;
+        allowedGroups = ["kettle_ledger_users@${services.auth.name}"];
+      };
     };
 
     systemd.services.kettle-ledger = {
