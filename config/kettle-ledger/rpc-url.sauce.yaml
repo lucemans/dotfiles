@@ -1,0 +1,17 @@
+sauce: 1
+name: kettle-ledger/rpc-url
+commitment: 7My6dHvn7IH/8o7Ss7ZF+wVah0b+AhTtAU6M0EgP6VI
+facts: 40R5qAX/5QrtR+JyW151L3v11yJ7ecVKiNW/cgkiqWidspodZ6ir6sT9Xx3F7RMDUydaHgUgJCrEVUXVQoa7klcPSwWiuB1b528oZAGCOuFl+ktmJ1yyBD9+Kx1180kpZkN+l9Cm+y+sLl+O+EoZdONqmbIxwA/CAvZZVvnqPfH2SjiEDy3/FBlk0dxzLjbKUHbQQGt4eRjib8mrOgWE3dHkmN3wF3erT+J0Bfl1J+iO/bV2hRcf8Uq7/ldrMq0Dg2gK0slTeeNqv9CoSwFVaryBj8DADW7gGxuBBJAirSiOoZQc7JAkP0QfUQqEaxWWiAacUbxuqoeIteT6CDuRC5/GMrM2il7Y1qc9R6gSAh0
+value: 4gSxjyb7XinQABr8Pw5oouMD9Jo49XoU92EKhqLeJlP0tky7+UwHh5XCVs5QZMDHnrPAUOJMgch6VB12MINCZ8doECClyAwDsMnJ3Vl4M4H1kNwj379JdQR4jf1ulFsmI0UjQLbQFed42sp8JoMVU1aWRlz5V+Vm+GECDKepabf338BPfVwWHzXQOYQFt/L8GTNP2G0b+VL3uqGq3WCI4vUfV8T41vj1qOOpkvdSbXfdAKngwjCV233oITAqqHhQvc728s0r2Y1lCbjJ3M1872Dko93FfVAGPjNX7lej8CSMM5DW4zmM0kUkWbK+G5sYRTUAKR3R9ACaHq+F3tHaSKhKCKNdqDHdbUgh95+xf9M
+keys:
+  - for: admin
+    age: age138hwuu082j7xx6vy3u88nw8kjmdjky4sz4gxx9jtpe8gsmwjqdcqp3ddw8
+    wrap:
+      - X25519 pI2w8rSEa2q4CoyoSZn5cwEorG4hz2nUL0troWj+wgw TlXd7OPvSs9u04h5cHqNqyVJ4GwnrZ7mO/syG89eqvc
+  - for: admin
+    pgp: 716C1889C8EBE5C434C106C4C3575672485E2CEC
+    wrap: hF4Dw1dWckheLOwSAQdAnvO0zTeQGSviIrN0tdZOZOeonyvh9YFnewBeQpsK8DMwuYLF+wSNvzD77m7POQHPQSiVNZpbQNxEK7IJCNEJSrw4MWx+0hVbLRwOQwlSD6fe0jkBe4aD1lQxqe2HozfLYGKSoZympcbyQoYqXv2gKzHEP3ZWz05vUdnFv3ferlRNUnCNeajRvRJ4B94
+  - for: v3x-watch
+    age: age1n7jujacv5qkqnsp45pl69wppun0j5exntvzg9nk5q88unal70ynq60wm9u
+    wrap:
+      - X25519 klts3aeHh2in9asz8XukUUjM+ut6ClBqi0OTQN3Y4Bg nGeIvIQs2HGT82o9FxxobJ0dys6JRa9KMcTCfaZQJR4

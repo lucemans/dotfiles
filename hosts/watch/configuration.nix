@@ -20,6 +20,7 @@ _: {
       self.nixosModules.dmn
       self.nixosModules.radicale
       self.nixosModules.kettleButler
+      self.nixosModules.kettleLedger
       self.nixosModules.backup
     ];
 
@@ -102,6 +103,14 @@ _: {
           }
           {
             directory = "/var/lib/private/kettle-butler";
+            user = "-";
+            group = "-";
+            mode = "0700";
+            configureParent = true;
+            parent.mode = "0700";
+          }
+          {
+            directory = "/var/lib/private/kettle-ledger";
             user = "-";
             group = "-";
             mode = "0700";

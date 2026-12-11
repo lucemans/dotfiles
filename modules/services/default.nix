@@ -24,6 +24,7 @@
     ./duplex.nix
     ./dmn.nix
     ./kettle-butler.nix
+    ./kettle-ledger.nix
     ./music-assistant.nix
     ./radicale.nix
     ./mail

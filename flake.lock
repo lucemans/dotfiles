@@ -955,16 +955,16 @@
         "rust-overlay": "rust-overlay_5"
       },
       "locked": {
-        "lastModified": 1796849077,
-        "narHash": "sha256-e3UWC7oh6/tu6CE+LEAwF4clWESFyMt/REm8YI8/qFM=",
-        "ref": "refs/tags/v0.1.11",
-        "rev": "3935880429061273cd954e507d70bce4045740a7",
-        "revCount": 329,
+        "lastModified": 1796862626,
+        "narHash": "sha256-TvUIZm+10U/v+IEBE+inF1tAnzMMwNQkXUAZ16d68eU=",
+        "ref": "refs/tags/v0.1.12",
+        "rev": "3df319dbb50546d4094ce6dd8e7515f27f954878",
+        "revCount": 349,
         "type": "git",
         "url": "ssh://git@100.127.0.11:2222/v3xlabs/kettle-butler.git"
       },
       "original": {
-        "ref": "refs/tags/v0.1.11",
+        "ref": "refs/tags/v0.1.12",
         "type": "git",
         "url": "ssh://git@100.127.0.11:2222/v3xlabs/kettle-butler.git"
       }
@@ -1010,6 +1010,24 @@
       "original": {
         "type": "git",
         "url": "ssh://git@100.127.0.11:2222/v3xlabs/kettle-forge.git"
+      }
+    },
+    "kettle-ledger": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_7"
+      },
+      "locked": {
+        "lastModified": 1796953031,
+        "narHash": "sha256-5C1bj8TTNFQr0L23hG4+uQ1LRyIjkC+ljNtp/e4A04M=",
+        "ref": "refs/heads/master",
+        "rev": "1c9bcedba890a8a98a83001f48170e3fbb7fe88b",
+        "revCount": 37,
+        "type": "git",
+        "url": "ssh://git@100.127.0.11:2222/v3xlabs/kettle-ledger.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@100.127.0.11:2222/v3xlabs/kettle-ledger.git"
       }
     },
     "koi": {
@@ -1081,7 +1099,7 @@
     },
     "metered-usage": {
       "inputs": {
-        "nixpkgs": "nixpkgs_7",
+        "nixpkgs": "nixpkgs_8",
         "rust-overlay": "rust-overlay_11"
       },
       "locked": {
@@ -1383,6 +1401,22 @@
     },
     "nixpkgs_10": {
       "locked": {
+        "lastModified": 1794644783,
+        "narHash": "sha256-3GnIGIy15bMduoS9RnWqKTmsJLWThla42UFtm0S7+us=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "5d2b81a7a3be3e2f832879028e4d60abbf58e9a0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixpkgs-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_11": {
+      "locked": {
         "lastModified": 1787736819,
         "narHash": "sha256-cV5xEJJK3BvhU8rEd4mC9UsmDi5qscv/kzGPhBRC5WA=",
         "owner": "NixOS",
@@ -1397,7 +1431,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_11": {
+    "nixpkgs_12": {
       "locked": {
         "lastModified": 1786719841,
         "narHash": "sha256-QcpQOT0NQEFkI77t+YXPZqDJc35iIodG7zinieOwFUg=",
@@ -1413,7 +1447,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_12": {
+    "nixpkgs_13": {
       "locked": {
         "lastModified": 1773734432,
         "narHash": "sha256-IF5ppUWh6gHGHYDbtVUyhwy/i7D261P7fWD1bPefOsw=",
@@ -1511,6 +1545,22 @@
     },
     "nixpkgs_7": {
       "locked": {
+        "lastModified": 1789006805,
+        "narHash": "sha256-xB8mKMOx1IA9vTDNLmJZ6n4wCMq/cuWBBOzGCRnqxrU=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "8ce4ef6cb6f871616146b9fe26d2a5ae594e94fe",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_8": {
+      "locked": {
         "lastModified": 1790046670,
         "narHash": "sha256-MYiI+CzL0tuWgRPjGsKCDHqYs2T3OzMlMQWOYWG0qso=",
         "owner": "NixOS",
@@ -1525,7 +1575,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_8": {
+    "nixpkgs_9": {
       "locked": {
         "lastModified": 1791956154,
         "narHash": "sha256-jBYGPi4udQ9uo4KQp9m2J0546nJVQitG15gvZSaVVAs=",
@@ -1537,22 +1587,6 @@
       "original": {
         "owner": "NixOS",
         "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "nixpkgs_9": {
-      "locked": {
-        "lastModified": 1794644783,
-        "narHash": "sha256-3GnIGIy15bMduoS9RnWqKTmsJLWThla42UFtm0S7+us=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "5d2b81a7a3be3e2f832879028e4d60abbf58e9a0",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixpkgs-unstable",
         "repo": "nixpkgs",
         "type": "github"
       }
@@ -1674,7 +1708,7 @@
     },
     "playground": {
       "inputs": {
-        "nixpkgs": "nixpkgs_9"
+        "nixpkgs": "nixpkgs_10"
       },
       "locked": {
         "lastModified": 1796782812,
@@ -1765,6 +1799,7 @@
         "kettle-butler": "kettle-butler",
         "kettle-code": "kettle-code",
         "kettle-forge": "kettle-forge",
+        "kettle-ledger": "kettle-ledger",
         "koi": "koi",
         "lanzaboote": "lanzaboote",
         "launchpi": "launchpi",
@@ -1772,7 +1807,7 @@
         "midjournal": "midjournal",
         "missiond": "missiond",
         "nixos-hardware": "nixos-hardware",
-        "nixpkgs": "nixpkgs_8",
+        "nixpkgs": "nixpkgs_9",
         "nixpkgs-discord": "nixpkgs-discord",
         "nixpkgs-litellm": "nixpkgs-litellm",
         "omp": "omp",
@@ -2591,7 +2626,7 @@
     "voxtype": {
       "inputs": {
         "flake-utils": "flake-utils_8",
-        "nixpkgs": "nixpkgs_10"
+        "nixpkgs": "nixpkgs_11"
       },
       "locked": {
         "lastModified": 1788386143,
@@ -2609,7 +2644,7 @@
     },
     "wrapper-modules": {
       "inputs": {
-        "nixpkgs": "nixpkgs_11"
+        "nixpkgs": "nixpkgs_12"
       },
       "locked": {
         "lastModified": 1787170572,
@@ -2627,7 +2662,7 @@
     },
     "wrappers": {
       "inputs": {
-        "nixpkgs": "nixpkgs_12"
+        "nixpkgs": "nixpkgs_13"
       },
       "locked": {
         "lastModified": 1786302707,
