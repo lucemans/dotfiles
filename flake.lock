@@ -1017,11 +1017,11 @@
         "nixpkgs": "nixpkgs_7"
       },
       "locked": {
-        "lastModified": 1796960793,
-        "narHash": "sha256-ppBYYrolke3aKByT7chkyXWJgVUPCCbw2yGOr5g26U8=",
+        "lastModified": 1796963160,
+        "narHash": "sha256-kTPMjT1PFNdjVthyxFG4L82IJb9hG9pGx+rreLAA6hg=",
         "ref": "refs/heads/master",
-        "rev": "83e98489920b992f5ad0b458f5eb46bdd15ed0b3",
-        "revCount": 38,
+        "rev": "506c9fa279e4f889db222affc8f92dda24770cea",
+        "revCount": 40,
         "type": "git",
         "url": "ssh://git@100.127.0.11:2222/v3xlabs/kettle-ledger.git"
       },

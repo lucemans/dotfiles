@@ -1,5 +1,7 @@
 {inputs, ...}: let
   inherit (import ../network/services.nix) services;
+  inherit (import ../network/hosts.nix) hosts;
+  inherit (import ../network/topology.nix) hub;
 in {
   flake.nixosModules.kettleLedger = {
     config,
@@ -51,6 +53,8 @@ in {
 
       auth.oidc = {
         issuer = "https://${services.auth.name}/oauth2/openid/kettle-ledger";
+        # client_id = "kettle-ledger";
+        # base_url = "https://${services.ledger.name}";
         clientSecretFile = config.sauce.secrets."sso/kettle-ledger".path;
         allowedGroups = ["kettle_ledger_users@${services.auth.name}"];
       };
@@ -68,6 +72,7 @@ in {
             127.0.0.1 localhost
             ::1 localhost
             10.90.0.10 books.v3x.sh
+            ${hosts.${hub}.address} ${services.auth.name}
           ''}:/etc/hosts"
         ];
         InaccessiblePaths = ["/run/nscd"];

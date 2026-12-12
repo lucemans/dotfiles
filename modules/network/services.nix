@@ -309,8 +309,12 @@ in {
       services = ["search" "rss" "ingestarr"];
     }
     {
-      title = "Tools";
-      services = ["code" "forge" "chat" "duplex" "dmn" "butler" "ledger" "usage" "agent" "inference" "playground" "llamaTeapot" "llamaMediabus"];
+      title = "Kettle";
+      services = ["code" "butler" "forge" "ledger"];
+    }
+    {
+      title = "Inference";
+      services = ["playground" "inference" "chat" "usage" "agent" "llamaTeapot" "llamaMediabus"];
     }
     {
       title = "Media";
@@ -322,7 +326,7 @@ in {
     }
     {
       title = "Control Plane";
-      services = ["launchpi" "mission" "grafanaMission" "ntfy"];
+      services = ["launchpi" "mission" "grafanaMission" "ntfy" "duplex" "dmn"];
     }
     {
       title = "Infrastructure";
