@@ -536,6 +536,50 @@
           ttl = 900;
           concurrencyLimit = 2;
         };
+        "clef" = {
+          litellm.model_name = "clef";
+          litellm.model_info = {
+            mode = "decisions";
+          };
+          weights = {
+            repo = "ggml-org/Clef-GGUF";
+            rev = "415c1d23f2355fb087cfd4cdb2c04ff6422f4970";
+            files."Clef-Q4_K_M.gguf" = "06a819954debafc9664ac6bf3898818185d21d7efe36d0f01009d9958bf6e1fd";
+          };
+          fileArgs."--mmproj".files."mmproj-Clef-Q8_0.gguf" = "744ad2db24c336fc9120dd5ba06344c0601b9efd365fe96be01ce5c4e6ab64cf";
+          args = [
+            "--split-mode layer"
+            "--ctx-size 4096"
+            "--batch-size 4096"
+            "--ubatch-size 4096"
+            "--flash-attn on"
+            "--parallel 1"
+            "--no-ui"
+          ];
+          ttl = 900;
+          concurrencyLimit = 32;
+        };
+        "openjev" = {
+          litellm.model_name = "openjev";
+          litellm.model_info = {
+            mode = "decisions";
+          };
+          weights = {
+            repo = "ggml-org/OpenJev-GGUF";
+            rev = "d2c376d11b6c466ab7bdc9fa458ace41cdf3e776";
+            files."OpenJev-Q4_K_M.gguf" = "43b8d9cb89851f27c9d6bed8f073f917327bec05471da462eea77cbf896aa891";
+          };
+          fileArgs."--mmproj".files."mmproj-OpenJev-Q8_0.gguf" = "e372cdbf59fdd6bd2504cb64c988b31c7a42ac406a8f711df4b7a7acd9216f1e";
+          args = [
+            "--split-mode layer"
+            "--ctx-size 16384"
+            "--flash-attn on"
+            "--parallel 1"
+            "--no-ui"
+          ];
+          ttl = 900;
+          concurrencyLimit = 32;
+        };
         "nanbeige4.3-33b" = {
           litellm.model_info = {
             input_cost_per_token = 0.0000002;
@@ -1386,6 +1430,8 @@
               "qwen4-35b-a3b-obliterated"
               "flint-1"
               "flint-1.1"
+              "clef"
+              "openjev"
               "nanbeige4.3-33b"
               "sage-a1.5"
               "unlimited-svg"

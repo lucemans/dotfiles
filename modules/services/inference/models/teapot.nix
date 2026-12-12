@@ -48,6 +48,51 @@
         concurrencyLimit = 32;
       };
 
+      "kev-4b" = {
+        litellm.model_name = "kev-4b";
+        litellm.model_info = {
+          mode = "decisions";
+        };
+        weights = {
+          repo = "ggml-org/Kev-4B-GGUF";
+          rev = "f4624b6bb7072f1bab726a622c1cad3f96030b9e";
+          files."Kev-4B-Q8_0.gguf" = "7c2ebed90560522c2801389db482ac1dc4c36d828f201f6074c1d60e433948da";
+        };
+        args = [
+          "--ctx-size 8192"
+          "--batch-size 8192"
+          "--ubatch-size 8192"
+          "--flash-attn on"
+          "--parallel 1"
+          "--no-ui"
+        ];
+        ttl = 900;
+        concurrencyLimit = 32;
+      };
+
+      "d1-2b" = {
+        litellm.model_name = "d1-2b";
+        litellm.model_info = {
+          mode = "decisions";
+        };
+        weights = {
+          repo = "LiquidAI/d1-2B-GGUF";
+          rev = "4a181094d1b6addfaa3a0956f78e7ab2aa406a0c";
+          files."d1-2B-Q8_0.gguf" = "073313d92b53b0ac8193db6e906cb3c78a98183d244b15b7b8f5426115c6738c";
+        };
+        fileArgs."--mmproj".files."mmproj-d1-2B-Q8_0.gguf" = "62cc6d74fd1e5b1d6b48518566bf4c0cfd2468079a0c096ea323b74eed01e0d1";
+        args = [
+          "--ctx-size 8192"
+          "--batch-size 8192"
+          "--ubatch-size 8192"
+          "--flash-attn on"
+          "--parallel 1"
+          "--no-ui"
+        ];
+        ttl = 900;
+        concurrencyLimit = 32;
+      };
+
       "embeddinggemma-2" = {
         litellm.model_info = {
           input_cost_per_token = 0.00000005;
@@ -146,6 +191,8 @@
           members = [
             "qwen3.6-35b-a3b"
             "clef-flash"
+            "kev-4b"
+            "d1-2b"
             "spark-x2.6-4b"
           ];
         };
