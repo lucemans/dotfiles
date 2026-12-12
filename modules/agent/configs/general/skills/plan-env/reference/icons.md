@@ -1,7 +1,8 @@
 # Icons
 
-Two kinds, with opposite rules. File type icons in a tree: one per row, always. Interface
-glyphs in prose: almost never.
+Two kinds.
+File type icons in a tree: one per row, always.
+Interface glyphs: one per heading, flow step, icon row tile or option, always beside a label.
 
 ## File type icons
 
@@ -108,10 +109,19 @@ not worth a theme swap for the handful they cover.
 
 ## Interface glyphs
 
-Inline at write time, never load an icon library at runtime. Fetch the SVG from
-`https://unpkg.com/lucide-static@1.31.0/icons/<name>.svg`, paste it inline, size it to the
-text beside it with `width="1em" height="1em"`, and let it inherit colour through
-`currentColor`.
+Inline at write time, never load an icon library at runtime.
+Fetch the SVG from `https://unpkg.com/lucide-static@1.31.0/icons/<name>.svg`.
+Put its children in the same hidden sprite as a `symbol`, wrapped in a `g` that carries the stroke attributes of its outer `svg`:
 
-Use them sparingly. A label beats an icon that needs explaining. File type icons in a tree
-are the exception, and there one per row is the whole point.
+```html
+<symbol id="lu-scissors" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">...</g></symbol>
+
+<h2><svg class="gl"><use href="#lu-scissors"/></svg> History cut</h2>
+```
+
+`svg.gl` sizes the glyph to the text beside it and colours it faint, or in its hue with a `.hue-*` class.
+
+A glyph is a label's marker, never its replacement, and never inside a sentence.
+One glyph means one thing page-wide, the same as a hue: if a scissors marks a cut, every cut gets it and nothing else does.
+A heading glyph names the section's subject, so the same subject carries it in flows and rows below.
+No emoji.

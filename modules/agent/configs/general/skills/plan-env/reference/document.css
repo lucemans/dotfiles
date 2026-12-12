@@ -113,6 +113,11 @@ code { font-family: var(--mono); font-size: 1em; background: var(--sunk); border
 .bad { color: var(--neg); font-weight: 500; }
 .meta, .rev { font-size: var(--fs-small); color: var(--ink-faint); }
 .where { font-family: var(--mono); font-size: var(--fs-small); color: var(--ink-faint); word-break: break-word; }
+/* A citation beside its claim. The full path goes in title. */
+code.cite { font-size: var(--fs-small); color: var(--ink-faint); background: none; padding: 0; white-space: nowrap; }
+/* An interface glyph, per icons.md. Faint unless a hue class names its meaning. */
+svg.gl { width: 1em; height: 1em; vertical-align: -.15em; flex: 0 0 auto; color: var(--ink-faint); }
+svg.gl[class*="hue-"] { color: var(--h); }
 /* The revision line sits under the h1. One quiet line, never a section. */
 .rev { margin: .2rem 0 .9rem; }
 
@@ -232,6 +237,13 @@ details.earlier > summary:hover::after { background: var(--raised-hover); color:
 details.earlier > section { margin: 2.75rem 0 0; }
 details.earlier > section:first-of-type { margin-top: 2rem; }
 
+/* Detail fold. Method, evidence and full lists under a visual. The point of
+   the section never sits inside it. */
+details.more { margin: 0 0 1rem; }
+details.more > summary { cursor: pointer; font-size: var(--fs-small); color: var(--ink-faint); }
+details.more > summary:hover { color: var(--ink); }
+details.more[open] > summary { margin-bottom: .6rem; }
+
 /* Chip, reference, badge, dot. Each takes its hue from --h. A reference is
    the inline form of a chip: an ID in prose that links to its item. */
 .chip {
@@ -299,9 +311,9 @@ figure.shot figcaption { font-size: var(--fs-small); color: var(--ink-faint); ma
 .list header { display: flex; gap: .6rem; align-items: center; margin-bottom: .35rem; }
 .list p { margin: 0 0 .4rem; }
 
-/* Two things compared side by side. */
+/* Options side by side, one column each, any count. */
 .split { display: grid; grid-template-columns: 1fr; gap: 0 2rem; margin: .6rem 0 .9rem; }
-@media (min-width: 56rem) { .split { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 56rem) { .split { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } }
 .split h4 { margin-top: 0; }
 .split section { margin: 0 0 .8rem; }
 
@@ -309,6 +321,46 @@ figure.shot figcaption { font-size: var(--fs-small); color: var(--ink-faint); ma
 .legend { display: flex; flex-wrap: wrap; gap: .1rem 1.4rem; font-size: var(--fs-small); color: var(--ink-soft); margin: 0 0 .6rem; }
 .legend > span { display: inline-flex; align-items: center; gap: .45rem; }
 .legend i { font-style: normal; width: 1.6rem; height: 1.1rem; border-radius: .25rem; background: var(--h-soft); }
+
+/* Visuals. A section leads with one of these and its prose is the caption.
+   See interactive.md for the markup. Each sits on the raised token, like a
+   table or a tree. */
+figure.fig { margin: 0 0 1.25rem; padding: 1rem; background: var(--sunk); border-radius: var(--radius-control); overflow-x: auto; }
+figure.fig figcaption { font-size: var(--fs-small); color: var(--ink-faint); margin-top: .6rem; }
+figure.fig svg { display: block; color: var(--ink-soft); }
+figure.fig svg text { font-size: var(--fs-small); fill: currentColor; }
+figure.fig [class*="hue-"] { color: var(--h); }
+
+/* Flow and icon row. An ol.flow is steps in order, joined by arrows; a
+   ul.flow is the same tiles with no order. .play lights each step in turn:
+   --n on the ol, --i from 0 on each li. */
+.flow { display: flex; flex-wrap: wrap; gap: .75rem 2rem; list-style: none; padding: 0; margin: 0 0 1.25rem; }
+.flow > li { position: relative; flex: 1 1 9rem; margin: 0; padding: .7rem .85rem; background: var(--sunk); border-radius: var(--radius-control); }
+.flow > li[class*="hue-"] { background: var(--h-soft); }
+.flow b { display: flex; align-items: center; gap: .45rem; font-weight: 600; }
+.flow li > span { display: block; font-size: var(--fs-small); color: var(--ink-faint); margin-top: .2rem; }
+/* An ordered flow never wraps, so every arrow points at the step before it.
+   It scrolls when it is wider than the column, and turns vertical on a phone. */
+ol.flow { flex-wrap: nowrap; overflow-x: auto; }
+ol.flow > li { min-width: 8rem; }
+ol.flow > li + li::before { content: "\2192"; position: absolute; left: -1.4rem; top: 50%; transform: translateY(-50%); color: var(--ink-faint); }
+@media (max-width: 40rem) {
+  ol.flow { flex-direction: column; gap: 1.5rem; }
+  ol.flow > li + li::before { content: "\2193"; left: 50%; top: -1.3rem; transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  ol.flow.play > li { animation: flow-step calc(var(--n, 4) * 1s) calc(var(--i, 0) * 1s) infinite; }
+}
+@keyframes flow-step { 0%, 20% { box-shadow: inset 0 0 0 2px var(--h-500); } 30%, 100% { box-shadow: inset 0 0 0 2px transparent; } }
+
+/* Wireframe. Dashed regions that locate a change on a screen, never a fake
+   screenshot. --cols on any region lays its children in columns. An i is a
+   line of text, --w its width. The changed region takes its hue. */
+.wire { display: grid; gap: .5rem; padding: .75rem; margin: 0 0 1.25rem; background: var(--sunk); border-radius: var(--radius-control); font-size: var(--fs-small); color: var(--ink-faint); }
+.wire, .wire div { grid-template-columns: var(--cols); align-content: start; }
+.wire div { --cols: 1fr; display: grid; gap: .4rem; min-height: 2.25rem; padding: .5rem .6rem; border: 1px dashed var(--guide); border-radius: .375rem; }
+.wire div[class*="hue-"] { background: var(--h-soft); border: 1px solid var(--h); color: var(--h); font-weight: 500; }
+.wire i { display: block; height: .375rem; width: var(--w, 60%); border-radius: 999px; background: var(--guide); }
 
 /* ---------------------------------------------------------------------
    File tree and file tree diff.

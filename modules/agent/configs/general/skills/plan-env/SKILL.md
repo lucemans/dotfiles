@@ -8,6 +8,25 @@ description: Build an HTML page and host it on `plan.env.md` for a human to open
 You write one HTML file, push it, and give the user the URL. A human reads it in a
 browser. It is not product code.
 
+**Visual first. A page must not be text dense.**
+The reader skims and does not read.
+Each section leads with a visual that carries its point, and the prose under it is the caption.
+From the visual alone, the reader knows which part of the codebase a section is about, what changes, or what to decide.
+Prose outside headings, labels, visuals, tables and `details.more` stays under 50 words before the first visual, 100 per section and 500 per page.
+Past a limit, move the detail: a `code.cite` for a `path:line`, `details.more` for method and evidence.
+
+| The section is about | Lead with |
+| --- | --- |
+| where in the codebase, over 3 files | a `.tree`, per `tree.md` |
+| a UI change | a `.wire` |
+| a sequence: a request, a lifecycle | an `ol.flow`, `.play` to animate the order |
+| structure: components, calls, states | an `svg` in `figure.fig` |
+| a choice | a `.split`, one visual of the same kind per option |
+| quantities | `.counts`, a `.pbar` column, or a chart |
+| areas, kinds or parts | a `ul.flow` icon row |
+
+Markup: `reference/interactive.md`.
+
 **Push.** `plan_env_plan_push` with `files`: `index.html` plus its assets at relative
 paths, under 512 KB. The slug is project-prefixed, `[a-z0-9-]{1,64}`:
 `myproject-auth-refactor`, not `auth-refactor`. Slugs are one global namespace, and
@@ -65,11 +84,10 @@ way you name the shape. Read `plan_env_plan_answers` and the last revision first
 | **settled** | The reader picked one of several options | The pick, written as the page | Folded: the comparison and every option not picked |
 | **rewrite** | The plan changed, or the top needs more than its budget | A new document of its shape | Dropped. The revision list keeps it |
 
-**The top** of a follow-up is everything above the fold. It has no heading of its own,
-because the reader is already reading the document. In this order it holds the `h1`, a
-`p.rev` line under it such as "Revision 4, follow-up", one status sentence, each open
-decision as a `section.open` with its case, then the ledger. It may sit on the canvas or
-in a `.block`. Its budget is about 350 words and three open decisions.
+**The top** of a follow-up is everything above the fold, with no heading of its own.
+In this order it holds the `h1`, a `p.rev` line under it such as "Revision 4, follow-up", one status sentence, each open decision as a `section.open` with its case, then the ledger.
+It may sit on the canvas or in a `.block`.
+It keeps the limits of Visual first, and at most three open decisions.
 
 **The ledger** is a `ul.ledger`, one `li` per decision: a `.ref` ID and the decision in a
 few words, the answer, and the status as a `.dot` and a word, such as applied or not
@@ -99,7 +117,7 @@ reveal();
 
 ## 1. Pick the shape first
 
-The shape decides the spine, and a wrong shape is why a page fights its content.
+The shape decides the spine.
 
 | The ask sounds like | Shape | Reader's job | Spine | Skip |
 | --- | --- | --- | --- | --- |
@@ -120,21 +138,15 @@ justify them.
 
 | Content size | Turn on |
 | --- | --- |
-| under ~6 items, under 2 screens | headings and prose. No IDs, index or rail |
+| under ~6 items, under 2 screens | headings and visuals. No IDs, index or rail |
 | **over 2 screens** | **`nav.toc` in the rail. Mandatory, not a judgment call** |
 | 6 or more items | a short ID per item, its anchor `id` and cross-reference |
 | 12 or more items | an index table at the top: ID, kind, one line |
 | **over ~20 items** | **split the document, or triage it down** |
-| counts answer the first question | a counts strip, one number per kind |
-| **over 3 files, or a blast radius question** | **a `.tree`, per `reference/tree.md`** |
 | any file tree | file type icons, one per row, from `icons.svg` per `icons.md` |
-| any code, terminal or proposed change | `figure.snippet` per `snippets.md`, plus `code.css` and `code.js` |
 | the reader owes a decision | `questions`, anchored to an `id` |
 
-Past roughly 20 items a page either splits into two documents or triages: the items the
-reader must act on stay items, and the rest becomes counted rows in one table. Verbosity
-here is item count times a fixed 131 to 185 words per item, so item count is the only
-lever that reaches page length.
+Past roughly 20 items a page either splits into two documents or triages: the items the reader must act on stay items, and the rest becomes counted rows in one table.
 
 4. **IDs are free-form.** One letter per kind plus a number: `P1` proposal, `D2` decision, `F1` finding. Name each kind where it appears, and keep it stable across revisions.
 5. **Classify an item by what the reader must do with it**, not by which file it touches. An error to fix, a contradiction to resolve and an observation needing no action are three jobs. An explainer has no kinds.
@@ -142,19 +154,16 @@ lever that reaches page length.
 
 ## 3. Stylesheet and components
 
-Name the components before you write any markup, the same way you named the shape.
-
 Upload `reference/document.css` verbatim beside `index.html` and link it. It carries the
 tokens, the layout and every component below. Do not retype it or invent parallel class
 names. Page rules go in a `style` block after the link, and the skeleton is
 `body > div.page > (nav.toc + main)`, without `nav.toc` under two screens.
 
-**Surfaces.** The page is a slate canvas. Content sits on the canvas, or in a `.block`,
-a white surface that groups related sections. Use a block where grouping helps the
-reader, for example one for the top and one per group of the spine. Never a block per
-section, and never one block for everything. Inside a block nothing is a surface:
-sections split by space and a hairline, and tables, code, trees and counts sit on the
-raised token. An open decision is the only tinted thing on the page.
+**Surfaces.** The page is a slate canvas.
+Content sits on the canvas, or in a `.block`, a white surface that groups related sections.
+Never a block per section, and never one block for everything.
+Inside a block nothing is a surface: sections split by space and a hairline, and tables, code, trees, counts and visuals sit on the raised token.
+An open decision is the only tinted thing on the page.
 
 **Type.** Three sizes, from tokens: `--fs-title`, 18px, for the `h1`. `--fs-body`, 14px,
 for body, headings, tables, the rail and code. `--fs-small`, 12px, for labels, meta and
@@ -171,14 +180,10 @@ captions. Never set another size, and nothing is smaller than 12px.
 redeclares only the tokens. Opt in with `data-theme` on `html`,
 `<html lang="en" data-theme="round">`, and upload `themes.css` linked third.
 
-**The viewer's chrome.** A fixed cluster floats over the top of the page, the way back on
-the left, the revision list and Share on the right. It publishes `--planenv-chrome-h`,
-`--planenv-tools-w` and `--planenv-brand-w`. `document.css` already offsets the page and
-the rail by `--planenv-chrome-h`, and hands its palette to the chrome and the answer card
-through `--planenv-chrome-*` and `--planenv-q-*` on `:root`. A page with its own top bar
-reserves the space instead of being covered: put `<span data-planenv-slot="tools"></span>`
-in that bar, `"brand"` for the left end. Never style the chrome or the card directly: the
-variables are the whole interface.
+**The viewer's chrome** floats over the top of the page and publishes `--planenv-chrome-h`, `--planenv-tools-w` and `--planenv-brand-w`.
+`document.css` already offsets the page by `--planenv-chrome-h`, and hands its palette to the chrome and the answer card through `--planenv-chrome-*` and `--planenv-q-*`.
+A page with its own top bar reserves the space with `<span data-planenv-slot="tools"></span>`, or `"brand"` for the left end.
+Never style the chrome or the card directly.
 
 | Class | Use |
 | --- | --- |
@@ -197,7 +202,10 @@ variables are the whole interface.
 | `.pbar` > `i` | A proportion bar in a table cell, `i` sized by `width` |
 | `.list` > `article` | Many items, hairline separated, with `id` and `:target` |
 | `.panel` | One unit the reader accepts or rejects, on the canvas |
-| `.split` | Two things compared side by side |
+| `.split` | Options side by side, one column each |
+| `svg.gl` | An interface glyph beside its label. See `icons.md` |
+| `code.cite` | A `path:line` beside its claim, the full path in `title` |
+| `details.more` | The detail fold under a visual: method, evidence, full lists |
 | `.tree`, `.tree.gutter` | Which files a change touches. See `tree.md` |
 | `.legend` | Names a hue binding |
 | `ul.sources` | A citations list. No bullet, a label per entry |
@@ -217,48 +225,49 @@ variables are the whole interface.
 ## 5. Document design
 
 12. **No em-dash and no middle dot anywhere.** Not in headings, body, tables, code or the title, and not `&mdash;` or `&middot;`. Comma, colon, full stop, or rewrite the sentence. Quoted file content keeps its own characters.
-13. **Short sentences, one idea each.** Simplified Technical English, no metaphor. Cut the frames. No "The change:" or "Cost:" opener. No sentence that announces the next table. No header row over rows that already say what they are. No fact told twice, once in prose and once in a table. Keep the number and drop the narration around it. Put the `path:line` inside the claim it supports, and drop quoted code that only decorates.
-14. **Not a landing page.** No hero, feature grid or emoji, and never a metric, score or badge the work did not produce.
+13. **Short sentences, one idea each.** Simplified Technical English, no metaphor. No "The change:" or "Cost:" opener, no sentence that announces the next table, no header row over rows that already say what they are. No fact told twice. Keep the number, drop the narration around it and the quoted code that only decorates.
+14. **Not a landing page.** No hero or emoji, and never a metric, score or badge the work did not produce.
 15. **Every path, symbol, flag and command in `code`**, and metadata in its component: `.meta` a standfirst, `.where` a `path:line`, `th` a column head.
-16. **A surface never contains a surface.** A `.block` or a `.panel` is the only white surface, and it sits on the canvas. Nothing inside it carries its own white fill or panel radius. Code, tables, trees and counts take the raised token. A `.panel` is one unit the reader accepts or rejects, never inside a block, never inside another panel. Many small items go in `.list`.
-17. **Table for repeated fields, prose for the rest.** A one-column table is a list, every table sits in `.tablewrap`, and one large numeral only in `.counts`.
+16. **A surface never contains a surface.** See Surfaces in section 3. A `.panel` never sits inside a block or another panel. Many small items go in `.list`.
+17. **Table for repeated fields, a visual for structure, prose as the caption.** A one-column table is a list, every table sits in `.tablewrap`, and one large numeral only in `.counts`.
 18. **Specific element before `div`.** `<del>` and `<ins>` diff lines, `<samp>` output, `<kbd>` keys, `<code>` paths, `<dl>` label and value pairs, `<article>` an item the reader acts on.
-19. **Style `:target`, keep heading levels in order, and keep the current content visible.** The one fold is `details.earlier` in a follow-up or settled revision, per Revisions. No other collapsible unless the user asked for it.
-20. **No fake screenshot built from `div` elements, and no hand-rolled SVG path data.** A real image goes in `figure.shot`, a file tree in `.tree`.
+19. **Style `:target`, keep heading levels in order, and keep the current content visible.** Two folds only: `details.earlier` for a revision, per Revisions, and `details.more` for detail under a visual. The point of a section never sits in a fold.
+20. **A wireframe is a `.wire`, a diagram an `ol.flow` or an `svg` in `figure.fig`, and a real image a `figure.shot`.** Never a `div` drawing that imitates a real screenshot.
 
 ## 6. Content fidelity
 
 21. **Quote the source exactly.** Never paraphrase a line and present it as a quotation.
-22. **Cite `path:line`, and name the real symbol.** Not "the auth middleware" but `requireSession()` at `src/auth/session.ts:41`.
-23. **Give the complete content.** No "and so on", no "for brevity", no `// ...`. Untouched siblings in a `.tree` get a counted `.row.rest` line, a fact rather than an ellipsis. A fold that shortens an earlier revision is not truncation, because the revision list keeps the full text.
+22. **Cite `path:line` in a `code.cite`, once per claim, and name the real symbol.** Not "the auth middleware" but `requireSession()`. Not "It says the file is inlined" but "`code.js:1-5` tells the reader to inline the file".
+23. **Give the complete content.** No "and so on", no "for brevity", no `// ...`. Complete is not first screen: detail goes in a table, a `code.cite` title or `details.more`. Untouched siblings in a `.tree` get a counted `.row.rest` line, a fact rather than an ellipsis. A revision fold is not truncation either.
 24. **State what is not done, not verified or not applied**, in the page, not only in chat. On a page carrying faults and fixes, every fault says whether it is still true.
 25. **Show a proposed file change as a diff.** `figure.snippet.is-diff` per `snippets.md`, headed with the path, the line range, and whether it adds, replaces or deletes. Quote removed lines exactly from the file, or say you have not read it.
-26. **Show which files a change touches as a `.tree`** once the count passes three, near the top. It answers the blast radius question that prose about "the auth layer" cannot.
-27. **Name the thing, do not point at it.** Every paragraph names its own subject, with the `path:line`, even when a heading or a chip above said it. "It says the file is inlined" fails. "A comment at `reference/code.js:1-5` still tells the reader to inline the file" works.
-28. **A cross reference says what is at the other end.** Not "which S3 ends" but "for `is-diff`, see the change I propose in S3". Write the ID itself as a link in its hue, `<a class="ref hue-plan" href="#P3">P3</a>`.
-29. **Say what you checked, in your own voice.** "I loaded both grammars in a probe page and checked they render", not "Both grammars load and render". The second cannot be told from an assumption.
+26. **A cross reference says what is at the other end.** Not "which S3 ends" but "for `is-diff`, see the change I propose in S3". Write the ID itself as a link in its hue, `<a class="ref hue-plan" href="#P3">P3</a>`.
+27. **Say what you checked, in your own voice.** One line, "I loaded both grammars in a probe page", not "Both grammars load"; the method goes in `details.more`.
 
 ## 7. Per-shape notes
 
-**plan.** Proposals in execution order, each with what changes, why and what it costs.
-Mark what you are not proposing. Open with the decision the reader owes you.
+**plan.** Proposals in execution order: the visual shows what changes, then one line each for why and cost.
+Mark what you are not proposing.
+Open with the decision the reader owes you.
 
-**review.** Findings worst first, severity bound to a hue per rule 8. Each finding: the
-`path:line`, what breaks, the concrete failure. Separate "must fix" from "worth
-considering". Mark each one fixed or still live, and say what you did not review.
+**review.** Findings worst first, severity bound to a hue per rule 8, placed on a `.tree` or an `ol.flow` by chip.
+Each finding: a `code.cite`, what breaks, the concrete failure.
+Separate "must fix" from "worth considering".
+Mark each one fixed or still live, and say what you did not review.
 
-**status.** Narrative, not a queue. Where the branch is, what landed, what is in flight,
-what blocks. End with next actions, each one startable today. No IDs, index or counts.
+**status.** An `ol.flow` from what landed to what blocks, not a narrative.
+End with next actions, each one startable today.
+No IDs, index or counts.
 
-**explainer.** The system's own structure. Lead with the shape of the thing, a diagram or
-a table, then the parts. Name every identifier as `code`, and skip task language.
+**explainer.** The system's own structure.
+Lead with its shape as a diagram, then the parts.
+Name every identifier as `code`, and skip task language.
 
-**comparison.** One wide table, options as columns, criteria as rows ordered by weight.
-Fill every cell, then name the criterion that decided. After the reader picks, the next
-revision is settled: the pick is the page, and the table moves into the fold.
+**comparison.** A `.split` with one visual per option, then one wide table, options as columns, criteria as rows ordered by weight.
+Fill every cell, then name the criterion that decided.
+After the reader picks, the next revision is settled: the pick is the page, and the table moves into the fold.
 
-A mockup or a UI sketch is the `plan-env-design` skill's job. This skill is for a
-document.
+A full screen mockup is the `plan-env-design` skill's job.
 
 ## 8. Reference files
 
@@ -269,12 +278,11 @@ Do not reinvent their contents per document.
 - **Code, diffs, terminals:** `snippets.md`, with `code.css` and `code.js` uploaded and `code.css` linked second.
 - **File trees:** `tree.md`. Its CSS is in `document.css`.
 - **Icons:** `icons.md`, with `icons.svg` for the file type symbols.
-- **Charts, inline scripts, pinned imports:** `interactive.md`.
+- **Flows, wireframes, diagrams, charts, animation, scripts:** `interactive.md`.
 
-Upload every stylesheet, script and image as a sibling, so the revision pins it. The
-sprite is the exception: `use href="sprite.svg#id"` does not resolve across files in
-Chrome or Safari, so copy the `symbol` elements the page uses into a hidden `svg` in the
-body. Page CSS and a small script stay inline too.
+Upload every stylesheet, script and image as a sibling, so the revision pins it.
+Icon `symbol` elements are the exception and go in a hidden `svg` in the body, per `icons.md`.
+Page CSS and a small script stay inline too.
 
 No web font, and no script or stylesheet from another host. External requests are pinned
 `https://esm.sh/` imports only, because revisions are permanent.
@@ -282,8 +290,9 @@ No web font, and no script or stylesheet from another host. External requests ar
 ## Before you deliver
 
 - [ ] Shape named, and one spine
+- [ ] Every section leads with a visual. Prose outside headings, labels, visuals, tables and folds: under 50 words before the first visual, 100 per section, 500 per page
 - [ ] `document.css` uploaded verbatim, linked, and its classes used
-- [ ] No page CSS adds a third radius, a fourth type size, text under 12px, a centred column, a gradient or glass, an outline around a surface, or motion
+- [ ] No page CSS adds a third radius, a fourth type size, text under 12px, a centred column, a gradient or glass, an outline around a surface, or motion other than `ol.flow.play`
 - [ ] Past two screens: `nav.toc` in `.page`, in document order
 - [ ] Items carry a `.chip` in their hue, an `id`, and a visible `:target` state. Every mention of an ID elsewhere is a `.ref`
 - [ ] No em-dash or middle dot anywhere in the file, outside quoted file content
@@ -292,7 +301,7 @@ No web font, and no script or stylesheet from another host. External requests ar
 - [ ] Every hue means one thing, it is named, and nothing is signalled twice
 - [ ] No surface inside a `.block` or `.panel`, no block per section, and no single block around everything
 - [ ] Machinery matches the size, and over ~20 items the page split or triaged
-- [ ] Every file claim cites `path:line`; changes are diffs with exact removed lines
+- [ ] Every file claim cites `path:line` in a `code.cite`; changes are diffs with exact removed lines
 - [ ] Any tree: folders above files, a `.row` class per status, a `.legend`, a counted `.row.rest`, the gutter
 - [ ] Every `use href` resolves to a `symbol` here; every snippet names its language in `data-lang`
 - [ ] Nothing truncated or placeholdered, no emoji, no marketing voice, no invented metric

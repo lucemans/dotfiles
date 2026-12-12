@@ -45,8 +45,8 @@ Gradients, glass and blur, display type, a hero, several accents at once, motion
 `border-radius`, and a design language borrowed from a real product are all available.
 Build one theme rather than both, whichever the product uses.
 
-Every one of those is banned next door, and the reason is the different job. A document
-repeats one structure so the reader learns it once and stops looking at it. A mockup is
+Next door, a document bans all of those except one step animation in a flow, and the reason is the different job.
+A document repeats one structure so the reader learns it once and stops looking at it. A mockup is
 looked at and reacted to, not read twice. It is allowed to look like a product, because
 looking like a product is the thing the reader is judging.
 
