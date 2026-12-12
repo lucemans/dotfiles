@@ -173,9 +173,9 @@ in {
       harnesses.codex = {
         enable = true;
         package = pkgs.fetchzip {
-          name = "codex-0.169.1";
-          url = "https://github.com/openai/codex/releases/download/rust-v0.169.1/codex-package-x86_64-unknown-linux-musl.tar.gz";
-          hash = "sha256-6xSezMtktwmBLbMmQAAxcg6Z2BZaKGV+/DouGIkmux4=";
+          name = "codex-0.177.3";
+          url = "https://github.com/openai/codex/releases/download/rust-v0.177.3/codex-package-x86_64-unknown-linux-musl.tar.gz";
+          hash = "sha256-kBf1Arl6y55VjLJQXo46fKNduVLXKwy5StPLPlH6cWI=";
           stripRoot = false;
           meta.mainProgram = "codex";
           meta.platforms = ["x86_64-linux"];
