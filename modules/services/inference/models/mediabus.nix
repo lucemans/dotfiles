@@ -605,6 +605,34 @@
           ttl = 900;
           concurrencyLimit = 2;
         };
+        "nanbeige4.3-3b" = {
+          litellm.model_info = {
+            input_cost_per_token = 0.00000005;
+            mode = "chat";
+            output_cost_per_token = 0.00000005;
+            supports_reasoning = true;
+          };
+          weights = {
+            repo = "Nanbeige/Nanbeige4.3-3B-GGUF";
+            rev = "fe50591c889c2beeb957f0bc39a9bec23783846f";
+            files."Nanbeige4.3-3B-Q6_K.gguf" = "5d89fb9600b8ffa82a5291f13b5f1f7f6a3ff38d1c6158668621fbbff4bfca1c";
+          };
+          args = [
+            "--gpu-layers all"
+            "--split-mode none"
+            "--main-gpu 0"
+            "--ctx-size 65536"
+            "--flash-attn on"
+            "--jinja"
+            "--parallel 1"
+            "--temp 0.6"
+            "--top-p 0.95"
+            "--top-k 20"
+            "--no-ui"
+          ];
+          ttl = 3600;
+          concurrencyLimit = 2;
+        };
         "sage-a1.5" = {
           litellm.model_info = {
             input_cost_per_token = 0.0000002;
@@ -1433,6 +1461,7 @@
               "clef"
               "openjev"
               "nanbeige4.3-33b"
+              "nanbeige4.3-3b"
               "sage-a1.5"
               "unlimited-svg"
               "arete-27b"
