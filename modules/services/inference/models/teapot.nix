@@ -60,8 +60,8 @@
         };
         args = [
           "--ctx-size 8192"
-          "--batch-size 8192"
-          "--ubatch-size 8192"
+          "--batch-size 2048"
+          "--ubatch-size 2048"
           "--flash-attn on"
           "--parallel 1"
           "--no-ui"
