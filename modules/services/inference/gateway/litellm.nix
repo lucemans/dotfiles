@@ -27,10 +27,29 @@ in {
       lib.mapAttrsToList (name: model: let
         metadata = model.litellm;
         decision = metadata.model_info.mode == "decisions";
+        words = lib.filter (word: word != "") (lib.concatMap (lib.splitString " ") (model.args or []));
+        arg = flags: let
+          at = lib.lists.findFirstIndex (word: lib.elem word flags) null words;
+        in
+          if at == null
+          then null
+          else lib.toInt (lib.elemAt words (at + 1));
+        ctx = arg ["--ctx-size" "-c"];
+        slots = arg ["--parallel" "-np"];
+        unified = slots == null || slots < 0 || lib.any (word: lib.elem word ["--kv-unified" "-kvu"]) words;
       in
         metadata
         // {
           model_name = metadata.model_name or "${prefix}/${name}";
+          model_info =
+            # A --ctx-size of 0 takes the training context of the model, which only the GGUF knows, and llama-server refuses --parallel 0.
+            lib.optionalAttrs (ctx != null && ctx > 0 && slots != 0) {
+              max_input_tokens =
+                if unified
+                then ctx
+                else ctx / slots;
+            }
+            // metadata.model_info;
           litellm_params =
             {
               model = "${
