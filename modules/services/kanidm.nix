@@ -89,7 +89,7 @@ in {
           originLanding = "https://${services.forge.name}";
           basicSecretFile = config.sauce.secrets."sso/kettle-forge".path;
           preferShortUsername = true;
-          scopeMaps.kettle_forge_users = ["openid" "profile" "email"];
+          scopeMaps.kettle_forge_users = ["openid" "profile" "email" "groups"];
         };
 
         systems.oauth2.ingestarr = {

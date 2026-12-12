@@ -36,6 +36,8 @@ in {
         oidc = {
           issuer = "https://${services.auth.name}/oauth2/openid/kettle-forge";
           client_id = "kettle-forge";
+          group_claim = "groups";
+          required_group = "kettle_forge_users@${services.auth.name}";
         };
       };
     };

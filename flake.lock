@@ -999,11 +999,11 @@
         "nixpkgs": "nixpkgs_6"
       },
       "locked": {
-        "lastModified": 1794678135,
-        "narHash": "sha256-JSZzmjk1zylrgGA5ER7g7d7Yt4dyQ6asyd67JK8tJ7I=",
+        "lastModified": 1797102461,
+        "narHash": "sha256-4rWbPJWTeKbe7mI3iCZ3KMkkoinUHdH711v8H+R7Df8=",
         "ref": "refs/heads/master",
-        "rev": "1f218458a901374bb9b018b1dad6f83402deb4b0",
-        "revCount": 200,
+        "rev": "587e362d04833d34f8b3bffe13d214c3f96749db",
+        "revCount": 220,
         "type": "git",
         "url": "ssh://git@100.127.0.11:2222/v3xlabs/kettle-forge.git"
       },
