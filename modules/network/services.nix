@@ -146,7 +146,7 @@ in {
       title = "Kettle Forge";
       icon = "kettle-forge";
       upstream = "${hosts.${kettle.forge.host}.address}:${toString kettle.forge.port}";
-      access = [];
+      access = ["f2"];
     };
     mission = {
       name = "mission.${zone}";
