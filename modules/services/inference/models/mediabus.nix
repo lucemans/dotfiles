@@ -659,6 +659,39 @@
           ttl = 900;
           concurrencyLimit = 2;
         };
+        "sage-evolve-35b" = {
+          litellm.model_info = {
+            input_cost_per_token = 0.0000002;
+            mode = "chat";
+            output_cost_per_token = 0.0000002;
+            supports_reasoning = true;
+            supports_vision = true;
+          };
+          weights = {
+            repo = "bartowski/Sage-Evolve-35B-GGUF";
+            rev = "440032e9cbe4f65a32bf8d000e265329254ab32b";
+            files."Sage-Evolve-35B-Q4_K_M.gguf" = "b416482542d4f8c6477869e5b9ed2c0647874826a33494481f81ff7cbaf0c974";
+          };
+          fileArgs."--mmproj".files."mmproj-Sage-Evolve-35B-f16.gguf" = "b1156c57d1ed2c9b5a9ac0e1fb61e67d7cf4e526b22bc6169bf575db0fd84303";
+          args = [
+            "--split-mode layer"
+            "--ctx-size 262144"
+            "--flash-attn on"
+            "--cache-type-k q4_0"
+            "--cache-type-v q4_0"
+            "--jinja"
+            "--temp 0.8"
+            "--top-p 0.95"
+            "--top-k 50"
+            "--min-p 0.0"
+            "--presence-penalty 0.0"
+            "--repeat-penalty 1.0"
+            "--parallel 1"
+            "--no-ui"
+          ];
+          ttl = 900;
+          concurrencyLimit = 2;
+        };
         "unlimited-svg" = {
           litellm.model_info = {
             input_cost_per_token = 0.0000002;
@@ -1463,6 +1496,7 @@
               "nanbeige4.3-33b"
               "nanbeige4.3-3b"
               "sage-a1.5"
+              "sage-evolve-35b"
               "unlimited-svg"
               "arete-27b"
               "nex-n2.5-mini"
