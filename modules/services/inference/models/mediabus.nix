@@ -81,6 +81,43 @@
           ttl = 900;
           concurrencyLimit = 2;
         };
+        "qwen4-35b-a3b-gsq" = {
+          litellm.model_info = {
+            input_cost_per_token = 0.0000002;
+            mode = "chat";
+            output_cost_per_token = 0.0000002;
+            supports_reasoning = true;
+            supports_vision = true;
+          };
+          weights = {
+            repo = "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF";
+            rev = "5ad37d0645bfce69cab202c1077fad1243e25bed";
+            files."Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf" = "6c9edd5ee7913f23bb57160408b0f9c7acf9d92354b84dcaba7bdbc0a0e5b033";
+          };
+          fileArgs."--ple".files."ngram/Qwen4-35B-A3B-ngram-BF16.gguf" = "7acac59cc1bc60d702b85cb99bee81f9912a011b91e6051f836af5d45f70ad49";
+          fileArgs."--mmproj".files."mmproj-Qwen4-35B-A3B-BF16.gguf" = "93d26db1c905ea7fe0635cd85ff7622c477b94dc5d6fbe3f9926a14ad123d69a";
+          args = [
+            "--gpu-layers 99"
+            "--split-mode none"
+            "--main-gpu 0"
+            "--ctx-size 262144"
+            "--flash-attn on"
+            "--cache-type-k q4_0"
+            "--cache-type-v q4_0"
+            "--spec-type draft-mtp"
+            "--spec-draft-n-max 3"
+            "--jinja"
+            "--temp 1.0"
+            "--top-p 0.95"
+            "--top-k 20"
+            "--min-p 0.0"
+            "--presence-penalty 0.0"
+            "--repeat-penalty 1.0"
+            "--parallel 1"
+          ];
+          ttl = 900;
+          concurrencyLimit = 2;
+        };
         "qwen4-35b-a3b-obliterated" = {
           litellm.model_info = {
             input_cost_per_token = 0.0000002;
@@ -1488,6 +1525,7 @@
               "fish-drama3"
               "qwen3.6-35b-a3b"
               "qwen4-35b-a3b"
+              "qwen4-35b-a3b-gsq"
               "qwen4-35b-a3b-obliterated"
               "flint-1"
               "flint-1.1"
