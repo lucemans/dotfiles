@@ -112,7 +112,7 @@
       powerManagement.finegrained = false;
       open = true;
       nvidiaSettings = true;
-      package = config.boot.kernelPackages.nvidiaPackages.latest;
+      package = config.boot.kernelPackages.nvidiaPackages.production;
     };
     hardware.enableRedistributableFirmware = true;
     hardware.nvidia-container-toolkit.enable = true;
