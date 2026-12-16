@@ -147,11 +147,12 @@
   };
 
   flake.nixosModules.teapotInference = {
+    inputs,
     lib,
     pkgs,
     ...
   }: let
-    engine = import ../engine {inherit lib pkgs;} {
+    engine = import ../engine {inherit inputs lib pkgs;} {
       cpuFlags = [
         "GGML_SSE42"
         "GGML_AVX"
@@ -177,6 +178,7 @@
 
     services.llama-swap = {
       enable = true;
+      package = served.llama-swap;
       listenAddress = "127.0.0.1";
       port = 8081;
 

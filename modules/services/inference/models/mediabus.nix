@@ -1405,7 +1405,7 @@
       "GGML_AVX512_BF16"
     ];
 
-    engine = import ../engine {inherit lib pkgs;} {
+    engine = import ../engine {inherit inputs lib pkgs;} {
       inherit cpuFlags;
       flashAttnQuants = "q4_0-q4_0;q8_0-q8_0;f16-f16";
       fetch = "runtime";
@@ -1490,6 +1490,7 @@
 
     services.llama-swap = {
       enable = true;
+      package = served.llama-swap;
       listenAddress = "0.0.0.0";
       port = 11434;
       openFirewall = true;
