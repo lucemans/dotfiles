@@ -1235,7 +1235,7 @@
             "--ctx-size 65536"
             "--flash-attn on"
             "--jinja"
-            "--parallel 1"
+            "--parallel 2"
             "--no-ui"
             "--temp 1.0"
             "--top-p 0.95"

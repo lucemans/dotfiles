@@ -40,7 +40,7 @@ in {
           };
           "kettle-butler/ingestarr-token" = {
             note = "An ingestarr api token, made on the API tokens page of ${services.ingestarr.name}.";
-            restartUnits = ["kettle-butler-ingestarr.service"];
+            restartUnits = ["kettle-butler.service"];
           };
           "kettle-butler/hass-token" = {
             note = "A long-lived access token from the Home Assistant profile page.";
