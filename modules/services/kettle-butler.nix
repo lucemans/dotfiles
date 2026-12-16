@@ -77,16 +77,17 @@ in {
 
         inference = {
           backends.v3x.url = "https://${services.inference.name}";
+          backends.title.url = "https://${services.inference.name}";
           roles.main = {
             backend = "v3x";
             model = "v3x-m/gemma-4-26b-a4b";
-            thinking = true;
-            reasoning_budget = 4096;
+            context = 65536;
+            images = true;
           };
           roles.small = {
             backend = "v3x";
             model = "v3x-m/nemotron-3.5-bolt-e2b-mini";
-            thinking = true;
+            context = 32768;
           };
           roles.stt = {
             backend = "v3x";
@@ -100,30 +101,26 @@ in {
             backend = "v3x";
             model = "clef-flash";
           };
+          roles.title = {
+            backend = "title";
+            model = "v3x-m/titlegen";
+          };
           models = {
             lightning = {
               backend = "v3x";
               model = "v3x-m/nemotron-3.5-lightning-30b-a3b";
-              thinking = true;
-              reasoning_budget = 2048;
+              context = 65536;
             };
             qwen4 = {
               backend = "v3x";
               model = "v3x-m/qwen4-35b-a3b";
-              thinking = true;
-              reasoning_budget = 2048;
+              context = 262144;
+              images = true;
             };
             bolt-e4b = {
               backend = "v3x";
               model = "v3x-m/nemotron-3.5-bolt-e4b";
-              thinking = true;
-              reasoning_budget = 2048;
-            };
-            spark = {
-              backend = "v3x";
-              model = "v3x-t/spark-x2.6-4b";
-              thinking = true;
-              reasoning_budget = 2048;
+              context = 65536;
             };
           };
         };
@@ -139,6 +136,7 @@ in {
         calendar-token = config.sauce.secrets."kettle-butler/calendar-token".path;
         oidc-client-secret = config.sauce.secrets."sso/kettle-butler".path;
         inference-v3x = config.sauce.secrets."kettle-butler/inference-token".path;
+        inference-title = config.sauce.secrets."kettle-butler/inference-token".path;
         voice-hook-key = config.sauce.secrets."kettle-butler/voice-hook-key".path;
       };
 
