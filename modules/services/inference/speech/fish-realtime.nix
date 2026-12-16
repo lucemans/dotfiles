@@ -79,7 +79,7 @@
       "${python}/bin/python -m fish_duplex.server --port \${PORT} --max-sessions ${toString maxSessions}"
       "--atd-url ws://${swapUrl}/upstream/realtime1-mini-atd/v1/atd/session"
       "--thinker-url http://${swapUrl}/v1 --thinker-model realtime1-mini-thinker"
-      "--tts-url http://${swapUrl}/v1 --tts-model ${ttsModel} --tts-concurrency 1${voiceArg}"
+      "--tts-url http://${swapUrl}/v1 --tts-model ${ttsModel}${voiceArg}"
     ];
     proxy = "http://127.0.0.1:\${PORT}";
     concurrencyLimit = maxSessions;

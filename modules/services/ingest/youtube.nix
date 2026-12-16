@@ -103,7 +103,7 @@ _: {
         (channel "youtube-omegagiven" "OmegaGiven" "@OmegaGiven")
         (channel "youtube-coffeezilla" "Coffeezilla" "@Coffeezilla")
         (channel "youtube-crin" "Crin" "@realcrin")
-        (channel "youtube-joannastern" "@JoannaStern")
+        (channel "youtube-joannastern" "Joanna Stern" "@JoannaStern")
       ];
       collections = [
         {
