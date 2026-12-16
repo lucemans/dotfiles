@@ -1,0 +1,18 @@
+diff --git a/realtime/fish_duplex/tts.py b/realtime/fish_duplex/tts.py
+index b0f31cf..a4c2f82 100644
+--- a/realtime/fish_duplex/tts.py
++++ b/realtime/fish_duplex/tts.py
+@@ -69,10 +69,9 @@ class _Tts:
+ class SpeechServer(_Tts):
+     def __init__(self, http, base_url: str, model: str, reference: Path, reference_text: str, concurrency: int = 8) -> None:
+         super().__init__(http, base_url.rstrip("/") + "/audio/speech", concurrency)
+-        kind = reference.suffix.lstrip(".").replace("mp3", "mpeg")
+-        self.options = {"model": model, "voice": "default", "response_format": "pcm", "stream": True,
+-                        "ref_audio": f"data:audio/{kind};base64," + base64.b64encode(reference.read_bytes()).decode(),
+-                        "ref_text": reference_text}
++        self.options = {"model": model, "response_format": "pcm", "stream": True,
++                        "speaker_ref_b64": base64.b64encode(reference.read_bytes()).decode(),
++                        "speaker_ref_text": reference_text}
+ 
+     def body(self, text: str, voice) -> dict:
+         return {**self.options, "input": text}

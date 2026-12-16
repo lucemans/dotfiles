@@ -156,7 +156,26 @@
             files."Realtime1-Mini-Thinker-Q4_K_M.gguf" = "4290ee0e81d94d2d62c89cede114da99d5d422ae9712ad3da20236a03dde6784";
           };
           fileArgs."--mmproj".files."mmproj-Realtime1-Mini-Thinker-Q8_0.gguf" = "178e689d1c161ab8f84b721759655af03d58a98b1802d08d43a8758550e4a76c";
+          env = ["CUDA_VISIBLE_DEVICES=0"];
           ttl = 900;
+        };
+        "s2-pro" = {
+          weights = {
+            repo = "ggml-org/s2-pro-GGUF";
+            rev = "9328989ae2daa49da5ae2da76d63c75a06f26c25";
+            files."s2-pro-Q8_0.gguf" = "b7dc9183a192b2a0314d938fa7ead37ed8527fd55800d213681a8fdd07be21d6";
+          };
+          fileArgs."--mmproj".files."mmproj-s2-pro-BF16.gguf" = "ecb53fd8d0ca3df51b92983bbb5b69da2589a1e30dceb3da02dd5c04f16ab883";
+          env = ["CUDA_VISIBLE_DEVICES=1"];
+        };
+        "zonos3-mini" = {
+          weights = {
+            repo = "ggml-org/ZONOS3-Mini-GGUF";
+            rev = "932e429e3c75b5eda8325bf9c21f6c3d2b3059e2";
+            files."ZONOS3-Mini-Q8_0.gguf" = "60568efc88e2f9231f4f5c061e246421f575986642d72ab9ae68f77d6cf76be4";
+          };
+          fileArgs."--mmproj".files."mmproj-ZONOS3-Mini-F32.gguf" = "aeeb92325b4b6927bef656390b78e1246148065f947d8b59c2663557a809414d";
+          env = ["CUDA_VISIBLE_DEVICES=1"];
         };
         "qwen3-8b-dflash" = {
           weights = {
@@ -1458,8 +1477,13 @@
       inherit pkgs;
       dir = modelsDir;
     };
+    fishRealtime = import ../speech/fish-realtime.nix {
+      inherit pkgs;
+      dir = modelsDir;
+      swapPort = config.services.llama-swap.port;
+    };
 
-    modelFiles = served.files ++ [fish.file qwen3Tts.file haru.file] ++ ben3.files ++ mirage.files ++ zonos.files ++ clipstral.files;
+    modelFiles = served.files ++ [fish.file qwen3Tts.file haru.file] ++ ben3.files ++ mirage.files ++ zonos.files ++ clipstral.files ++ fishRealtime.files;
   in {
     sauce.secrets."huggingface/token".note = "A read-only fine-grained Hugging Face token with access to the gated repos of llama-models-fetch.";
 
@@ -1526,7 +1550,8 @@
             "mirage" = mirage.swap;
             "clipstral" = clipstral.swap;
           }
-          // zonos.swap;
+          // zonos.swap
+          // fishRealtime.swap;
 
         groups.local-gpu = {
           swap = true;
@@ -1538,7 +1563,6 @@
               "qwen4-35b-a3b"
               "qwen4-35b-a3b-gsq"
               "qwen4-35b-a3b-obliterated"
-              "realtime1-mini-thinker"
               "flint-1"
               "flint-1.1"
               "clef"
@@ -1564,6 +1588,12 @@
               "haru-4b"
             ]
             ++ builtins.attrNames inputs.dotfiles-private.lib.mediabusModels;
+        };
+
+        groups.realtime-voice = {
+          swap = false;
+          exclusive = true;
+          members = ["realtime1-mini-thinker" "s2-pro" "zonos3-mini" "realtime1-mini-atd" "fish-duplex" "fish-duplex-zonos"];
         };
 
         groups.mini = {

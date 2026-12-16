@@ -112,7 +112,7 @@ in {
             }''
         ''
           handle /v1/realtime {
-              rewrite * /upstream/realtime1-mini-thinker/v1/realtime
+              rewrite * /upstream/fish-duplex/v1/realtime
               reverse_proxy ${services.llamaMediabus.upstream}
             }''
         "reverse_proxy /v1/* ${svc.upstream}"
