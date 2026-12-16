@@ -1236,6 +1236,7 @@
             "--flash-attn on"
             "--jinja"
             "--parallel 2"
+            "--kv-unified"
             "--no-ui"
             "--temp 1.0"
             "--top-p 0.95"

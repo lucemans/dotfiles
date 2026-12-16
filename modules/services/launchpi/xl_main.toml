@@ -1256,7 +1256,7 @@ gesture = "press"
 
 [[panels.controls.action_bindings.actions]]
 type = "set_surface_display"
-surface_ids = ["network-dock"]
+surface_ids = ["network-dock-0","network-dock-1"]
 include_triggering_surface = false
 is_display_off = true
 

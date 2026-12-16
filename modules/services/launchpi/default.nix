@@ -32,20 +32,28 @@
       settings = {
         devices = [
           {
-            enable = true;
-            surface_id = "network-dock";
-            name = "Stream Deck Network Dock 0391A2";
+            surface_id = "network-dock-0";
+            model = "Stream Deck Network Dock";
             host = "10.90.0.15";
             port = 5343;
-            model = "Stream Deck Network Dock";
+            enable = true;
+            name = "D2ND1";
           }
           {
+            surface_id = "network-dock-1";
+            model = "Stream Deck Network Dock";
+            host = "10.90.0.234";
+            port = 5343;
             enable = true;
-            surface_id = "stream-deck-studio";
-            name = "Stream Deck Studio 025912";
+            name = "D2ND1";
+          }
+          {
+            surface_id = "stream-deck-studio-0";
+            model = "Stream Deck Studio";
             host = "10.0.0.195";
             port = 5343;
-            model = "Stream Deck Studio";
+            enable = true;
+            name = "Stream Deck Studio 025912";
           }
         ];
 

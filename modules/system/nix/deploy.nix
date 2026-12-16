@@ -17,8 +17,7 @@
         "-o"
         "ControlPersist=120"
       ];
-      profiles.system.path =
-        inputs.deploy-rs.lib.${nixos.pkgs.stdenv.hostPlatform.system}.activate.nixos nixos;
+      profiles.system.path = nixos.pkgs.deploy-rs.lib.activate.nixos nixos;
     })
     self.nixosConfigurations;
 
@@ -67,7 +66,7 @@
         nh os switch /etc/nixos -H "$(hostname)"
       '';
     };
-    deployRs = inputs.deploy-rs.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    deployRs = pkgs.deploy-rs.deploy-rs;
     deploy = pkgs.writeShellApplication {
       name = "deploy";
       runtimeInputs = [pkgs.coreutils pkgs.inetutils pkgs.nix pkgs.fzf pkgs.jq];
@@ -189,6 +188,7 @@
         while [ "$#" -gt 0 ] && [ "$1" != -- ]; do
           case "$1" in
             --remote-build) build=target ;;
+            --skip-checks | -s) if [ "$destination" = "$caller" ]; then deploy_args+=("$1"); fi ;;
             --targets | --targets=* | --file | --file=* | -f | --hostname | --hostname=*)
               echo 'deploy: use --raw for deploy-rs target-routing options' >&2
               exit 2
@@ -208,11 +208,13 @@
         fi
         printf 'deploy: %s\n  source %s\n  build on %s machine\n' "$destination" "$source" "$build" >&2
         if [ "$build" = target ]; then deploy_args+=(--remote-build); fi
-        exec ${deployRs}/bin/deploy "$source#$host''${profile:+.$profile}" "''${deploy_args[@]}" \
+        # deploy-rs checks run nix flake check, which evaluates every host; the build below evaluates this one.
+        exec ${deployRs}/bin/deploy "$source#$host''${profile:+.$profile}" --skip-checks "''${deploy_args[@]}" \
           -- --no-write-lock-file --builders "" "$@"
       '';
     };
   in {
+    nixpkgs.overlays = [inputs.deploy-rs.overlays.default];
     environment.systemPackages = [
       update
       upgrade
