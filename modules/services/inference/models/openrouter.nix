@@ -27,6 +27,7 @@
       base_model = "z-ai/glm-5.3-flash";
       mode = "chat";
       supports_reasoning = true;
+      supports_vision = true;
     };
   };
   "openrouter/deepseek/deepseek-v4.1-flash-1214" = {
@@ -46,6 +47,7 @@
       base_model = "deepseek/deepseek-v4.1-flash-1214";
       mode = "chat";
       supports_reasoning = true;
+      supports_vision = true;
       max_input_tokens = 1048576;
       max_output_tokens = 131072;
     };
@@ -55,18 +57,13 @@
       base_model = "thinkingmachines/inkling-2-mini";
       mode = "chat";
       supports_reasoning = true;
+      supports_vision = true;
       max_input_tokens = 1048576;
       max_output_tokens = 943718;
     };
   };
   "openrouter/thinkingmachines/inkling-2-small" = {
-    model_info = {
-      base_model = "thinkingmachines/inkling-2-mini";
-      mode = "chat";
-      supports_reasoning = true;
-      max_input_tokens = 1048576;
-      max_output_tokens = 943718;
-
+    litellm_params = {
       provider = {
         allow_fallbacks = false;
         order = [
@@ -76,6 +73,14 @@
           "together"
         ];
       };
+    };
+    model_info = {
+      base_model = "thinkingmachines/inkling-2-mini";
+      mode = "chat";
+      supports_reasoning = true;
+      supports_vision = true;
+      max_input_tokens = 1048576;
+      max_output_tokens = 943718;
     };
   };
   "openrouter/*" = {
