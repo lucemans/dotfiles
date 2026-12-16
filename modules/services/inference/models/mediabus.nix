@@ -148,6 +148,16 @@
           ttl = 900;
           concurrencyLimit = 2;
         };
+        "realtime1-mini-thinker" = {
+          server = "realtime1-mini-thinker";
+          weights = {
+            repo = "ggml-org/Realtime1-Mini-Thinker-GGUF";
+            rev = "06902aba731361f593257b4497de1952aa096f28";
+            files."Realtime1-Mini-Thinker-Q4_K_M.gguf" = "4290ee0e81d94d2d62c89cede114da99d5d422ae9712ad3da20236a03dde6784";
+          };
+          fileArgs."--mmproj".files."mmproj-Realtime1-Mini-Thinker-Q8_0.gguf" = "178e689d1c161ab8f84b721759655af03d58a98b1802d08d43a8758550e4a76c";
+          ttl = 900;
+        };
         "qwen3-8b-dflash" = {
           weights = {
             repo = "ggml-org/Qwen3-8B-GGUF";
@@ -1528,6 +1538,7 @@
               "qwen4-35b-a3b"
               "qwen4-35b-a3b-gsq"
               "qwen4-35b-a3b-obliterated"
+              "realtime1-mini-thinker"
               "flint-1"
               "flint-1.1"
               "clef"

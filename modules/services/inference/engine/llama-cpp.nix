@@ -5,18 +5,21 @@
   cpuFlags,
   flashAttnQuants,
 }: let
-  build = patches:
+  build = {
+    version,
+    tag,
+    hash,
+    patches ? [],
+  }:
     lib.getExe' ((pkgs.llama-cpp.override {
         cudaSupport = true;
         cpuArchDynamicDispatch = false;
       }).overrideAttrs (old: {
-        version = "1.1.1";
-        inherit patches;
+        inherit version patches;
         src = pkgs.fetchFromGitHub {
           owner = "ggml-org";
           repo = "llama.cpp";
-          tag = "v1.1.1";
-          hash = "sha256-TbaztJwADE4M3BsdAQ/tz44UuzHWDRU6uWZWInzjgLw=";
+          inherit tag hash;
         };
         cmakeFlags =
           old.cmakeFlags
@@ -39,12 +42,27 @@
       includes = ["tools/mtmd/*"];
       inherit hash;
     };
+
+  release = {
+    version = "1.1.1";
+    tag = "v1.1.1";
+    hash = "sha256-TbaztJwADE4M3BsdAQ/tz44UuzHWDRU6uWZWInzjgLw=";
+  };
 in {
   servers = {
-    default = build [];
-    unlimited-svg = build [
-      (commit "fded18153bd88bf080ed10a1ae6d0fb98e798f2f" "sha256-X4aV2t2YtZaVgDt/A0sX/PJcP/TEqcyGQLxdb/EPqwo=")
-      (commit "3c21395dea93d2659d92e261558f7827ee690854" "sha256-bH+TSlXFD9n+GQg625/nMG7ajRb7/hTrlLKqNnKiAQQ=")
-    ];
+    default = build release;
+    unlimited-svg = build (release
+      // {
+        patches = [
+          (commit "fded18153bd88bf080ed10a1ae6d0fb98e798f2f" "sha256-X4aV2t2YtZaVgDt/A0sX/PJcP/TEqcyGQLxdb/EPqwo=")
+          (commit "3c21395dea93d2659d92e261558f7827ee690854" "sha256-bH+TSlXFD9n+GQg625/nMG7ajRb7/hTrlLKqNnKiAQQ=")
+        ];
+      });
+    # first build tag with ggml-org/llama.cpp#34738 (Fish Realtime1 audio tower)
+    realtime1-mini-thinker = build {
+      version = "13319";
+      tag = "b13319";
+      hash = "sha256-7hyUG/M8REMa1M0vnmU92SCBuM8q+l64CpyqN0lQEJA=";
+    };
   };
 }
