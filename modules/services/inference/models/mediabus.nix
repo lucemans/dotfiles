@@ -97,9 +97,9 @@
           fileArgs."--ple".files."ngram/Qwen4-35B-A3B-ngram-BF16.gguf" = "7acac59cc1bc60d702b85cb99bee81f9912a011b91e6051f836af5d45f70ad49";
           fileArgs."--mmproj".files."mmproj-Qwen4-35B-A3B-BF16.gguf" = "93d26db1c905ea7fe0635cd85ff7622c477b94dc5d6fbe3f9926a14ad123d69a";
           args = [
-            "--gpu-layers 99"
-            "--split-mode none"
-            "--main-gpu 0"
+            # "--gpu-layers 99"
+            # "--main-gpu 0"
+            "--split-mode layer"
             "--ctx-size 262144"
             "--flash-attn on"
             "--cache-type-k q4_0"

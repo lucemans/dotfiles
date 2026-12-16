@@ -110,6 +110,11 @@ in {
               rewrite * /upstream/mirage/v1/images/objects
               reverse_proxy ${services.llamaMediabus.upstream}
             }''
+        ''
+          handle /v1/realtime {
+              rewrite * /upstream/realtime1-mini-thinker/v1/realtime
+              reverse_proxy ${services.llamaMediabus.upstream}
+            }''
         "reverse_proxy /v1/* ${svc.upstream}"
         "root * ${sites.${key}}"
         "try_files {path} /index.html"
