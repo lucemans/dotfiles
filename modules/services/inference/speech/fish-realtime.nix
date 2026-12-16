@@ -2,6 +2,7 @@
   pkgs,
   dir,
   swapPort,
+  voice,
 }: let
   inherit (pkgs) lib;
 
@@ -59,6 +60,17 @@
     "PYTHONPATH=${source}/realtime"
     "PYTHONDONTWRITEBYTECODE=1"
   ];
+  # fish_duplex reads the transcript of --voice from the .txt beside it, which keeps the text out of the llama-swap command line
+  voiceArg = lib.optionalString (voice != null) " --voice ${pkgs.linkFarm "fish-realtime-voice" [
+    {
+      name = "voice.wav";
+      path = voice.clip;
+    }
+    {
+      name = "voice.txt";
+      path = pkgs.writeText "voice.txt" voice.text;
+    }
+  ]}/voice.wav";
   # an open call holds one llama-swap request on each server, so its per-model limit has to match the servers' own
   maxSessions = 1;
 
@@ -67,7 +79,7 @@
       "${python}/bin/python -m fish_duplex.server --port \${PORT} --max-sessions ${toString maxSessions}"
       "--atd-url ws://${swapUrl}/upstream/realtime1-mini-atd/v1/atd/session"
       "--thinker-url http://${swapUrl}/v1 --thinker-model realtime1-mini-thinker"
-      "--tts-url http://${swapUrl}/v1 --tts-model ${ttsModel} --tts-concurrency 1"
+      "--tts-url http://${swapUrl}/v1 --tts-model ${ttsModel} --tts-concurrency 1${voiceArg}"
     ];
     proxy = "http://127.0.0.1:\${PORT}";
     concurrencyLimit = maxSessions;

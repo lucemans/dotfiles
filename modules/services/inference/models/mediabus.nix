@@ -156,6 +156,9 @@
             files."Realtime1-Mini-Thinker-Q4_K_M.gguf" = "4290ee0e81d94d2d62c89cede114da99d5d422ae9712ad3da20236a03dde6784";
           };
           fileArgs."--mmproj".files."mmproj-Realtime1-Mini-Thinker-Q8_0.gguf" = "178e689d1c161ab8f84b721759655af03d58a98b1802d08d43a8758550e4a76c";
+          args = [
+            "--load-mode none"
+          ];
           env = ["CUDA_VISIBLE_DEVICES=0"];
           ttl = 900;
         };
@@ -1481,6 +1484,8 @@
       inherit pkgs;
       dir = modelsDir;
       swapPort = config.services.llama-swap.port;
+      # the private-stub inference-data has no voices, then fish_duplex keeps its own
+      voice = lib.mapNullable (preset: preset.fish or preset.qwen) (clones.presets.jakob or null);
     };
 
     modelFiles = served.files ++ [fish.file qwen3Tts.file haru.file] ++ ben3.files ++ mirage.files ++ zonos.files ++ clipstral.files ++ fishRealtime.files;
