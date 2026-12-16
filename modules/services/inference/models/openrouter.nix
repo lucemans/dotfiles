@@ -1,10 +1,4 @@
 {
-  "openai/gpt-5.6-luna" = {
-    model_info = {
-      base_model = "gpt-5.6-luna";
-      mode = "chat";
-    };
-  };
   "openai/gpt-6-luna" = {
     model_info = {
       base_model = "gpt-6-luna";
@@ -32,26 +26,7 @@
       mode = "chat";
     };
   };
-  "openrouter/deepseek/deepseek-v4.1-flash" = {
-    litellm_params = {
-      provider = {
-        allow_fallbacks = false;
-        ignore = [
-          "baseten/fast"
-        ];
-        order = [
-          "deepinfra/fp8"
-          "baseten"
-        ];
-      };
-    };
-    model_info = {
-      base_model = "deepseek/deepseek-v4.1-flash";
-      mode = "chat";
-      supports_reasoning = true;
-    };
-  };
-  "openrouter/deepseek/deepseek-v4.1-flash-1017" = {
+  "openrouter/deepseek/deepseek-v4.1-flash-1214" = {
     litellm_params = {
       provider = {
         allow_fallbacks = false;
@@ -65,7 +40,7 @@
       };
     };
     model_info = {
-      base_model = "deepseek/deepseek-v4.1-flash-1017";
+      base_model = "deepseek/deepseek-v4.1-flash-1214";
       mode = "chat";
       supports_reasoning = true;
     };
