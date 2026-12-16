@@ -132,6 +132,7 @@
           };
           args = [
             "--split-mode layer"
+            "--load-mode none"
             "--ctx-size 262144"
             "--flash-attn on"
             "--cache-type-k q4_0"
