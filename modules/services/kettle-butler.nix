@@ -81,7 +81,7 @@ in {
           roles.main = {
             backend = "v3x";
             model = "v3x-m/gemma-4-26b-a4b";
-            context = 65536;
+            context = 131072;
             images = true;
           };
           roles.small = {

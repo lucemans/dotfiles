@@ -1232,10 +1232,10 @@
           fileArgs."--mmproj".files."mmproj-BF16.gguf" = "41926ed5f1403cf5add23b0684992805ea6f97253096132e769e65646b8cef9d";
           args = [
             "--split-mode layer"
-            "--ctx-size 65536"
+            "--ctx-size 262144"
             "--flash-attn on"
             "--jinja"
-            "--parallel 2"
+            "--parallel 4"
             "--kv-unified"
             "--no-ui"
             "--temp 1.0"
@@ -1243,7 +1243,7 @@
             "--top-k 64"
           ];
           ttl = 900;
-          concurrencyLimit = 2;
+          concurrencyLimit = 4;
         };
         "nemotron-3.5-lightning-30b-a3b" = {
           litellm.model_info = {
