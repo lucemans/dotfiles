@@ -113,10 +113,11 @@
             "--min-p 0.0"
             "--presence-penalty 0.0"
             "--repeat-penalty 1.0"
-            "--parallel 1"
+            "--parallel 4"
+            "--kv-unified"
           ];
           ttl = 900;
-          concurrencyLimit = 2;
+          concurrencyLimit = 4;
         };
         "qwen4-35b-a3b-obliterated" = {
           litellm.model_info = {
@@ -1303,7 +1304,6 @@
           input_cost_per_character = 0.000005;
           mode = "audio_speech";
         };
-
         "nemotron-3.5-bolt-e2b-mini" = {
           litellm.model_info = {
             input_cost_per_token = 0.00000005;
