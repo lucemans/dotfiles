@@ -44,7 +44,7 @@ in {
         generator = "endpoint";
         endpoint = {
           baseUrl = "https://${services.inference.name}/v1";
-          model = "v3x-m/titlegen";
+          model = "v3x-t/titlegen";
           apiKeyFile = config.sauce.secrets."v3x/inference-token".path;
         };
         maxTokens = 32;
@@ -53,7 +53,7 @@ in {
       turnSummaries = {
         endpoint = {
           baseUrl = "https://${services.inference.name}/v1";
-          model = "v3x-m/summarizer";
+          model = "v3x-t/summarizer";
           apiKeyFile = config.sauce.secrets."v3x/inference-token".path;
         };
         thinkingOff = true;
