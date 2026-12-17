@@ -1496,6 +1496,8 @@
 
     llamaModels.files = modelFiles;
 
+    systemd.services.llama-swap.path = [config.hardware.nvidia.package.bin];
+
     services.llama-swap = {
       enable = true;
       package = served.llama-swap;
