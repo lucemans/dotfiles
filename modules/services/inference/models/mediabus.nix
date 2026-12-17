@@ -113,11 +113,11 @@
             "--min-p 0.0"
             "--presence-penalty 0.0"
             "--repeat-penalty 1.0"
-            "--parallel 4"
+            "--parallel 2"
             "--kv-unified"
           ];
           ttl = 900;
-          concurrencyLimit = 4;
+          concurrencyLimit = 2;
         };
         "qwen4-35b-a3b-obliterated" = {
           litellm.model_info = {
@@ -1236,8 +1236,7 @@
             "--ctx-size 262144"
             "--flash-attn on"
             "--jinja"
-            "--parallel 4"
-            "--kv-unified"
+            "--parallel 2"
             "--no-ui"
             "--temp 1.0"
             "--top-p 0.95"
@@ -1260,10 +1259,10 @@
           };
           args = [
             "--split-mode layer"
-            "--ctx-size 65536"
+            "--ctx-size 131072"
             "--flash-attn on"
             "--jinja"
-            "--parallel 1"
+            "--parallel 2"
             "--no-ui"
             "--temp 1.0"
             "--top-p 0.95"
