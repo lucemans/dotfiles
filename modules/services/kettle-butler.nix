@@ -43,11 +43,27 @@ in {
             restartUnits = ["kettle-butler.service"];
           };
           "kettle-butler/hass-token" = {
-            note = "A long-lived access token from the Home Assistant profile page.";
+            note = "Long-lived access token to Home Assistant";
             restartUnits = ["kettle-butler.service"];
           };
           "kettle-butler/inference-token" = {
-            note = "A LiteLLM key that Luc makes for kettle-butler on ${services.inference.name}, so its spend is tracked on its own. Set it with `sauce set`.";
+            note = "LiteLLM key that Luc makes for kettle-butler on ${services.inference.name}";
+            restartUnits = ["kettle-butler.service"];
+          };
+          "kettle-butler/dhl-email" = {
+            note = "DHL Account Email (Tracking)";
+            restartUnits = ["kettle-butler.service"];
+          };
+          "kettle-butler/dhl-password" = {
+            note = "DHL Account Password (Tracking)";
+            restartUnits = ["kettle-butler.service"];
+          };
+          "kettle-butler/dpd-email" = {
+            note = "DPD Account Email (Tracking)";
+            restartUnits = ["kettle-butler.service"];
+          };
+          "kettle-butler/dpd-password" = {
+            note = "DPD Account Password (Tracking)";
             restartUnits = ["kettle-butler.service"];
           };
           "sso/kettle-butler".restartUnits = ["kettle-butler.service"];
@@ -171,6 +187,22 @@ in {
           enable = true;
           url = "http://${services.search.upstream}";
         };
+
+        dhl = {
+          enable = true;
+          emailFile = config.sauce.secrets."kettle-butler/dhl-email".path;
+          passwordFile = config.sauce.secrets."kettle-butler/dhl-password".path;
+        };
+
+        dpd = {
+          enable = true;
+          emailFile = config.sauce.secrets."kettle-butler/dpd-email".path;
+          passwordFile = config.sauce.secrets."kettle-butler/dpd-password".path;
+        };
+
+        gls.enable = true;
+
+        postnl.enable = true;
       };
     };
 

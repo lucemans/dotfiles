@@ -1,0 +1,17 @@
+sauce: 1
+name: kettle-butler/dpd-email
+commitment: /kCJxSJpDxqRUq7gFO09Hr/lRf7Hl3VcVhPSOOX75A4
+facts: SpQhvOeMs2eK3mw7gsNjNaOweuVIxSMhrykoG8NOsw674FZj65bH9gGSWCwf7jGoFsstBUmKw/qLTNHECEHK2iXhpWV2OhgxfsqHbfjoyFlvvglkx2iUY4jDB1RGiK7Wr2+xcSdFFqq0zOqGCVqTxrnMDdL4rSoQmPdIUgTkAQ53gWiuq6/rvTwlqV0V3YLXlzIujbK1B0clsHOe7vS9kHo8enUP/kTxXcMtzct9TxtExP66wi5zytjyVWYZ+AEharvIP37ssuMDrHuoXiYDFFChlGfD2+WRQspP5O6g47yUadp1RzmU2Ohks22mvgUTq5wQXewL0jXlEZFxhmBeRSn7IpRZ6w4p+hPxNgXmuWg
+value: LSsg5AHc0TrO0VOABbP1lLHF1LQ8n/umeTG3uR59O+5QL116iN71F171LeIsHfvqOv4CJXatC9fsBIUF+kElgWCQ2DG4cVYw97QU08TBn9VnJ5KFPnT2KsVP9bulT5FSf9upIVjCHDbZFHuPLDH27ZPyvagmEkS1NBcR8VnBW0uarsDpTen/RyeWbgFwIs8ZVqVPe5GZXxFRUvwpj1pE3TNqTJx3iYv6O2z1G98FyD51qzPKavFsc1lE+XNonO+HG1Jx1di1Npet7LqmYd3Ku3a6XYZOlHMg7ZX9I9WmARdCILDUri2pn8lFA6grtpg/ovO0fgASz+diFYY87gCC+J6tat1IsAGr2B+AL87sDIE
+keys:
+  - for: admin
+    age: age138hwuu082j7xx6vy3u88nw8kjmdjky4sz4gxx9jtpe8gsmwjqdcqp3ddw8
+    wrap:
+      - X25519 Km/qokAa7inu9yWdBX/grmsfKBZfaQWY7NqdRJNMxU0 GEzrZPY4TGX/5IaKwY97zMYIIhI1ET+9vAwNCaAh/64
+  - for: admin
+    pgp: 716C1889C8EBE5C434C106C4C3575672485E2CEC
+    wrap: hF4Dw1dWckheLOwSAQdAG9QE9JG9kuBgkkXfUOd3Y9+HxGIRHBGfR0h3iuRpoSkwOxMnOZX4RbW3b8cRaOEwINjl6JZRme/kVdtB5FAqizIdD6WgflK8+u8PgQInmNuB0jkB9umLjAQ/RpWeoNhBNPM1jomkXdI9aXj0QM8JoGiQhR37/QV7xiPWzmhiZj5hluMmIoWrDeCwsF4
+  - for: v3x-watch
+    age: age1n7jujacv5qkqnsp45pl69wppun0j5exntvzg9nk5q88unal70ynq60wm9u
+    wrap:
+      - X25519 r7LTl3DWLXKb9Q5VcwhF4kWCSGjATRS6qoV3VZlD5XA qmjr1YlF1GI8Pg/J5e/AeE6qimt0x1v7Jle6rkXjtKY
