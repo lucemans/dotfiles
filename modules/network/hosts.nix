@@ -81,6 +81,11 @@ in {
       address = "100.127.10.14";
       group = "f2";
     };
+    v3x-scrooge = {
+      publicKey = "87aDoA6UsK6mN+ckshFQxn2o/lGA/V06dzg+mS0m0Qs=";
+      address = "100.127.10.15";
+      group = "f2";
+    };
     v3x-pink = {
       publicKey = "RzPKF2SxsBa5r6AiGoRO/RhT0jrifdeawSwSKtGxWyQ=";
       address = "100.127.10.25";
