@@ -5,7 +5,6 @@
 }: {
   cpuFlags,
   flashAttnQuants,
-  fetch,
   dir ? "/var/lib/llama-models",
 }: models: let
   llama-cpp = import ./llama-cpp.nix {inherit lib pkgs;} {inherit cpuFlags flashAttnQuants;};
@@ -55,26 +54,7 @@
       dest = "${dir}/${lib.replaceStrings ["/"] ["--"] src.repo}/${file}";
     }) (src.files or {});
 
-  download = f:
-    pkgs.fetchurl {
-      url = "https://huggingface.co/${f.repo}/resolve/${f.rev}/${f.file}";
-      inherit (f) sha256;
-    };
-
-  pathOf = src:
-    src.path or (let
-      files = filesOf src;
-      first = lib.head files;
-    in
-      if fetch == "runtime"
-      then first.dest
-      else if lib.length files == 1
-      then "${download first}"
-      else "${pkgs.linkFarm (lib.replaceStrings ["/"] ["-"] src.repo) (map (f: {
-          name = f.file;
-          path = download f;
-        })
-        files)}/${first.file}");
+  pathOf = src: src.path or (lib.head (filesOf src)).dest;
 
   entry = name: m: let
     alias =

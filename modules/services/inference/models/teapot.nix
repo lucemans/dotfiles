@@ -134,6 +134,59 @@
         ttl = 600;
         concurrencyLimit = 4;
       };
+      "titlegen" = {
+        litellm.model_info = {
+          input_cost_per_token = 0.00000005;
+          mode = "chat";
+          output_cost_per_token = 0.00000005;
+        };
+        weights = {
+          repo = "unsloth/Qwen3-4B-Instruct-2507-GGUF";
+          rev = "a06e946bb6b655725eafa393f4a9745d460374c9";
+          files."Qwen3-4B-Instruct-2507-Q4_K_M.gguf" = "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597";
+        };
+        args = [
+          "--gpu-layers all"
+          "--split-mode none"
+          "--ctx-size 16384"
+          "--flash-attn on"
+          "--jinja"
+          "--temp 0.1"
+          "--top-k 50"
+          "--repeat-penalty 1.1"
+          "--grammar-file ${./grammars/title.gbnf}"
+          "--parallel 2"
+          "--no-ui"
+        ];
+        ttl = 0;
+        concurrencyLimit = 4;
+      };
+      "summarizer" = {
+        litellm.model_info = {
+          input_cost_per_token = 0.00000005;
+          mode = "chat";
+          output_cost_per_token = 0.00000005;
+        };
+        weights = {
+          repo = "LiquidAI/LFM3-1.7B-GGUF";
+          rev = "bad5729bba61d076fff20d2548e62526665af215";
+          files."LFM3-1.7B-Q8_0.gguf" = "8f6b24182258205e9e01e21f1f24a1f208c1e8115578825d202ce39976af20b6";
+        };
+        args = [
+          "--gpu-layers all"
+          "--split-mode none"
+          "--ctx-size 32768"
+          "--flash-attn on"
+          "--jinja"
+          "--reasoning off"
+          "--temp 0.3"
+          "--grammar-file ${./grammars/summary.gbnf}"
+          "--parallel 2"
+          "--no-ui"
+        ];
+        ttl = 0;
+        concurrencyLimit = 4;
+      };
 
       "piper" = {
         litellm.model_info = {
@@ -147,6 +200,7 @@
   };
 
   flake.nixosModules.teapotInference = {
+    self,
     inputs,
     lib,
     pkgs,
@@ -163,14 +217,13 @@
         "GGML_AVX_VNNI"
       ];
       flashAttnQuants = "q8_0-q8_0;f16-f16";
-      fetch = "store";
     };
 
     served = engine teapotModels;
   in {
-    systemd.tmpfiles.rules = [
-      "d /var/lib/llama-models 0755 root root -"
-    ];
+    imports = [self.nixosModules.llamaModelFetch];
+
+    llamaModels.files = served.files;
 
     environment.systemPackages = with pkgs; [
       llmfit

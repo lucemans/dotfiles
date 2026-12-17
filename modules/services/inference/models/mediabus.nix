@@ -1419,6 +1419,7 @@
   };
 
   flake.nixosModules.mediabusInference = {
+    self,
     config,
     lib,
     pkgs,
@@ -1442,7 +1443,6 @@
     engine = import ../engine {inherit inputs lib pkgs;} {
       inherit cpuFlags;
       flashAttnQuants = "q4_0-q4_0;q8_0-q8_0;f16-f16";
-      fetch = "runtime";
       dir = modelsDir;
     };
 
@@ -1492,42 +1492,9 @@
 
     modelFiles = served.files ++ [fish.file qwen3Tts.file haru.file] ++ ben3.files ++ mirage.files ++ zonos.files ++ clipstral.files ++ fishRealtime.files;
   in {
-    sauce.secrets."huggingface/token".note = "A read-only fine-grained Hugging Face token with access to the gated repos of llama-models-fetch.";
+    imports = [self.nixosModules.llamaModelFetch];
 
-    environment.systemPackages = [
-      (import ../engine/model-status.nix {
-          inherit lib pkgs;
-          systemd = config.systemd.package;
-          dir = modelsDir;
-        }
-        modelFiles)
-    ];
-
-    systemd.tmpfiles.rules = [
-      "d ${modelsDir} 0755 root root -"
-    ];
-
-    systemd.services.llama-models-fetch = {
-      description = "Download and verify the llama-swap model files";
-      wantedBy = ["multi-user.target"];
-      wants = ["network-online.target"];
-      after = ["network-online.target"];
-      serviceConfig = {
-        Type = "exec";
-        RemainAfterExit = true;
-        CacheDirectory = "llama-models-fetch";
-        CacheDirectoryMode = "0700";
-        IPAccounting = true;
-        ExecStart = lib.getExe (import ../engine/model-fetch.nix {
-            inherit lib pkgs;
-            systemd = config.systemd.package;
-            tokenFile = config.sauce.secrets."huggingface/token".path;
-          }
-          modelFiles);
-        Restart = "on-failure";
-        RestartSec = "5min";
-      };
-    };
+    llamaModels.files = modelFiles;
 
     services.llama-swap = {
       enable = true;

@@ -1,5 +1,6 @@
 {
   imports = [
+    ./engine/fetch-service.nix
     ./models/teapot.nix
     ./models/mediabus.nix
     ./gateway/litellm.nix
