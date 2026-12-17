@@ -150,6 +150,8 @@
           "--split-mode none"
           "--ctx-size 16384"
           "--flash-attn on"
+          "--reasoning off"
+          "--kv-unified"
           "--jinja"
           "--temp 0.1"
           "--top-k 50"
@@ -178,6 +180,7 @@
           "--ctx-size 32768"
           "--flash-attn on"
           "--jinja"
+          "--kv-unified"
           "--reasoning off"
           "--temp 0.3"
           "--grammar-file ${./grammars/summary.gbnf}"
@@ -247,8 +250,18 @@
             "qwen3.6-35b-a3b"
             "clef-flash"
             "kev-4b"
-            "d1-2b"
             "spark-x2.6-4b"
+          ];
+        };
+
+        groups.smol = {
+          swap = false;
+          exclusive = false;
+          persistent = true;
+          members = [
+            "titlegen"
+            "summarizer"
+            "d1-2b"
           ];
         };
 

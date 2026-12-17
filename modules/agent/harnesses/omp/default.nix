@@ -204,7 +204,7 @@
                 api = "openai-speech";
               }
               {
-                id = "v3x-t/clef-flash";
+                id = "v3x-t/d1-2b";
                 api = "typesafe";
                 baseUrl = "https://${services.inference.name}";
               }
@@ -278,7 +278,7 @@
       tiny = "v3x-inference/v3x-m/minicpm5-2b";
       vision = preferences.anthropic_opus;
       web = "web/searxng";
-      judge = "v3x-inference/v3x-t/clef-flash";
+      judge = "v3x-inference/v3x-t/d1-2b";
       memory = preferences.openai_luna;
     in {
       glyph = "󰚩";

@@ -169,7 +169,7 @@ in {
             api = "openai-speech";
           }
           {
-            id = "clef-flash";
+            id = "v3x-t/d1-2b";
             api = "typesafe";
             baseUrl = "https://${services.inference.name}";
           }

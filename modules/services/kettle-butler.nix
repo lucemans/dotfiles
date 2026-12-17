@@ -99,7 +99,7 @@ in {
           };
           roles.decision = {
             backend = "v3x";
-            model = "v3x-t/clef-flash";
+            model = "v3x-t/d1-2b";
           };
           roles.title = {
             backend = "title";
