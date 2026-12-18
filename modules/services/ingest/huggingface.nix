@@ -67,6 +67,12 @@ _: {
         huggingface.author = "openai";
       }
       {
+        key = "huggingface-mistral";
+        name = "HF Mistral";
+        kind = "huggingface";
+        huggingface.author = "mistralai";
+      }
+      {
         key = "huggingface-cloudflare";
         name = "HF Cloudflare";
         kind = "huggingface";

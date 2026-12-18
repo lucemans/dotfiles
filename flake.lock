@@ -386,11 +386,11 @@
     },
     "dotfiles-private": {
       "locked": {
-        "lastModified": 1795925240,
-        "narHash": "sha256-1Dv8vWbOUXynEF0nTxdk7ljv5YQ3Nq1Q1ZPjWLdEWFw=",
+        "lastModified": 1797555726,
+        "narHash": "sha256-YJWkhnB5EyealyNma1ky9/GDLW12duq+EJEASlbgb4Q=",
         "ref": "refs/heads/master",
-        "rev": "60b870374b932eb7adc1e0a6aac2305a42c4eb01",
-        "revCount": 13,
+        "rev": "6499db839effb8de1dea2039b985de2ae6642a2a",
+        "revCount": 14,
         "type": "git",
         "url": "ssh://git@100.127.0.11:2222/lucemans/dotfiles-private.git"
       },
@@ -955,16 +955,16 @@
         "rust-overlay": "rust-overlay_5"
       },
       "locked": {
-        "lastModified": 1797536900,
-        "narHash": "sha256-4xRYYgIxtmB6e3WHXcOE5jxE9swQheYPxbRCjAnmU90=",
-        "ref": "refs/tags/v0.1.19",
-        "rev": "d4523dd127d4331da2d89f7c8a4facf72c1ebfb6",
-        "revCount": 493,
+        "lastModified": 1797556662,
+        "narHash": "sha256-pg+V4IDiUJ0nYf13wyLrh+2x4JtxVGM01hmAipJ2F+4=",
+        "ref": "refs/tags/v0.1.20",
+        "rev": "43ad0f85b0c05ece85abf6a9cc38da4216865491",
+        "revCount": 500,
         "type": "git",
         "url": "ssh://git@100.127.0.11:2222/v3xlabs/kettle-butler.git"
       },
       "original": {
-        "ref": "refs/tags/v0.1.19",
+        "ref": "refs/tags/v0.1.20",
         "type": "git",
         "url": "ssh://git@100.127.0.11:2222/v3xlabs/kettle-butler.git"
       }
