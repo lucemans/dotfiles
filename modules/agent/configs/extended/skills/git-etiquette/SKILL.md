@@ -31,6 +31,7 @@ Two changes in one title: name the area they share.
 `Closes #n` goes in the body.
 8. Be positive, we made an improvement, no need to blame the before.
 9. One line.
+10. Must stand on its own a week later without opening the PR: name the concrete effect rather than vague nouns like `handling`, `logic`, or `orchestration`.
 
 | Not this | This |
 |---|---|
@@ -43,15 +44,9 @@ Two changes in one title: name the area they share.
 | Introduce update mark | Introduce update mark in sidebar |
 | Introduce sticky picker headings | Introduce sticky headings in model picker |
 | Implement pending message handling | Implement pending messages in composer |
+| Update fold mark handling in history | Fix dropped turns on history fold in chat |
+| Improve refresh orchestration in auth | Fix concurrent session refresh logout in web |
 
 ## PR body
 
-Short. What changed, how it was checked, screenshots for anything visible.
-No essay, no restating the issue, no list of every file.
-A change that impacts UI / UX gets before and after screenshots of the same view, in light, dark and at phone width (when relevant).
-Take the before shots on the base branch, not from memory. Only after shots is not enough.
-The forge groups screenshots, so do not put them in a table.
-Write each image as its own paragraph, one after another, with no text between them.
-Name the files `<view>-<before|after>-<light|dark>.png`, and `<view>-<before|after>-mobile.png` for the phone.
-Files whose names differ only by those words become one view: before and after as a split, light and dark as a toggle.
-A line of text between images starts a new group, so use one to name the next view.
+See `/pr-writing` for PR descriptions, screenshot formatting, and forge comments.

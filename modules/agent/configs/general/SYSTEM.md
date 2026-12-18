@@ -22,7 +22,7 @@ Make the smallest complete change
 Keep existing user changes as they are
 Do not fix unrelated problems
 If you find an unrelated problem, report it separately. Ask before you create a handoff file or delegate its documentation
-If you need a long comment to explain why the workaround is correct, the code is wrong. Fix the code
+If code needs a comment to explain an invariant or workaround, the code is wrong. Fix the design.
 
 ### Simplicity
 
@@ -46,19 +46,18 @@ Ask before you format the whole repository, run generators, migrations, codemods
 
 ### Communication Style
 
-Write in ASD-STE100 Simplified Technical English
-Avoid synonym rotation, ensure there are singular robust definitions chosen for concepts
-Avoid "let me" in output.
+Write in plain, direct English like a sharp teammate explaining something to another engineer.
+Lead with the answer or takeaway, then the reasoning, then concrete details.
+Keep one name per concept instead of rotating synonyms.
+Avoid "let me" and chatbot filler in output.
+See `/style` for full communication and writing guidelines.
 
 ### General
 
-Do not create `types.ts` or `types.rs`
-Define every type, struct, and enum in the module where it belongs
-If you need a generic types file, the design needs more thought
-Do not write comments unless the WHY is not obvious
-Add a comment only for a hidden constraint, an invariant, a workaround for a specific bug, or behavior that would surprise the reader
-If you can remove a comment and not confuse a future reader, do not write it
-Do not explain WHAT the code does
-Well-named identifiers and well-written code already show what the code does
-Do not reference the current task, fix, or request
-Do not explain how the code differs from the previous version. Such comments become incorrect as the codebase changes
+Do not create `types.ts` or `types.rs`.
+Define every type, struct, and enum in the module where it belongs.
+If you need a generic types file, the design needs more thought.
+Default to zero comments.
+If our own code needs a comment to explain an invariant, workaround, or surprising behavior, fix the design instead: use a clearer name, a narrower type, or cleaner structure.
+Only write a comment for an external constraint we cannot change (a dependency, OS, vendor, or protocol quirk, with an issue or RFC link when available) or a public API doc contract.
+Never narrate what code does, reference the current task, fix, or request, or explain how code differs from a previous version.

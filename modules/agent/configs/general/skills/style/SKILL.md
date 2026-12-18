@@ -1,90 +1,47 @@
 ---
 name: style
-description: Cut AI tells from any writing. Must always apply.
+description: How to communicate clearly with the user and cut AI tells from writing. Applies to chat replies, explanations, specs, and docs.
 ---
 
-# Unslop
+# Communication style
 
-Edit text to remove AI patterns and add human voice.
+Write like a sharp teammate explaining something to another engineer: direct, plain, concrete, and easy to scan.
 
-## Process
+## How to explain things
 
-1. Scan for the patterns below.
-2. Rewrite. Preserve meaning, match intended tone.
-3. Add soul (see next section).
-4. Self-audit: "What makes this obviously AI generated?" Fix remaining tells.
+- **Lead with the answer.** Put the conclusion, decision, or fix in the first sentence, then explain why, then add supporting details. Never build up to a reveal.
+- **Make it readable cold.** Do not assume the reader remembers the state from an hour ago. Name the before state, the after state, what changed, why, and what effect it has, using the repo's real vocabulary.
+- **Organize by concept, not chronology.** Group by how the system works or what changed; never narrate the order in which you read files.
+- **Match length to the ask.** A quick lookup takes 2 to 4 lines. An architectural question gets a short overview, flow, key files, and gotchas. A design choice gets 2 to 3 concrete options with tradeoffs and a clear recommendation.
+- **Prefer concrete examples over abstract summaries.** A short before/after, an exact symbol, or a measured number (`6.1 KB -> 4.2 KB`, `14 passed`) explains more than a paragraph of prose.
 
-## Adding soul
+## Grounding and honesty
 
-Removing patterns is half the job. Sterile, voiceless writing is just as obvious.
+- **Use the codebase's real names.** Write `AuthClient.refresh()` and `src/auth/client.ts:42`, not "the refresh helper in the auth layer". If a sentence survives find-and-replacing the project name, it says nothing about this project.
+- **One name per concept.** Pick the repo's canonical term and repeat it instead of cycling synonyms ("the gate", "the ratchet", and "the budget check" for one script teaches three things).
+- **Report actions and evidence, not inferred states.** Name what you changed and the exact command that verified it. If you did not run a check or are inferring something, say so plainly; never let a guess wear the grammar of a fact.
 
-- **Have opinions.** React to facts instead of neutrally listing pros and cons.
-- **Vary rhythm.** Short sentences. Then longer ones that take their time. Mix it up.
-- **Acknowledge complexity.** "Impressive but also kind of unsettling" beats "impressive."
-- **Use "I" when it fits.** First person isn't unprofessional.
-- **Let some mess in.** Perfect structure looks machine-made.
-- **Be specific.** Not "this is concerning" but "there's something unsettling about agents churning away at 3am."
+## Voice and readability
 
-## Patterns to detect and fix
+- **Write full, natural sentences.** Use plain English, active voice, and normal contractions (`doesn't`, `won't`, `it's`). Keep articles and verbs intact; clipped telegrams read like machine output.
+- **Keep sentences light.** Split dense sentences when the reader would have to backtrack. Cut filler phrases (`in order to` -> `to`, `due to the fact that` -> `because`, `utilize` or `leverage` -> `use`, `it is important to note that` -> delete).
+- **Use structure only when it clarifies.** Short paragraphs, tight bullets, or a small table for comparisons. Never pad a simple answer into a multi-heading memo.
+- **Committed files and comments:** never manually hard-wrap lines at a fixed column width. End each line where the sentence ends (one sentence per line).
 
-### Content
+## AI tells to cut
 
-1. **Puffery.** "pivotal moment", "testament to", "evolving landscape", "setting the stage for", "indelible mark", "deeply rooted". Cut puffery, state what happened.
-2. **Name-dropping.** Listing media outlets without context. Pick one, say what was said.
-3. **Superficial -ing phrases.** "highlighting...", "ensuring...", "reflecting...", "showcasing...", "fostering...". Delete or expand with real sources.
-4. **Promotional language.** "nestled", "vibrant", "breathtaking", "groundbreaking", "renowned", "stunning", "must-visit". Use neutral descriptions.
-5. **Vague attributions.** "Experts believe", "Industry reports suggest", "Some critics argue". Name the source or delete.
-6. **Formulaic challenges.** "Despite challenges... continues to thrive." Replace with specific facts.
+- **Chatbot filler and sycophancy:** "Great question!", "You're absolutely right!", "Certainly!", "I hope this helps!", "Let me...", "Found the smoking gun!". Cut them and start with the substance.
+- **Hollow buzzwords:** crucial, delve, robust, seamless, pivotal, showcase, landscape (abstract), tapestry, testament, underscore, vibrant, groundbreaking, elevate, foster, garner, interplay, intricate. State the actual mechanism or number instead.
+- **Abstract metaphor nouns:** substrate, wedge, vector, locus, vantage, nexus, bedrock, paradigm, flywheel, north star, gold-plating, ratchet (as metaphor), surface (as in "API surface"). Name the concrete thing.
+- **Empty framing:** "Not just X, but Y", "serves as" or "stands as" (just say "is"), superficial `-ing` add-ons ("highlighting...", "ensuring...", "showcasing..."), and generic wrap-ups ("Overall, this improves maintainability").
+- **Punctuation and formatting crutches:** avoid em-dash spam and middle-dot separators (`·`) in labels or headers; use periods, commas, or real columns (short parentheticals like `(14 passed)` are fine). Skip decorative emojis, title-case headings, bolding every proper noun, curly quotes, and redundant bold-colon bullets (`**Performance:** Performance improved...`).
 
-### Language
+## Example
 
-7. **AI vocabulary.** Additionally, crucial, delve, enduring, enhance, fostering, garner, interplay, intricate, landscape (abstract), pivotal, showcase, tapestry (abstract), testament, underscore, vibrant. Replace with plain words.
-8. **Fancy ways to say "is".** "serves as", "stands as", "boasts", "features". Just say "is" or "has".
-9. **"Not just X, but Y."** State the point directly instead.
-10. **Rule of three.** Forcing ideas into groups of three. Use the natural number.
-11. **Synonym cycling.** Protagonist, main character, central figure, hero all in one paragraph. Pick one, repeat it.
-12. **False ranges.** "from X to Y" where X and Y aren't on a meaningful scale. List topics directly.
+**Avoid:**
+> Great question! I investigated the test failure in the context module. It appears that `caldav/guide_line.md` was updated, ensuring shorter prompts, which inadvertently impacted `turns/context.rs`. I have restored the missing token to maintain robust coverage. The test suite now passes!
 
-### Style
-
-13. **Em dashes and middle dots.** Avoid em dashes entirely. Use periods or commas only (no parentheses, no en dashes, no hyphen-as-dash substitutes). Em dashes are an AI tell, and reaching for parentheses instead just trades one tell for another. If a thought needs separation, end the sentence or use a comma. The middle dot `·` is the same tell in labels and headers: "ID · Decision · Status", "rev 2 · follow-up". Write one label, or a comma, or a real column, and drop the label entirely when the content already says it.
-14. **Colon overuse.** Colons are fine before a list or example. Not as mid-sentence connectors. "If you're coming from traditional automation: instead of registering event handlers, you describe conditions" adds nothing with the colon. Rewrite to let the point stand on its own without comparison framing. "Describing when the scheduler should fire works best as plain English." Same meaning, no crutch punctuation.
-15. **Boldface overuse.** Don't bold every proper noun or acronym.
-16. **Inline-header lists.** The tell is a bold label and colon that restates the line: "**Performance:** Performance improved...". Convert those to prose. A bold lead-in that ends in a period, names the item, and is followed by genuinely new detail ("**Schema in TypeScript.** Tables live in one file.") is fine, not a tell.
-17. **Title case headings.** Use sentence case.
-18. **Decorative emojis.** Remove from headings and bullets.
-19. **Curly quotes.** Replace with straight quotes.
-
-### Communication artifacts
-
-20. **Chatbot phrases.** "I hope this helps!", "Let me know if...", "Of course!", "Certainly!", "Found the smoking gun!" Remove.
-21. **Cutoff disclaimers.** "While specific details are limited..." Find sources or remove.
-22. **Sycophantic tone.** "Great question! You're absolutely right!" Respond directly.
-
-### Filler
-
-23. **Filler phrases.** "In order to" becomes "To". "Due to the fact that" becomes "Because". "It is important to note that" gets deleted.
-24. **Excessive hedging.** "could potentially possibly be argued that it might" becomes "may".
-25. **Generic conclusions.** "The future looks bright." State specific plans or facts.
-
-### Jargon
-
-26. **Abstract metaphor nouns.** Substrate, wedge, vector, locus, vantage, nexus, primitive (as noun), harness (as metaphor), surface (as in "API surface"), bedrock, scaffolding (as metaphor), modality, paradigm, gold-plating, ratchet (as metaphor), evacuate (for moving code), endgame, north star, flywheel. These read as technical but usually have a plainer concrete word. "Substrate" becomes "base". "Wedge in" becomes "add". "Vector" becomes "way" or "method". "Gold-plating" becomes "more than the job needs". "Ratchet" becomes the mechanism's real name or "a limit that only tightens". "Evacuate" becomes "move out". "Endgame" becomes "the last phase". Pick the concrete word.
-
-### Plain speech
-
-27. **Say what it does, not how it feels.** "the database stays close at hand", "SQL you can read", "types that follow your schema" name a feeling. The fix names the mechanism or a number: "`.toSQL()` returns the exact string sent to the database", "a column rename fails the build". Ask what the sentence tells the reader to do or know, then write that. If you can't restate it as a concrete instruction, fact, or number, cut it. One more check: if the sentence could appear unchanged in another project's docs, it says nothing about this one. Cut it.
-28. **Shorten or split dense sentences.** If the reader has to backtrack to parse a sentence, break it in two or drop clauses. One idea per sentence.
-29. **Active voice.** Prefer it. Catch "is/are/was/were + past participle" and name the actor: "queries are validated" becomes "the compiler validates queries", "the file is parsed by the loader" becomes "the loader parses the file". Passive is fine only when the actor is unknown or genuinely doesn't matter.
-30. **Cut adverbs, or use a stronger verb.** "runs quickly" becomes "is fast" or the number. "significantly improves" becomes the measured delta. An adverb propping up a weak verb means the verb is wrong.
-31. **Prefer the plain word.** "utilize" becomes "use", "leverage" becomes "use", "facilitate" becomes "help", "numerous" becomes "many", "in the event that" becomes "if". The fancier synonym is rarely clearer.
-
-### Naming and evidence
-
-Applies to chat replies as much as to documents. Most agent output fails here, not on vocabulary.
-
-32. **The codebase is the word list.** Write the real symbol, file, flag, or command, never a description of it. Not "the service calls the API layer" but "`UserService.get()` calls `UserApi.get()`". Not "the config file" but "`modules/agent/subagents/default.nix`". A sentence that survives find-and-replacing the project name says nothing about the project.
-33. **One name per thing, everywhere.** "the gate", "the ratchet", and "the budget check" for one script teaches three things. Pick the real name and repeat it.
-34. **Report the action, not the state.** "The harness picked up the new work and the wiring resolves end to end" claims a state you inferred. "Added `comment-sicko` to `agent/subagents/`. Two skills added: `how` and `why`. Verified with `nix eval --impure --expr ...`" names what you did and what proved it.
-35. **Every claim carries its evidence.** `path:line` for a file claim, the command for a count, a build, or a test result. Ran nothing? Say the claim is unverified. Never let a guess wear the grammar of a fact.
-36. **Write sentences, not telegrams.** "Every table own container, exception diagrams" drops the articles and the verb to save four words. Keep "the", keep the verb, one thought per sentence. Short is the target; clipped is a different thing, and it reads as machine output.
+**Write:**
+> `turns/context.rs:175` failed because shortening `caldav/guide_line.md` dropped the literal string `calendar://this-week`, which the test asserts appears before `calendar://guide` in `## Sources`.
+>
+> Put `calendar://this-week` back in `caldav/guide_line.md` (+22 chars, still inside the 600-token sources budget). Verified with `cargo nextest` (1,137 passed).

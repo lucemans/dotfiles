@@ -7,10 +7,10 @@ See `/foo` for Flow of Operation
 See `/00-model-preferences` for model and harness choice
 
 ## Writing
-See `/style` for Writing Requirements.
+See `/style` for communication and writing guidelines.
 
-Hard-wrapped prose is strictly forbidden, a line ends where the sentence ends.
-Multiple sentences on single line forbidden, newline after full stop character.
+In committed Markdown files and code comments, never manually hard-wrap lines at a column width.
+Write one sentence per line so each line ends at the sentence boundary.
 
 ## Git & Kettle Forge
 See `k5f guide` & `/git-etiquette`

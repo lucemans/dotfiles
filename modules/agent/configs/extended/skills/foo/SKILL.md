@@ -33,10 +33,8 @@ Be mindful of the test suite, improve existing tests over introducing new ones.
 **self-review** be ahead of the peer-reviewer.
 Review your own work, use /review catch reasons for instant-rejection (comments, rule breaks, etc) early & work them out at this stage.
 
-**record** before and afters, animations, experience changes.
-State assertion diff that this change makes, show evidence.
-State impact, blast-radius, and potentially affected or related work.
-State deferred work any why.
+**record** write a clear, self-contained PR description using `/pr-writing` (before, after, why, effect, checks, and before/after screenshots for UI changes).
+Only note risks, blast-radius, or deferred work when there actually are any.
 
 **checkpoint**
 

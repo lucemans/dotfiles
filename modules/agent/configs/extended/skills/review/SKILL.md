@@ -67,7 +67,7 @@ Cleanliness, 2 points:
 
 Comments, on every comment line that the diff adds or changes:
 - [ ] A sentence is one line: no manual wrap inside a sentence, a new line after each full stop
-- [ ] A comment gives a WHY that the code cannot show: a hidden constraint, an invariant, the workaround of a named bug
+- [ ] A comment only covers an external constraint we cannot reshape (dependency, OS, vendor, or protocol quirk) or a public API contract; an invariant or surprise in our own code belongs in better types, names, or structure instead
 - [ ] No comment says what the code does, and none tells the history of a fix
 - [ ] No comment is longer than 3 lines; a longer one means the code is wrong, so ask for clearer code or names
 - [ ] A doc comment of a module or a function is one line, unless it is output or a `# Panics`, `# Errors` or `# Safety` section
@@ -76,7 +76,7 @@ Proof, 2 points:
 - [ ] Few tests, each on behaviour that a person or a client can see
 - [ ] Each test fails when the behaviour is broken: remove the fix and see it fail
 - [ ] No tests of wiring, wording or internals
-- [ ] The description is short and true
+- [ ] The PR description is self-contained (clear before, after, why, and effect without prior context), short, and true
 
 Evidence that cannot be produced here, such as a real account or a real device, is named under Proof.
 It costs at most half a point, and the maintainer weighs it.
