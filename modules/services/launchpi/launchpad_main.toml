@@ -1,0 +1,100 @@
+version = 5
+
+[[panels]]
+panel_id = "launchpad-main"
+name = "Launchpad"
+
+[panels.layout]
+columns = 9
+rows = 9
+
+[panels.capabilities]
+supports_color = true
+supports_images = false
+supports_text = false
+supports_brightness = false
+supports_haptics = false
+
+[[panels.controls]]
+control_id = "corner-top-left"
+name = "Top left"
+action_bindings = []
+
+[panels.controls.position]
+column = 0
+row = 1
+
+[panels.controls.default_state]
+is_pressed = false
+
+[[panels.controls.default_state.layers]]
+kind = "fill"
+
+[panels.controls.default_state.layers.color]
+red = 255
+green = 0
+blue = 0
+alpha = 255
+
+[[panels.controls]]
+control_id = "corner-top-right"
+name = "Top right"
+action_bindings = []
+
+[panels.controls.position]
+column = 7
+row = 1
+
+[panels.controls.default_state]
+is_pressed = false
+
+[[panels.controls.default_state.layers]]
+kind = "fill"
+
+[panels.controls.default_state.layers.color]
+red = 0
+green = 255
+blue = 0
+alpha = 255
+
+[[panels.controls]]
+control_id = "corner-bottom-left"
+name = "Bottom left"
+action_bindings = []
+
+[panels.controls.position]
+column = 0
+row = 8
+
+[panels.controls.default_state]
+is_pressed = false
+
+[[panels.controls.default_state.layers]]
+kind = "fill"
+
+[panels.controls.default_state.layers.color]
+red = 255
+green = 191
+blue = 0
+alpha = 255
+
+[[panels.controls]]
+control_id = "corner-bottom-right"
+name = "Bottom right"
+action_bindings = []
+
+[panels.controls.position]
+column = 7
+row = 8
+
+[panels.controls.default_state]
+is_pressed = false
+
+[[panels.controls.default_state.layers]]
+kind = "fill"
+
+[panels.controls.default_state.layers.color]
+red = 255
+green = 255
+blue = 255
+alpha = 255

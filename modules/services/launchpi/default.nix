@@ -62,6 +62,7 @@
           ./xl_main.toml
           ./subpanel_discord.toml
           ./subpanel_mission.toml
+          ./launchpad_main.toml
         ];
 
         plugins = {
