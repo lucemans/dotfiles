@@ -387,13 +387,13 @@
           };
           fileArgs."--mmproj".files."mmproj-nex-agi_Nex-N2.5-mini-f16.gguf" = "58ee3a02f78f1666645989f83c342e74abab32afe16d21dac4dfade659c528fb";
           args = [
-            "--parallel 4"
-            "--ctx-size 32768"
+            "--parallel 1"
+            "--ctx-size 65536"
             "--flash-attn on"
             "--jinja"
           ];
           ttl = 3600;
-          concurrencyLimit = 8;
+          concurrencyLimit = 2;
         };
         "minicpm5-2b" = {
           litellm.model_info = {
@@ -408,13 +408,13 @@
             files."MiniCPM5-2B-bf16.gguf" = "92b5df1d7e1444fa0baa925521130e367cf1267edd66904cbf0afe281765382c";
           };
           args = [
-            "--parallel 4"
-            "--ctx-size 32768"
+            "--parallel 1"
+            "--ctx-size 65536"
             "--flash-attn on"
             "--jinja"
           ];
           ttl = 3600;
-          concurrencyLimit = 8;
+          concurrencyLimit = 2;
         };
         "minicpm5-15b-a2.5b" = {
           litellm.model_info = {
