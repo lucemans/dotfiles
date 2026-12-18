@@ -1328,6 +1328,7 @@
             "--min-p 0.005"
             "--parallel 1"
             "--no-ui"
+            "--load-mode none"
           ];
           ttl = 900;
           concurrencyLimit = 2;

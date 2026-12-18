@@ -245,6 +245,7 @@ in {
         general_settings = {
           master_key = "os.environ/LITELLM_MASTER_KEY";
           database_url = "os.environ/DATABASE_URL";
+          disable_model_info_refresh = true;
         };
         model_list = let
           inAccessGroup = group: model: lib.recursiveUpdate model {model_info.access_groups = [group];};
