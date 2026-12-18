@@ -106,7 +106,7 @@ These count under Proof:
 
 ```
 Rating: 8.5/10
-Logic 2 · Shape 1.5 · Forward path 2 · Cleanliness 1.5 · Proof 1.5
+Logic 2 - Shape 1.5 - Forward path 2 - Cleanliness 1.5 - Proof 1.5
 Cap: none
 To raise the rating:
 1. Shape, src/x.rs:120: `parse_frame` is a free function; it belongs on `Frame`.
@@ -119,25 +119,30 @@ To raise the rating:
 - The rating is for the whole head as it stands, not only for the last commit
 - Say what you did not check
 
-## Council
+## Independent Review Board / Council
+
+An council of 3 members, from atleast 2 labs.
+Each member reviews alone, either as a subagent, or seperate subchat, it does not read others output before posting.
+Each scores the full rubric.
+
+**Seat 0** Anthropic: Opus or Fable
+**Seat 1** OpenAI: Sol or Astra
+**Seat 2** Gemini, Muse, Kimi, or others see /00-model-preferences
+
+**Seat 1**`'s findings should be taken with skepticism and always vibe-checked by **Seat 0** for 'do we really care enough, or is this improbable/out-of-scope?'
 
 A council reviews instead of one reviewer when any of these holds:
 - [ ] The change decides who receives data, or who may read it
 - [ ] It touches authentication, cryptography or key material
 - [ ] It changes or deletes stored data, or adds a migration
-- [ ] It changes over 1000 lines outside tests, generated files and lock files, and it cannot be split
+- [ ] It changes over 1000 lines, introduces tests, any and all comments, generated files and lock files, and it cannot be split
 - [ ] The maintainer or the author asks for it
 
 Over 1000 lines, first ask for a split.
-
-Who sits in it:
-- 3 members, from at least 2 labs, one of which not the author's model
-- Each member reviews alone and does not read the other reviews before it posts
-- Each scores the full rubric, and each has one lead lens: logic, repo quality, or security
+Comments in code explaining what code does or stating 'hidden assumption' must be deleted, the code must be refactored to make more sense.
 
 When it passes:
 - The head passes only when every member passes it
 - The council's rating is the lowest member's rating, never the mean
 - A cap that one member sets applies to the head
-- A finding that one member reproduced stands; the others cannot vote it away, they can only show that it is false
 - After fixes, the member that found a fault confirms its fix, and one other member looks at the whole head again

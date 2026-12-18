@@ -25,9 +25,9 @@ in {
         openFirewall = false;
       };
 
-      runUnsettledBuildOutputDays = 14;
+      runUnsettledBuildOutputDays = 7;
       runPowerDownSecs = 15;
-      runArchiveDays = 7;
+      runArchiveDays = 3;
       runRetentionDays = -1;
 
       modelRoutes = [
