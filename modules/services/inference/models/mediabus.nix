@@ -1122,7 +1122,7 @@
             "--spec-draft-n-min 0"
             "--spec-draft-n-max 3"
             "--spec-draft-p-min 0"
-            "--ctx-size 131072"
+            "--ctx-size 262144"
             "--parallel 2"
             "--cache-type-k q8_0"
             "--cache-type-v q8_0"
@@ -1347,7 +1347,7 @@
           };
           args = [
             "--split-mode layer"
-            "--ctx-size 131072"
+            "--ctx-size 262144"
             "--flash-attn on"
             "--jinja"
             "--parallel 2"
