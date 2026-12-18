@@ -1245,6 +1245,63 @@
           ttl = 900;
           concurrencyLimit = 4;
         };
+        "mistral-small-4-119b-a6b" = {
+          litellm.model_info = {
+            input_cost_per_token = 0.0000002;
+            mode = "chat";
+            output_cost_per_token = 0.0000002;
+            supports_reasoning = true;
+            supports_vision = true;
+          };
+          weights = {
+            repo = "unsloth/Mistral-Small-4-119B-2603-GGUF";
+            rev = "bd93c721735aa32c035c0f19e738cb3371fd56ff";
+            files = {
+              "UD-Q4_K_XL/Mistral-Small-4-119B-2603-UD-Q4_K_XL-00001-of-00003.gguf" = "fd3cc46082e4e64eb623eea4611b02583d1de4c20a59411bf1820925d5117dfe";
+              "UD-Q4_K_XL/Mistral-Small-4-119B-2603-UD-Q4_K_XL-00002-of-00003.gguf" = "f51e11020a2f36c542f3bdfda4c7e127d8d2a865e85a982e0a9185fa60d7b8f7";
+              "UD-Q4_K_XL/Mistral-Small-4-119B-2603-UD-Q4_K_XL-00003-of-00003.gguf" = "9dc960d67fb1ef23029d24878b4cf6c63b743ab26cf9137402549591bd770c50";
+            };
+          };
+          fileArgs."--mmproj".files."mmproj-BF16.gguf" = "2f1f27544c4b4074b28edb8413af92a9111d7166bbc0944fd27db56adc054d0b";
+          args = [
+            "--split-mode layer"
+            "--ctx-size 262144"
+            "--flash-attn on"
+            "--jinja"
+            "--temp 0.7"
+            "--parallel 1"
+            "--no-ui"
+          ];
+          ttl = 900;
+          concurrencyLimit = 2;
+        };
+        "ministral-3-3b" = {
+          litellm.model_info = {
+            input_cost_per_token = 0.00000005;
+            mode = "chat";
+            output_cost_per_token = 0.00000005;
+            supports_vision = true;
+          };
+          weights = {
+            repo = "mistralai/Ministral-3-3B-Instruct-2512-GGUF";
+            rev = "eb599d408350ea2bb60452cb86be7c7b2fc28227";
+            files."Ministral-3-3B-Instruct-2512-Q4_K_M.gguf" = "9ed150d4367e68df0ac8e1540f6ddc65b42d0ee26378329d1ecbca60f93fc5f8";
+          };
+          fileArgs."--mmproj".files."Ministral-3-3B-Instruct-2512-BF16-mmproj.gguf" = "70ca26e41ecea9da997e2887462ad68b848fbf64da011ff4107bbe7353519ee0";
+          args = [
+            "--gpu-layers all"
+            "--split-mode none"
+            "--main-gpu 0"
+            "--ctx-size 32768"
+            "--flash-attn on"
+            "--jinja"
+            "--parallel 1"
+            "--temp 0.05"
+            "--no-ui"
+          ];
+          ttl = 3600;
+          concurrencyLimit = 2;
+        };
         "nemotron-3.5-lightning-30b-a3b" = {
           litellm.model_info = {
             input_cost_per_token = 0.0000002;
@@ -1559,6 +1616,8 @@
               "nemotron-3.5-bolt-e2b"
               "nemotron-3.5-lightning-30b-a3b"
               "gemma-4-26b-a4b"
+              "mistral-small-4-119b-a6b"
+              "ministral-3-3b"
               "thinkingcap-gemma-4-26b-a4b"
               "haru-4b"
             ]
