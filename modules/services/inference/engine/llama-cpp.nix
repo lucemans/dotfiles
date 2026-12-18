@@ -64,5 +64,10 @@ in {
       tag = "b13319";
       hash = "sha256-7hyUG/M8REMa1M0vnmU92SCBuM8q+l64CpyqN0lQEJA=";
     };
+    nemochonk = build {
+      version = "13448";
+      tag = "b13448";
+      hash = "sha256-j1GNe1kjM017pT7PxVFKNZQTTnIZCAkrl78n6GM7IC8=";
+    };
   };
 }

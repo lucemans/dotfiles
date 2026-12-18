@@ -1302,6 +1302,36 @@
           ttl = 3600;
           concurrencyLimit = 2;
         };
+        "nemochonk-nano-95b-a7b" = {
+          litellm.model_info = {
+            input_cost_per_token = 0.0000002;
+            mode = "chat";
+            output_cost_per_token = 0.0000002;
+            supports_reasoning = true;
+            supports_vision = true;
+          };
+          server = "nemochonk";
+          weights = {
+            repo = "ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF";
+            rev = "5b23cecc099385045e5a93341377e3996b42a536";
+            files."NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf" = "52fdf74c8b99e85edf99ba063331668c2001119cc6b1c3d505ac723499928115";
+          };
+          fileArgs."--mmproj".files."mmproj-NemoChonk-Nano-95B-A7B-Preview-BF16.gguf" = "89b57b7d5c2a9b0085b7ea87cef42567d34dcf51c0918cce0d7f29bcd18fc4fd";
+          args = [
+            "--split-mode layer"
+            "--ctx-size 65536"
+            "--flash-attn on"
+            "--spec-type draft-mtp"
+            "--jinja"
+            "--temp 1.0"
+            "--top-p 1.0"
+            "--min-p 0.005"
+            "--parallel 1"
+            "--no-ui"
+          ];
+          ttl = 900;
+          concurrencyLimit = 2;
+        };
         "nemotron-3.5-lightning-30b-a3b" = {
           litellm.model_info = {
             input_cost_per_token = 0.0000002;
@@ -1618,6 +1648,7 @@
               "gemma-4-26b-a4b"
               "mistral-small-4-119b-a6b"
               "ministral-3-3b"
+              "nemochonk-nano-95b-a7b"
               "thinkingcap-gemma-4-26b-a4b"
               "haru-4b"
             ]
