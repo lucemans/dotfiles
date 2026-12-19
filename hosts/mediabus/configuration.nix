@@ -34,6 +34,7 @@ _: {
     };
     v3x.backup = {
       enable = true;
+      destinations = ["b4" "hsbr1"];
       paths = [
         "/data"
         "/var/lib/immich"

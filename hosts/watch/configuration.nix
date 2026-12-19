@@ -26,6 +26,7 @@ _: {
 
     v3x.backup = {
       enable = true;
+      destinations = ["b4" "hsbr1"];
     };
 
     boot.loader.systemd-boot.enable = true;

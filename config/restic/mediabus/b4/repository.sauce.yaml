@@ -1,0 +1,17 @@
+sauce: 1
+name: restic/mediabus/b4/repository
+commitment: Mdejh90GIr5bRetB7V8n1ssK7+2D6YjRIQOPDWjf8lk
+facts: lFbQstQCkXJRQth0y1qOsmgEmyH6mPA2sCNzN+BHqpKCkSkJKouQ08K4UAFtvpDjAPKQBBPsgGcTQpl8571T5npumP8ORDs9jJ8b2ilqainPvlTV38UYhj6dB49KpjRPJvmc8Gg0XnNd7Ajf7zRxOCWYw5xVQTa2nc7j54sm8GZCNahpNDbZA7fJDOI+ob2H8Klhf45jxbgDw6eiAgx0skgQlp6lKA1nuO5tW8qrTf6qrOspa02LI4oGiNvnh7t/+rPIAPYLIiH0cyBIuf3fvYP3YIQwVw/FMRXDxzdDiwsi0Cqn6kBTMZqidEoAYFNTjrJ2grIJ5xuOrHyt/biweRsHoo+15Mm0mHze6VNVWxg
+value: Jdqx0m37UBmwKUhflh1J2zJp92qH2Mc2lG9mTzIF3xSYkI65ykYLvIceII0AW8RAubAtTA7COWktmV7RfuC1yH7iYQbMX9jBFVR5p8gwQIoXr66b6gv+WRAeg0r4Uc00MXsiqhF1n/KUe2Kwp2D4VRnxBaHjnfpuxmkX+3Ti9j7ZnK0dVrDm09gPRhlqwqgQBzq4WqByySkgea4psWu3VfhS1YMRsYRJhx5wjkfcRJfU+himGHuNsAO9EmzUoqJCd/0h5IuDP4KDscFHC5kB9sa7tDAj65A2c9JEGBuXdYqMt/KC9ePxwbiMPlmDEx3dgWaoIptBs1PLPDvdXoi/DjqjmL4TAY7q7NcrgJOgCp4
+keys:
+  - for: admin
+    age: age138hwuu082j7xx6vy3u88nw8kjmdjky4sz4gxx9jtpe8gsmwjqdcqp3ddw8
+    wrap:
+      - X25519 cP0WC2qMPf2Uq4I7Cxia/J6cHhA0UXE0j+AmOUFt3mg fVYKSQQJPJ4BNtznZhKUZUFRChsCS7eC5aYfKVM0DNc
+  - for: admin
+    pgp: 716C1889C8EBE5C434C106C4C3575672485E2CEC
+    wrap: hF4Dw1dWckheLOwSAQdA58b7KhhZLQKZsvrvYhB99l20Gm0rxbC1EE3Gdvnz2EEwIeAgKhMLDPgMs99QVnWy053Pyy++x+1eIQYYLUjUCj5JzR2piE1yDpsxQKjuKEQ50jkBWK7PopfJixfyzcrO1dD9BgYDkpw37SRr8Bc8/lFeHUI10C/wXDko7zJYrAdM3Qbi0vwFEm22mQk
+  - for: v3x-mediabus
+    age: age1qxt3zd9233z647ua2kwz37y09tressmcr6vyd4q9pfga3xnggclqeqq8fl
+    wrap:
+      - X25519 zvTtJYmn1Hn7jHMYWAGi/kfIrkDatR6eq/Nqm9SixDE p4SL8q+GqpXIUFKgVEwVDAdZiWYoDxpeTQb+vVkP62s
