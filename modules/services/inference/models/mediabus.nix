@@ -1277,6 +1277,111 @@
           ttl = 900;
           concurrencyLimit = 4;
         };
+        "gemma-4-26b-a4b-qat" = {
+          litellm.model_info = {
+            input_cost_per_token = 0.0000002;
+            mode = "chat";
+            output_cost_per_token = 0.0000002;
+            supports_reasoning = true;
+            supports_vision = true;
+          };
+          weights = {
+            repo = "google/gemma-4-26B-A4B-it-qat-q4_0-gguf";
+            rev = "d1c082be9cf3c8a514acf63b8761f4b41935842e";
+            files."gemma-4-26B_q4_0-it.gguf" = "3eca3b8f6d7baf218a7dd6bba5fb59a56ee25fe2d567b6f5f589b4f697eca51d";
+          };
+          fileArgs."--mmproj".files."gemma-4-26B-it-mmproj.gguf" = "a359953a076b877db30c31dbbb4c6d93b4a6e017ee5db5784247e4d4c0dd4f3b";
+          fileArgs."--model-draft" = {
+            repo = "unsloth/gemma-4-26B-A4B-it-qat-GGUF";
+            rev = "7b92b5b28818151e8669af2e45e88d6086f490dd";
+            files."mtp-gemma-4-26B-A4B-it.gguf" = "7272d97595f0d4c74bd7b623492b7dbdaafd8b7c72f329a8270ba4eca68f768a";
+          };
+          args = [
+            "--split-mode layer"
+            "--ctx-size 262144"
+            "--flash-attn on"
+            "--spec-type draft-mtp"
+            "--spec-draft-n-max 2"
+            "--jinja"
+            "--parallel 2"
+            "--no-ui"
+            "--temp 1.0"
+            "--top-p 0.95"
+            "--top-k 64"
+          ];
+          ttl = 900;
+          concurrencyLimit = 4;
+        };
+        "gemma-4-31b-qat" = {
+          litellm.model_info = {
+            input_cost_per_token = 0.0000002;
+            mode = "chat";
+            output_cost_per_token = 0.0000002;
+            supports_reasoning = true;
+            supports_vision = true;
+          };
+          weights = {
+            repo = "google/gemma-4-31B-it-qat-q4_0-gguf";
+            rev = "59dde24573e7e61570dba08b18a2e1fe246955ed";
+            files."gemma-4-31B_q4_0-it.gguf" = "179cfb99212709597eae5929112cfca677e1bbf566178b479ae1da0c4772874b";
+          };
+          fileArgs."--mmproj".files."gemma-4-31B-it-mmproj.gguf" = "6bd60bdb958548b4093196d38744b0f2290c12503a3fddd7486bffa9c5eb07a4";
+          fileArgs."--model-draft" = {
+            repo = "unsloth/gemma-4-31B-it-qat-GGUF";
+            rev = "43cc1aeb31adf47ec06a854507ce552cd9862e6f";
+            files."mtp-gemma-4-31B-it.gguf" = "3a5e99fd8d0b23afb1fccd1ee0c9ebd1f571d00399c2dae2292d217feeec0f6b";
+          };
+          args = [
+            "--split-mode layer"
+            "--ctx-size 262144"
+            "--flash-attn on"
+            "--spec-type draft-mtp"
+            "--spec-draft-n-max 2"
+            "--jinja"
+            "--parallel 2"
+            "--no-ui"
+            "--temp 1.0"
+            "--top-p 0.95"
+            "--top-k 64"
+          ];
+          ttl = 900;
+          concurrencyLimit = 4;
+        };
+        "gemma-4-12b-qat" = {
+          litellm.model_info = {
+            input_cost_per_token = 0.0000002;
+            mode = "chat";
+            output_cost_per_token = 0.0000002;
+            supports_reasoning = true;
+            supports_vision = true;
+          };
+          weights = {
+            repo = "google/gemma-4-12B-it-qat-q4_0-gguf";
+            rev = "29d097773436b69ff9feafd636ab4cf873786537";
+            files."gemma-4-12b-it-qat-q4_0.gguf" = "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b";
+          };
+          fileArgs."--mmproj".files."mmproj-gemma-4-12b-it-qat-q4_0.gguf" = "cb018338a7538a9814d994bfe54644c71eb7ed54e31eae2f721e45fd3c260da7";
+          fileArgs."--model-draft" = {
+            repo = "unsloth/gemma-4-12B-it-qat-GGUF";
+            rev = "980b060c40a8539ac159e0501a3e0f66a6365af3";
+            files."mtp-gemma-4-12B-it.gguf" = "fcb35dea42c71333db904cee11baac525c9ef872818ee3753f6cb156f3c6f4f6";
+          };
+          args = [
+            "--split-mode layer"
+            "--ctx-size 262144"
+            "--flash-attn on"
+            "--spec-type draft-mtp"
+            "--spec-draft-n-max 2"
+            "--jinja"
+            "--parallel 2"
+            "--no-ui"
+            "--temp 1.0"
+            "--top-p 0.95"
+            "--top-k 64"
+          ];
+          ttl = 900;
+          concurrencyLimit = 4;
+        };
         "mistral-small-4-119b-a6b" = {
           litellm.model_info = {
             input_cost_per_token = 0.0000002;
@@ -1681,6 +1786,9 @@
               "nemotron-3.5-bolt-e2b"
               "nemotron-3.5-lightning-30b-a3b"
               "gemma-4-26b-a4b"
+              "gemma-4-26b-a4b-qat"
+              "gemma-4-31b-qat"
+              "gemma-4-12b-qat"
               "mistral-small-4-119b-a6b"
               "ministral-3-3b"
               "nemochonk-nano-95b-a7b"
