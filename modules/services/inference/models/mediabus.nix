@@ -77,6 +77,8 @@
             "--presence-penalty 0.0"
             "--repeat-penalty 1.0"
             "--parallel 1"
+            "--reasoning-budget 24576"
+            "--n-predict 32768"
           ];
           ttl = 900;
           concurrencyLimit = 2;
@@ -1217,6 +1219,8 @@
             "--temp 1.0"
             "--top-p 0.95"
             "--no-ui"
+            "--reasoning-budget 24576"
+            "--n-predict 32768"
           ];
           ttl = 3600;
           concurrencyLimit = 2;
@@ -1273,6 +1277,8 @@
             "--temp 1.0"
             "--top-p 0.95"
             "--top-k 64"
+            "--reasoning-budget 24576"
+            "--n-predict 32768"
           ];
           ttl = 900;
           concurrencyLimit = 4;
@@ -1492,6 +1498,8 @@
             "--no-ui"
             "--temp 1.0"
             "--top-p 0.95"
+            "--reasoning-budget 24576"
+            "--n-predict 32768"
           ];
           ttl = 900;
           concurrencyLimit = 2;
@@ -1552,6 +1560,8 @@
             "--temp 1.0"
             "--top-p 0.95"
             "--no-ui"
+            "--reasoning-budget 12288"
+            "--n-predict 16384"
           ];
           ttl = 3600;
           concurrencyLimit = 2;
