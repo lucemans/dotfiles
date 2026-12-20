@@ -1347,10 +1347,11 @@
           };
           args = [
             "--split-mode layer"
+            "--load-mode none"
             "--ctx-size 262144"
             "--flash-attn on"
             "--jinja"
-            "--parallel 2"
+            "--parallel 1"
             "--no-ui"
             "--temp 1.0"
             "--top-p 0.95"
