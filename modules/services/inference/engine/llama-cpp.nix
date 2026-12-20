@@ -58,16 +58,10 @@ in {
           (commit "3c21395dea93d2659d92e261558f7827ee690854" "sha256-bH+TSlXFD9n+GQg625/nMG7ajRb7/hTrlLKqNnKiAQQ=")
         ];
       });
-    # first build tag with ggml-org/llama.cpp#34738 (Fish Realtime1 audio tower)
-    realtime1-mini-thinker = build {
-      version = "13319";
-      tag = "b13319";
-      hash = "sha256-7hyUG/M8REMa1M0vnmU92SCBuM8q+l64CpyqN0lQEJA=";
-    };
-    nemochonk = build {
-      version = "13448";
-      tag = "b13448";
-      hash = "sha256-j1GNe1kjM017pT7PxVFKNZQTTnIZCAkrl78n6GM7IC8=";
+    b13514 = build {
+      version = "13514";
+      tag = "b13514";
+      hash = "sha256-/ho25H5tWyrCHcssxI5N7UNFhUsX17fUacHV3RXgYX8=";
     };
   };
 }

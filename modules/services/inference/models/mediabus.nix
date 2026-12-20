@@ -151,7 +151,7 @@
           concurrencyLimit = 2;
         };
         "realtime1-mini-thinker" = {
-          server = "realtime1-mini-thinker";
+          server = "b13514";
           weights = {
             repo = "ggml-org/Realtime1-Mini-Thinker-GGUF";
             rev = "06902aba731361f593257b4497de1952aa096f28";
@@ -341,6 +341,38 @@
           ];
           ttl = 3600;
           concurrencyLimit = 1;
+        };
+        "muse-glimmer-1.5-30b" = {
+          litellm.model_info = {
+            input_cost_per_token = 0.0000002;
+            mode = "chat";
+            output_cost_per_token = 0.0000002;
+            supports_reasoning = true;
+            supports_vision = true;
+          };
+          server = "b13514";
+          weights = {
+            repo = "meta-models/Muse-Glimmer-1.5-30B-GGUF";
+            rev = "916bf4e6737f6e99751310a7d4c569f21da516aa";
+            files."Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf" = "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91";
+          };
+          fileArgs."--mmproj".files."mmproj-Muse-Glimmer-1.5-30B-INT4.gguf" = "7b7ccaf0d05732d42c6c41add16616086cffdf426c7c55b9460db82429da2827";
+          fileArgs."--model-draft".files."dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf" = "f60ab6dee1087d830cea161e8b9aa0190fe4e1dd857a78caa892aa2664f461d2";
+          args = [
+            "--image-max-tokens 4096"
+            "--spec-type draft-dflash"
+            "--spec-draft-n-max 15"
+            "--n-gpu-layers 999"
+            "--n-gpu-layers-draft 999"
+            "--flash-attn on"
+            "--ctx-size 262144"
+            "--parallel 1"
+            "--temp 1.0"
+            "--top-p 0.95"
+            "--top-k 64"
+          ];
+          ttl = 900;
+          concurrencyLimit = 2;
         };
         "qwen3.8-27b" = {
           litellm.model_info = {
@@ -1310,7 +1342,7 @@
             supports_reasoning = true;
             supports_vision = true;
           };
-          server = "nemochonk";
+          server = "b13514";
           weights = {
             repo = "ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF";
             rev = "5b23cecc099385045e5a93341377e3996b42a536";
@@ -1625,6 +1657,7 @@
               "fish-drama3"
               "qwen3.6-35b-a3b"
               "qwen4-35b-a3b"
+              "muse-glimmer-1.5-30b"
               "qwen4-35b-a3b-gsq"
               "qwen4-35b-a3b-obliterated"
               "flint-1"
