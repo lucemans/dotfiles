@@ -1279,6 +1279,7 @@
             "--top-k 64"
             "--reasoning-budget 24576"
             "--n-predict 32768"
+            "--repeat-penalty 1.1"
           ];
           ttl = 900;
           concurrencyLimit = 4;
@@ -1314,6 +1315,9 @@
             "--temp 1.0"
             "--top-p 0.95"
             "--top-k 64"
+            "--reasoning-budget 24576"
+            "--n-predict 32768"
+            "--repeat-penalty 1.1"
           ];
           ttl = 900;
           concurrencyLimit = 4;
@@ -1349,6 +1353,9 @@
             "--temp 1.0"
             "--top-p 0.95"
             "--top-k 64"
+            "--reasoning-budget 24576"
+            "--n-predict 32768"
+            "--repeat-penalty 1.1"
           ];
           ttl = 900;
           concurrencyLimit = 4;
@@ -1384,6 +1391,9 @@
             "--temp 1.0"
             "--top-p 0.95"
             "--top-k 64"
+            "--reasoning-budget 24576"
+            "--n-predict 32768"
+            "--repeat-penalty 1.1"
           ];
           ttl = 900;
           concurrencyLimit = 4;
