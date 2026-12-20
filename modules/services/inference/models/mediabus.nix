@@ -368,7 +368,7 @@
             "--n-gpu-layers-draft 999"
             "--flash-attn on"
             "--ctx-size 262144"
-            "--parallel 1"
+            "--parallel 2"
             "--temp 1.0"
             "--top-p 0.95"
             "--top-k 64"
