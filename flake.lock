@@ -955,16 +955,16 @@
         "rust-overlay": "rust-overlay_5"
       },
       "locked": {
-        "lastModified": 1797740087,
-        "narHash": "sha256-2ZfYDwMkB6HWVtNZ2S2A6XaCV8kArCvpYAMxOCGGY0Q=",
-        "ref": "refs/tags/v0.1.27",
-        "rev": "47f2b9f4d2d2f248e128b13d79a5c7409264180f",
-        "revCount": 616,
+        "lastModified": 1797804406,
+        "narHash": "sha256-wvuUu3g4bzeutqCUOxhLrlKCWIyXAfDumRmPcPuyEnI=",
+        "ref": "refs/tags/v0.1.28",
+        "rev": "6876b4e0714de741ee047499c678213715168907",
+        "revCount": 641,
         "type": "git",
         "url": "ssh://git@100.127.0.11:2222/v3xlabs/kettle-butler.git"
       },
       "original": {
-        "ref": "refs/tags/v0.1.27",
+        "ref": "refs/tags/v0.1.28",
         "type": "git",
         "url": "ssh://git@100.127.0.11:2222/v3xlabs/kettle-butler.git"
       }
@@ -999,11 +999,11 @@
         "nixpkgs": "nixpkgs_6"
       },
       "locked": {
-        "lastModified": 1797102461,
-        "narHash": "sha256-4rWbPJWTeKbe7mI3iCZ3KMkkoinUHdH711v8H+R7Df8=",
+        "lastModified": 1797807564,
+        "narHash": "sha256-MzHZ71RG0N3OPJmLjfKjw79GnTE36Z+sp2h2he05X38=",
         "ref": "refs/heads/master",
-        "rev": "587e362d04833d34f8b3bffe13d214c3f96749db",
-        "revCount": 220,
+        "rev": "d46ac88514df41d58d1bcab7c2e2be4ac6dfc075",
+        "revCount": 222,
         "type": "git",
         "url": "ssh://git@100.127.0.11:2222/v3xlabs/kettle-forge.git"
       },

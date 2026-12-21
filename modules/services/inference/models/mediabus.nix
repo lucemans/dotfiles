@@ -76,7 +76,7 @@
             "--min-p 0.0"
             "--presence-penalty 0.0"
             "--repeat-penalty 1.0"
-            "--parallel 1"
+            "--parallel 2"
             "--reasoning-budget 24576"
             "--n-predict 32768"
           ];
@@ -421,8 +421,8 @@
           };
           fileArgs."--mmproj".files."mmproj-nex-agi_Nex-N2.5-mini-f16.gguf" = "58ee3a02f78f1666645989f83c342e74abab32afe16d21dac4dfade659c528fb";
           args = [
-            "--parallel 1"
-            "--ctx-size 65536"
+            "--parallel 2"
+            "--ctx-size 131072"
             "--flash-attn on"
             "--jinja"
           ];
@@ -1165,6 +1165,7 @@
             "--top-p 0.95"
             "--top-k 20"
             "--min-p 0"
+            "--reasoning-budget 12288"
           ];
           ttl = 3600;
           concurrencyLimit = 3;
