@@ -3,6 +3,7 @@
     inputs,
     self,
     pkgs,
+    lib,
     config,
     ...
   }: {
@@ -96,6 +97,16 @@
 
     programs.clearurlsClipboard.enable = true;
     programs.discord.nvidiaRenderNode = "/dev/dri/by-path/pci-0000:01:00.0-render";
+    programs.voxtype.vocabulary = {
+      words = ["v3x" "v3xlabs" "k5a" "k5b" "k5c" "k5f" "k5l"];
+      corrections = lib.listToAttrs (
+        lib.concatMap (
+          project: map (heard: lib.nameValuePair "${heard} ${project}" "kettle-${project}") ["kettle" "cattle"]
+        )
+        ["actions" "butler" "code" "forge" "ledger" "runner"]
+      );
+    };
+
     time.timeZone = "Europe/Amsterdam";
 
     services.xserver = {
