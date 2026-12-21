@@ -21,6 +21,10 @@ in {
       publicKey = "cMShVsxa70NeFiN2rInXgedWGXIUwecIEHVUvIj7GEg=";
       address = "100.127.0.69";
     };
+    v3x-facebook = {
+      publicKey = "EDAREqutTpvurJuyBcx5A1irkWKGGE5+FEeMejrSYWY=";
+      address = "100.127.0.42";
+    };
     v3x-mission = {
       publicKey = "a1tn/2rRUEDHMx0nJINy8znyDCmpqCKFftalNxSJwDU=";
       address = "100.127.0.60";

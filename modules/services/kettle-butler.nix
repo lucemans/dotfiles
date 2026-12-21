@@ -92,51 +92,57 @@ in {
         };
 
         inference = {
-          backends.v3x.url = "https://${services.inference.name}";
-          backends.title.url = "https://${services.inference.name}";
+          backends.v3x-m.url = "https://${services.inference.name}";
+          backends.v3x-t.url = "https://${services.inference.name}";
           roles.main = {
-            backend = "v3x";
-            model = "v3x-m/gemma-4-26b-a4b";
+            backend = "v3x-m";
+            model = "v3x-m/muse-glimmer-1.5-30b";
             context = 131072;
             images = true;
           };
           roles.small = {
-            backend = "v3x";
+            backend = "v3x-m";
             model = "v3x-m/nemotron-3.5-bolt-e2b-mini";
             context = 32768;
           };
           roles.stt = {
-            backend = "v3x";
+            backend = "v3x-m";
             model = "v3x-m/whisper-large-v3-turbo";
           };
           roles.embed = {
-            backend = "v3x";
+            backend = "v3x-m";
             model = "v3x-t/embeddinggemma-2";
           };
           roles.decision = {
-            backend = "v3x";
+            backend = "v3x-t";
             model = "v3x-t/d1-2b";
           };
           roles.title = {
-            backend = "title";
-            model = "v3x-m/titlegen";
+            backend = "v3x-t";
+            model = "v3x-t/titlegen";
           };
           models = {
             lightning = {
-              backend = "v3x";
+              backend = "v3x-m";
               model = "v3x-m/nemotron-3.5-lightning-30b-a3b";
               context = 65536;
             };
             qwen4 = {
-              backend = "v3x";
+              backend = "v3x-m";
               model = "v3x-m/qwen4-35b-a3b";
               context = 262144;
               images = true;
             };
             bolt-e4b = {
-              backend = "v3x";
+              backend = "v3x-m";
               model = "v3x-m/nemotron-3.5-bolt-e4b";
               context = 65536;
+            };
+            gemma-4-26b-a4b = {
+              backend = "v3x-m";
+              model = "v3x-m/gemma-4-26b-a4b";
+              context = 131072;
+              images = true;
             };
           };
         };
@@ -151,8 +157,8 @@ in {
         store-key = config.sauce.secrets."kettle-butler/store-key".path;
         calendar-token = config.sauce.secrets."kettle-butler/calendar-token".path;
         oidc-client-secret = config.sauce.secrets."sso/kettle-butler".path;
-        inference-v3x = config.sauce.secrets."kettle-butler/inference-token".path;
-        inference-title = config.sauce.secrets."kettle-butler/inference-token".path;
+        inference-v3x-t = config.sauce.secrets."kettle-butler/inference-token".path;
+        inference-v3x-m = config.sauce.secrets."kettle-butler/inference-token".path;
         voice-hook-key = config.sauce.secrets."kettle-butler/voice-hook-key".path;
       };
 
@@ -182,26 +188,22 @@ in {
             })
             calendars;
         };
-
         searxng = {
           enable = true;
           url = "http://${services.search.upstream}";
         };
-
         dhl = {
           enable = true;
           emailFile = config.sauce.secrets."kettle-butler/dhl-email".path;
           passwordFile = config.sauce.secrets."kettle-butler/dhl-password".path;
         };
-
         dpd = {
           enable = true;
           emailFile = config.sauce.secrets."kettle-butler/dpd-email".path;
           passwordFile = config.sauce.secrets."kettle-butler/dpd-password".path;
         };
-
         gls.enable = true;
-
+        ups.enable = true;
         postnl.enable = true;
       };
     };

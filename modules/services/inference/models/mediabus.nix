@@ -363,7 +363,7 @@
           args = [
             "--image-max-tokens 4096"
             "--spec-type draft-dflash"
-            "--spec-draft-n-max 15"
+            "--spec-draft-n-max 10"
             "--n-gpu-layers 999"
             "--n-gpu-layers-draft 999"
             "--flash-attn on"
@@ -372,6 +372,9 @@
             "--temp 1.0"
             "--top-p 0.95"
             "--top-k 64"
+            # "--batch-size 2048"
+            # "--ubatch-size 2048"
+            # "--ctx-checkpoints 8"
           ];
           ttl = 900;
           concurrencyLimit = 2;
