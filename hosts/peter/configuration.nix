@@ -91,6 +91,13 @@
         libreoffice-qt
         hunspellDicts.nl_NL
         hunspellDicts.en_US
+        (pkgs.makeDesktopItem {
+          name = "cashflow";
+          desktopName = "Cashflow 5";
+          exec = lib.getExe (import ./cashflow.nix {inherit pkgs;});
+          icon = "accessories-calculator";
+          categories = ["Office" "Finance"];
+        })
       ];
     };
 

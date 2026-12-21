@@ -1,0 +1,67 @@
+Cashflow requests an unprotected registry DACL with only inherit-only entries, but Wine 11 omits the default parent's inheritable permissions.
+
+--- a/server/object.c
++++ b/server/object.c
+@@ -44,4 +44,6 @@
+ #include "handle.h"
+ #include "request.h"
++
++#define UNPROTECTED_DACL_SECURITY_INFORMATION 0x20000000
+
+
+@@ -666,4 +668,7 @@
+     const struct acl *sacl, *dacl;
+     struct acl *replaced_sacl = NULL;
++    const struct acl *parent_acl = NULL;
++    unsigned int inherited_size = 0, i;
++    const struct ace *ace;
+     char *ptr;
+
+@@ -739,4 +744,20 @@
+         new_sd.control |= SE_DACL_PRESENT;
+         new_sd.dacl_len = sd->dacl_len;
++        if (obj->ops->type == &key_type && set_info == (DACL_SECURITY_INFORMATION | UNPROTECTED_DACL_SECURITY_INFORMATION) &&
++            obj->name && obj->name->parent && obj->name->parent->ops->type == &key_type &&
++            !obj->name->parent->sd && dacl && dacl->count)
++        {
++            struct object *parent = obj->name->parent;
++            for (i = 0, ace = ace_first( dacl ); i < dacl->count && (ace->flags & INHERIT_ONLY_ACE); i++)
++                ace = ace_next( ace );
++            if (i == dacl->count && (const char *)ace == (const char *)dacl + sd->dacl_len)
++                parent_acl = sd_get_dacl( parent->ops->get_sd( parent ), &present );
++            if (parent_acl)
++            {
++                for (i = 0, ace = ace_first( parent_acl ); i < parent_acl->count; i++, ace = ace_next( ace ))
++                    if (ace->flags & CONTAINER_INHERIT_ACE) inherited_size += ace->size;
++                if (sd->dacl_len + inherited_size >= MAX_ACL_LEN) inherited_size = 0;
++            }
++        }
+     }
+     else
+@@ -759,5 +780,5 @@
+
+     ptr = mem_alloc( sizeof(new_sd) + new_sd.owner_len + new_sd.group_len +
+-                     new_sd.sacl_len + new_sd.dacl_len );
++                     new_sd.sacl_len + new_sd.dacl_len + inherited_size );
+     if (!ptr)
+     {
+@@ -772,4 +793,19 @@
+     ptr = mem_append( ptr, sacl, new_sd.sacl_len );
+     mem_append( ptr, dacl, new_sd.dacl_len );
++    if (inherited_size)
++    {
++        struct acl *acl = (struct acl *)ptr;
++        struct ace *dst = (struct ace *)(ptr + new_sd.dacl_len);
++        for (i = 0, ace = ace_first( parent_acl ); i < parent_acl->count; i++, ace = ace_next( ace ))
++        {
++            if (!(ace->flags & CONTAINER_INHERIT_ACE)) continue;
++            memcpy( dst, ace, ace->size );
++            dst->flags = (ace->flags | INHERITED_ACE) & ~INHERIT_ONLY_ACE;
++            dst->mask = obj->ops->map_access( obj, ace->mask );
++            dst = ace_next( dst );
++            acl->count++;
++        }
++        acl->size = new_sd_ptr->dacl_len += inherited_size;
++    }
+
+     free( replaced_sacl );
