@@ -44,6 +44,9 @@ _: {
           quota-exceeded:
             switch-project: true
 
+          models:
+            catalog: "https://raw.githubusercontent.com/toppercodes/models/a6d07d972a4906c15bacbd11b13b36cb4dbb9999/models.json"
+
           oauth-excluded-models:
             antigravity:
               - "claude-*"

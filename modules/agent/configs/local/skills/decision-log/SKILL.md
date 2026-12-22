@@ -32,7 +32,7 @@ Example:
 
 ```
 2026-10-07T14:02:00Z	auth	JWT, not session cookies	the API serves the web app and the CLI, and no request should need a session lookup	user	"jwt, not session cookies"	omp:a1b2	accepted
-2026-10-07T14:40:00Z	auth	15 minute access token with a rotating refresh token	a short lifetime limits how long a revoked token stays valid	agent:opus-5.5	src/auth/token.ts:12	omp:a1b2	verified
+2026-10-07T14:40:00Z	auth	15 minute access token with a rotating refresh token	a short lifetime limits how long a revoked token stays valid	agent:opus-5.6	src/auth/token.ts:12	omp:a1b2	verified
 ```
 
 ## What to log

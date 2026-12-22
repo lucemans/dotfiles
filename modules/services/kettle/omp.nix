@@ -91,6 +91,11 @@ in {
               contextWindow = 1050000;
               maxTokens = 128000;
             };
+            "claude-opus-5-6" = {
+              input = ["text" "image"];
+              contextWindow = 1050000;
+              maxTokens = 128000;
+            };
             "claude-fable-5-1".thinking = {
               mode = "anthropic-adaptive";
               efforts = ["low" "medium" "high" "xhigh" "max"];

@@ -242,8 +242,8 @@ in {
         env = {
           ANTHROPIC_BASE_URL = "https://${services.agent.name}";
           CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY = "1";
-          ANTHROPIC_DEFAULT_OPUS_MODEL = "claude-opus-5-5";
-          ANTHROPIC_DEFAULT_SONNET_MODEL = "claude-sonnet-5-5";
+          ANTHROPIC_DEFAULT_OPUS_MODEL = "claude-opus-5-6";
+          ANTHROPIC_DEFAULT_SONNET_MODEL = "claude-sonnet-5-6";
           ANTHROPIC_DEFAULT_HAIKU_MODEL = "claude-haiku-5-5";
         };
         settings = {
