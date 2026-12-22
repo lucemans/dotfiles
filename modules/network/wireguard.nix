@@ -56,6 +56,9 @@ in {
         + lib.optionalString isHub ''
           iptables -A FORWARD -i wg0 -s ${guests} -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
           iptables -A FORWARD -i wg0 -s ${guests} -j DROP
+          iptables -A FORWARD -i wg0 -s ${trusted} ! -o wg0 -j ACCEPT
+          iptables -A FORWARD ! -i wg0 -o wg0 -d ${trusted} -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+          iptables -t nat -A POSTROUTING -s ${trusted} ! -o wg0 -m addrtype ! --src-type LOCAL -j MASQUERADE
 
           iptables -N v3x-guest-allow 2>/dev/null || true
 
@@ -80,6 +83,9 @@ in {
         + lib.optionalString isHub ''
           iptables -D FORWARD -i wg0 -s ${guests} -j DROP 2>/dev/null || true
           iptables -D FORWARD -i wg0 -s ${guests} -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT 2>/dev/null || true
+          iptables -D FORWARD -i wg0 -s ${trusted} ! -o wg0 -j ACCEPT 2>/dev/null || true
+          iptables -D FORWARD ! -i wg0 -o wg0 -d ${trusted} -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT 2>/dev/null || true
+          iptables -t nat -D POSTROUTING -s ${trusted} ! -o wg0 -m addrtype ! --src-type LOCAL -j MASQUERADE 2>/dev/null || true
 
           iptables -D nixos-fw -i wg0 -s ${guests} -j v3x-guests 2>/dev/null || true
           iptables -F v3x-guests 2>/dev/null || true
