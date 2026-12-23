@@ -85,7 +85,7 @@ in
       fi
       ln -sf ${fonts}/*.ttf "$WINEPREFIX/drive_c/windows/Fonts/"
       wine regedit /S "Z:${fontsReg}"
-      wine reg add 'HKCU\Software\Wine\X11 Driver' /v Managed /d N /f
+      wine reg add 'HKCU\Software\Wine\X11 Driver' /v Managed /d Y /f
       if ! timeout 10 wineserver -w || ! ${wineserver}/bin/wineserver; then
         ${pkgs.libnotify}/bin/notify-send Cashflow "Sluit Cashflow en probeer het opnieuw."
         exit 1

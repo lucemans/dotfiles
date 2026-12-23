@@ -82,6 +82,23 @@
 
     programs.firefox.enable = true;
 
+    environment.etc."xdg/kwinrulesrc".text = lib.generators.toINI {} {
+      General = {
+        count = 1;
+        rules = "cashflow";
+      };
+      cashflow = {
+        Description = "Cashflow popups";
+        wmclass = "cashflowapp.exe";
+        wmclassmatch = 1;
+        wmclasscomplete = false;
+        acceptfocus = true;
+        acceptfocusrule = 2;
+        fsplevel = 0;
+        fsplevelrule = 2;
+      };
+    };
+
     users.users.peter = {
       isNormalUser = true;
       description = "Peter Hissink";
