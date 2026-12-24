@@ -196,6 +196,7 @@
         "docker"
         "plugdev"
         "fprintd"
+        "dialout"
       ];
       packages = with pkgs; [
         kubectl
