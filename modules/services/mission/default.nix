@@ -1,6 +1,7 @@
 {
   imports = [
     ./grafana.nix
-    ./missiond.nix
+    ./missiond/mission.nix
+    ./missiond/missiondos.nix
   ];
 }

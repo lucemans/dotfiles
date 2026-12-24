@@ -155,6 +155,13 @@ in {
       upstream = "${hosts.v3x-mission.address}:3000";
       access = [];
     };
+    missiondos = {
+      name = "missiondos.${zone}";
+      title = "Missiondos";
+      icon = "bin";
+      upstream = "${hosts.v3x-missiondos.address}:3000";
+      access = [];
+    };
     grafanaMission = {
       name = "grafana-mission.${zone}";
       title = "Mission Grafana";
@@ -326,7 +333,7 @@ in {
     }
     {
       title = "Control Plane";
-      services = ["launchpi" "mission" "grafanaMission" "ntfy" "duplex" "dmn"];
+      services = ["launchpi" "mission" "missiondos" "grafanaMission" "ntfy" "duplex" "dmn"];
     }
     {
       title = "Infrastructure";

@@ -1,5 +1,5 @@
 {inputs, ...}: let
-  inherit (import ../../network/services.nix) services;
+  inherit (import ../../../network/services.nix) services;
 in {
   flake.nixosModules.missionDisplay = {
     config,
@@ -62,9 +62,9 @@ in {
           output = "DP-1";
           schedule = [
             {
-              days = ["mon" "tue" "wed" "thu" "fri"];
+              days = ["mon" "tue" "wed" "thu" "fri" "sat" "sun"];
               from = "09:00";
-              to = "04:00";
+              to = "03:00";
             }
           ];
         };
