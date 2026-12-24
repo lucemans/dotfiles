@@ -32,9 +32,16 @@ _: {
     ];
 
     networking.hostName = "v3x-missiondos";
-    networking.networkmanager.enable = true;
+    networking.networkmanager = {
+      enable = true;
+      wifi.scanRandMacAddress = false;
+    };
     time.timeZone = "Europe/Amsterdam";
     boot.supportedFilesystems.zfs = false;
+    boot.extraModprobeConfig = ''
+      options brcmfmac roamoff=1 feature_disable=0x2282000
+      options cfg80211 ieee80211_regdom=NL
+    '';
 
     services.cage = {
       enable = true;
@@ -43,6 +50,7 @@ _: {
       environment.WLR_LIBINPUT_NO_DEVICES = "1";
       restartIfChanged = true;
     };
+    systemd.services.cage-tty1.serviceConfig.Restart = "always";
     fonts.enableDefaultPackages = true;
 
     system.stateVersion = "26.05";
