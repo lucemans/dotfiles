@@ -93,6 +93,7 @@
     };
 
     networking.hostName = "v3x-fighter";
+    boot.binfmt.emulatedSystems = ["aarch64-linux"];
     networking.networkmanager.enable = true;
 
     programs.clearurlsClipboard.enable = true;

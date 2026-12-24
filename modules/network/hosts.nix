@@ -98,5 +98,10 @@ in {
       publicKey = "i4upDF4Qtb9jEnNH+pr9gju+7WJytTjxQGDiVNmevDY=";
       address = "100.127.10.26";
     };
+    v3x-missiondos = {
+      publicKey = "RbLDhFXCVHZoHAmhDrEWsCCWQXjODwNgOHf9S1kcmm0=";
+      address = "100.127.10.27";
+      lan = true;
+    };
   };
 }

@@ -3,6 +3,7 @@
     ./fighter
     ./mediabus
     ./mission
+    ./missiondos
     ./patch
     ./peter
     ./teapot

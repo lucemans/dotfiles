@@ -64,24 +64,25 @@
       };
     };
 in {
-  perSystem = {pkgs, ...}: {
-    packages.doubletake = mkDoubletake pkgs rec {
-      pname = "doubletake";
-      version = "0.3.2";
-      rev = "v${version}";
-      srcHash = "11kv7rfqxn147d941iy1kna48zyxxaxixn9ra2zddpbiwb957l2l";
-      vendorHash = "sha256-cgvY9MVGe8I3g3Ni2sGucTY6YCyPJ2YnoxxUaYfl1E4=";
-    };
+  perSystem = {pkgs, ...}:
+    lib.mkIf pkgs.stdenv.hostPlatform.isx86_64 {
+      packages.doubletake = mkDoubletake pkgs rec {
+        pname = "doubletake";
+        version = "0.3.2";
+        rev = "v${version}";
+        srcHash = "11kv7rfqxn147d941iy1kna48zyxxaxixn9ra2zddpbiwb957l2l";
+        vendorHash = "sha256-cgvY9MVGe8I3g3Ni2sGucTY6YCyPJ2YnoxxUaYfl1E4=";
+      };
 
-    packages.doubletake-git = mkDoubletake pkgs {
-      pname = "doubletake-git";
-      version = "0-unstable-2026-07-02";
-      rev = "a65f5abc0c20099605d6decbfc74ec9100141e53";
-      srcHash = "070bibsmf58nlxc2n4jspidw35cks4rhz4nhyqwz6vwwvmc4cyss";
-      vendorHash = "sha256-cgvY9MVGe8I3g3Ni2sGucTY6YCyPJ2YnoxxUaYfl1E4=";
-      binSuffix = "-git";
+      packages.doubletake-git = mkDoubletake pkgs {
+        pname = "doubletake-git";
+        version = "0-unstable-2026-07-02";
+        rev = "a65f5abc0c20099605d6decbfc74ec9100141e53";
+        srcHash = "070bibsmf58nlxc2n4jspidw35cks4rhz4nhyqwz6vwwvmc4cyss";
+        vendorHash = "sha256-cgvY9MVGe8I3g3Ni2sGucTY6YCyPJ2YnoxxUaYfl1E4=";
+        binSuffix = "-git";
+      };
     };
-  };
 
   flake.nixosModules.doubletake = {
     pkgs,
