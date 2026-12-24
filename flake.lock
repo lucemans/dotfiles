@@ -2436,11 +2436,11 @@
         "treefmt-nix": "treefmt-nix_6"
       },
       "locked": {
-        "lastModified": 1794217281,
-        "narHash": "sha256-JBnMCL9v7U8LIpPhTOtVNYwfMZUDxBDSgZqjAN0EZO4=",
+        "lastModified": 1798062464,
+        "narHash": "sha256-dvicAR2+NLNHMpvFLtoE6UBoFjs3nCH+56ewx6UYQyE=",
         "owner": "v3xlabs",
         "repo": "temple",
-        "rev": "f8ffbbfb47deb66d2c5f533ba1bb015ab79a8a1e",
+        "rev": "6ad8277914546eadde52094af59bc5c3dce2a38d",
         "type": "github"
       },
       "original": {
